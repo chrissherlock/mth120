@@ -929,53 +929,349 @@
             <!-- SECTION 3: THE SECOND DERIVATIVE -->
             <h2 id="section-concavity">3. The Second Derivative: Bending and Concavity</h2>
 
-            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem; margin-top: 1.25rem">
-                Velocity (the first derivative) tells us if we are moving up or down. But what if we track the <em>rate of change of the rate of change</em>? Taking the derivative of the derivative yields the <strong>Second Derivative</strong>, denoted $f''(x)$ or $\frac{d^2f}{dx^2}$.
+            <h3>What Does the Second Derivative Actually Do?</h3>
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem; margin-top: 1rem;">
+                Imagine you are driving a car down a straight highway. Three different things describe your trip at any exact moment:
             </p>
 
-            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem">
-                In physics, this is <em>acceleration</em>. In geometry, this tracks the <strong>structural bending</strong> of the curve, known as concavity.
-            </p>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin: 1.5rem 0">
-                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #3b82f6; border-radius: 8px; padding: 1.25rem">
-                    <h4 style="margin: 0 0 0.4rem 0; color: #1d4ed8; font-size: 1rem">Concave Up ($f''(x) > 0$)</h4>
-                    <p style="margin: 0; color: #334155; font-size: 0.93rem; line-height: 1.55">
-                        The slopes are strictly increasing. The curve bends upward like a bowl holding water. Any secant line connecting two points on this section will physically lie <em>above</em> the graph.
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.25rem 0 1.75rem 0;">
+                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #0f172a; border-radius: 8px; padding: 1.15rem;">
+                    <div style="font-size: 0.78rem; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.3rem;">Original Function: f(x)</div>
+                    <h4 style="margin: 0 0 0.4rem 0; color: #0f172a; font-size: 1rem;">The Map (Where you are)</h4>
+                    <p style="margin: 0; color: #334155; font-size: 0.92rem; line-height: 1.55;">
+                        Tells you your exact position down the road—for example, "I am at the 10 km mark."
                     </p>
                 </div>
-                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #ef4444; border-radius: 8px; padding: 1.25rem">
-                    <h4 style="margin: 0 0 0.4rem 0; color: #b91c1c; font-size: 1rem">Concave Down ($f''(x) < 0$)</h4>
-                    <p style="margin: 0; color: #334155; font-size: 0.93rem; line-height: 1.55">
-                        The slopes are strictly decreasing. The curve bends downward like an umbrella. Any secant line connecting two points on this section will physically lie <em>below</em> the graph.
+                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #0284c7; border-radius: 8px; padding: 1.15rem;">
+                    <div style="font-size: 0.78rem; font-weight: 800; color: #0369a1; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.3rem;">First Derivative: f'(x)</div>
+                    <h4 style="margin: 0 0 0.4rem 0; color: #0f172a; font-size: 1rem;">The Speedometer (How fast)</h4>
+                    <p style="margin: 0; color: #334155; font-size: 0.92rem; line-height: 1.55;">
+                        Tells you how fast your position is changing right now—for example, "I am doing 60 km/h."
+                    </p>
+                </div>
+                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #d97706; border-radius: 8px; padding: 1.15rem;">
+                    <div style="font-size: 0.78rem; font-weight: 800; color: #b45309; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.3rem;">Second Derivative: f''(x)</div>
+                    <h4 style="margin: 0 0 0.4rem 0; color: #0f172a; font-size: 1rem;">The Pedals (Gas or Brake?)</h4>
+                    <p style="margin: 0; color: #334155; font-size: 0.92rem; line-height: 1.55;">
+                        Tells you how your <em>speedometer needle</em> is moving. Foot on the gas? $f'' > 0$. Foot on the brake? $f'' < 0$. Cruise control? $f'' = 0$.
                     </p>
                 </div>
             </div>
 
-            <div class="aside-box">
-                <h4>🔀 Points of Inflection</h4>
-                <p style="margin-bottom: 0">
-                    What happens at the exact boundary where a curve transitions from being a bowl (concave up) to an umbrella (concave down)? The structural bending briefly zeroes out. If the function has a continuous second derivative across this boundary, it must be that $f''(x) = 0$. These transitional boundaries are called <strong>Points of Inflection</strong>.
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                That is all the <strong>second derivative</strong> (written $f''(x)$ or $\frac{d^2f}{dx^2}$) does: you take the derivative once to get the slope, and then you take the derivative <em>a second time</em> to see <strong>how fast that slope is changing</strong>.
+            </p>
+
+            <!-- CONCRETE NUMBER WALKTHROUGH -->
+            <div class="infobox" style="border-left-color: #0284c7; background: #f8fafc;">
+                <h4 style="color: #0369a1; margin-bottom: 0.6rem;">🔢 Seeing It With Real Numbers: $f(x) = x^2$</h4>
+                <p style="margin: 0 0 0.75rem 0; font-size: 0.95rem; line-height: 1.65;">
+                    Take the simplest bowl-shaped curve, $f(x) = x^2$. Its first derivative is $f'(x) = 2x$, which gives us the slope at any point $x$. Let's check the slope at five points moving from left to right:
+                </p>
+
+                <div style="display: flex; justify-content: center; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                    <svg viewBox="0 0 580 265" style="width: 100%; max-width: 560px; height: auto; display: block;" role="img" aria-label="Graph of f(x) = x^2 with tangent lines at x = -2, -1, 0, 1, and 2 showing slopes increasing by 2 at each step">
+                        <!-- Axes -->
+                        <line x1="55" y1="215" x2="525" y2="215" stroke="#94a3b8" stroke-width="1.5" />
+                        <line x1="290" y1="230" x2="290" y2="22" stroke="#94a3b8" stroke-width="1.5" />
+                        <text x="533" y="219" font-size="12" font-weight="bold" fill="#64748b">x</text>
+                        <text x="282" y="26" font-size="12" font-weight="bold" fill="#64748b" text-anchor="end">y</text>
+
+                        <!-- Dashed Drop Lines to X Axis -->
+                        <line x1="120" y1="71" x2="120" y2="215" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3" />
+                        <line x1="205" y1="179" x2="205" y2="215" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3" />
+                        <line x1="375" y1="179" x2="375" y2="215" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3" />
+                        <line x1="460" y1="71" x2="460" y2="215" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3" />
+
+                        <!-- Exact Quadratic Bezier for f(x) = x^2 on [-2.2, 2.2] -->
+                        <path d="M 103 40.76 Q 290 389.24, 477 40.76" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+
+                        <!-- Exact Tangent Lines -->
+                        <!-- x = -2, slope = -4 -->
+                        <line x1="102.7" y1="41.7" x2="137.3" y2="100.3" stroke="#ef4444" stroke-width="2.25" stroke-linecap="round" />
+                        <!-- x = -1, slope = -2 -->
+                        <line x1="179.1" y1="157.0" x2="230.9" y2="201.0" stroke="#ef4444" stroke-width="2.25" stroke-linecap="round" />
+                        <!-- x = 0, slope = 0 -->
+                        <line x1="254" y1="215" x2="326" y2="215" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+                        <!-- x = 1, slope = +2 -->
+                        <line x1="349.1" y1="201.0" x2="400.9" y2="157.0" stroke="#0284c7" stroke-width="2.25" stroke-linecap="round" />
+                        <!-- x = 2, slope = +4 -->
+                        <line x1="442.7" y1="100.3" x2="477.3" y2="41.7" stroke="#0284c7" stroke-width="2.25" stroke-linecap="round" />
+
+                        <!-- Points on Curve -->
+                        <circle cx="120" cy="71" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="205" cy="179" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="290" cy="215" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="375" cy="179" r="4.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="460" cy="71" r="4.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />
+
+                        <!-- Slope Labels -->
+                        <text x="104" y="80" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="end" font-family="monospace">f'(-2) = -4</text>
+                        <text x="196" y="198" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="end" font-family="monospace">f'(-1) = -2</text>
+                        <text x="290" y="253" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle" font-family="monospace">f'(0) = 0</text>
+                        <text x="384" y="198" font-size="11" font-weight="700" fill="#0369a1" text-anchor="start" font-family="monospace">f'(1) = +2</text>
+                        <text x="476" y="80" font-size="11" font-weight="700" fill="#0369a1" text-anchor="start" font-family="monospace">f'(2) = +4</text>
+
+                        <!-- X-Axis Ticks -->
+                        <text x="120" y="233" font-size="11" fill="#475569" text-anchor="middle">-2</text>
+                        <text x="205" y="233" font-size="11" fill="#475569" text-anchor="middle">-1</text>
+                        <text x="290" y="233" font-size="11" fill="#475569" text-anchor="middle">0</text>
+                        <text x="375" y="233" font-size="11" fill="#475569" text-anchor="middle">1</text>
+                        <text x="460" y="233" font-size="11" fill="#475569" text-anchor="middle">2</text>
+
+                        <!-- Curve Label -->
+                        <text x="485" y="42" font-size="13" font-style="italic" font-weight="700" fill="#0f172a" font-family="serif">f(x) = x²</text>
+                    </svg>
+                </div>
+
+                <div style="overflow-x: auto; margin-bottom: 0.85rem;">
+                    <table style="width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.9rem; border: 1px solid #cbd5e1; text-align: center;">
+                        <thead>
+                            <tr style="background: #e0f2fe; color: #0369a1;">
+                                <th style="padding: 0.5rem; border: 1px solid #cbd5e1;">Position ($x$)</th>
+                                <th style="padding: 0.5rem; border: 1px solid #cbd5e1;">$-2$</th>
+                                <th style="padding: 0.5rem; border: 1px solid #cbd5e1;">$-1$</th>
+                                <th style="padding: 0.5rem; border: 1px solid #cbd5e1;">$0$</th>
+                                <th style="padding: 0.5rem; border: 1px solid #cbd5e1;">$1$</th>
+                                <th style="padding: 0.5rem; border: 1px solid #cbd5e1;">$2$</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.5rem; border: 1px solid #cbd5e1; font-weight: 600;">Slope $f'(x) = 2x$</td>
+                                <td style="padding: 0.5rem; border: 1px solid #cbd5e1;">$-4$ (steep down)</td>
+                                <td style="padding: 0.5rem; border: 1px solid #cbd5e1;">$-2$ (gentle down)</td>
+                                <td style="padding: 0.5rem; border: 1px solid #cbd5e1;">$0$ (flat)</td>
+                                <td style="padding: 0.5rem; border: 1px solid #cbd5e1;">$+2$ (gentle up)</td>
+                                <td style="padding: 0.5rem; border: 1px solid #cbd5e1;">$+4$ (steep up)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="margin: 0; font-size: 0.95rem; line-height: 1.65;">
+                    Look at the graph and the bottom row together: every time $x$ moves right by $1$, the tangent line tilts upward by <strong>$+2$</strong> ($-4 \to -2 \to 0 \to +2 \to +4$). Now differentiate $f'(x) = 2x$ one more time: you get <strong>$f''(x) = 2$</strong>. That number $2$ is literally the steady $+2$ upward tilt happening to the slope at every step! Because the slope keeps tilting upward, the line can't stay straight—it is forced to bend upward into a bowl.
                 </p>
             </div>
+
+            <h3>Why Is It So Important?</h3>
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                If you only look at the first derivative, you can be completely fooled about what is about to happen next. Imagine two cars both driving forward at <strong>60 km/h</strong> ($f' = +60$):
+            </p>
+            <ul style="color: #334155; line-height: 1.7; font-size: 1rem; margin-bottom: 1.25rem;">
+                <li style="margin-bottom: 0.45rem"><strong>Car A</strong> has its foot pressed down on the gas pedal ($f'' > 0$). It is going 60 km/h now, and in two seconds it will be doing 90 km/h.</li>
+                <li><strong>Car B</strong> just slammed on the brakes ($f'' < 0$). It is <em>still moving forward</em> at 60 km/h right this instant, but it is rapidly slowing down toward a stop.</li>
+            </ul>
+
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                Looking only at the first derivative, Car A and Car B look identical. The second derivative is what reveals the difference—and that makes it indispensable in three huge ways:
+            </p>
+
+            <ul style="color: #334155; line-height: 1.75; font-size: 1rem; margin-bottom: 1.75rem;">
+                <li style="margin-bottom: 0.55rem">
+                    <strong>It warns you when a trend is running out of steam:</strong> Whether you are tracking a viral outbreak, company profits, or a charging battery, knowing that the number is "still going up" ($f' > 0$) isn't enough. A positive $f''$ means growth is snowballing faster and faster; a negative $f''$ means the brakes are on and the curve is flattening out toward a peak.
+                </li>
+                <li style="margin-bottom: 0.55rem">
+                    <strong>It tells you the shape of a curve without plotting points:</strong> If $f''(x)$ is positive, the slope keeps tilting upward and the curve bends into a bowl (<strong>concave up</strong>). If $f''(x)$ is negative, the slope keeps tilting downward and the curve bends into an umbrella (<strong>concave down</strong>).
+                </li>
+                <li>
+                    <strong>It is how nature actually works:</strong> When you drop a ball, gravity doesn't set it to one fixed speed—it keeps <em>adding</em> downward speed every second ($f'' = -9.8\text{ m/s}^2$). Pushing a swing, orbiting a planet, or braking a car all work by changing your speed—which means the laws of physics are written directly in second derivatives.
+                </li>
+            </ul>
 
             <!-- SECTION 4: SECOND DERIVATIVE TEST -->
             <h2 id="section-second-test">4. The Second Derivative Test</h2>
 
             <p style="color: #334155; line-height: 1.75; font-size: 1.05rem; margin-top: 1.25rem">
-                Because the second derivative maps out the "bowls" and "umbrellas" of a function, it gives us a lightning-fast alternative for classifying stationary points without having to check points on either side.
+                In Section 2, the First Derivative Test forced us to build a sign chart and plug in test numbers on <em>both</em> sides of every critical point. Now that you know how the second derivative controls bending, there is often a much faster way: stay right at the stationary point $x = c$ and simply check which way the curve is bending there.
+            </p>
+
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                Think about it geometrically. If a curve flattens out horizontally at $x = c$ ($f'(c) = 0$), there are only two ways a steady bend can wrap around that flat spot: if the curve is bending upward like a bowl ($f''(c) > 0$), a flat spot <em>must</em> sit at the very bottom; if it is bending downward like an umbrella ($f''(c) < 0$), a flat spot <em>must</em> sit at the very top.
             </p>
 
             <div class="definition-box" style="border-left-color: #f59e0b; background: #fffbeb;">
                 <h4 style="margin: 0 0 0.5rem 0; color: #b45309; font-size: 1.1rem">Theorem 20: The Second Derivative Test</h4>
                 <p style="margin: 0 0 0.5rem 0; color: #92400e; font-size: 0.95rem; line-height: 1.6">
-                    Assume $f$ is twice differentiable at a stationary point $x = c$ (meaning $f'(c) = 0$).
+                    Suppose $f$ is twice differentiable at a stationary point $x = c$ (meaning <strong>$f'(c) = 0$</strong>):
                 </p>
-                <ul style="margin: 0; padding-left: 1.25rem; color: #92400e; line-height: 1.6; font-size: 0.95rem">
-                    <li style="margin-bottom: 0.5rem">If $f''(c) > 0$, the curve is a bowl bending upward. The flat spot at $c$ must be the bottom of the bowl: a <strong>Relative Minimum</strong>.</li>
-                    <li style="margin-bottom: 0.5rem">If $f''(c) < 0$, the curve is an umbrella bending downward. The flat spot at $c$ must be the top of the umbrella: a <strong>Relative Maximum</strong>.</li>
-                    <li>If $f''(c) = 0$, the test is <strong>inconclusive</strong>. You must revert to the First Derivative Test to manually check the slopes on either side.</li>
+                <ul style="margin: 0; padding-left: 1.25rem; color: #92400e; line-height: 1.65; font-size: 0.95rem">
+                    <li style="margin-bottom: 0.45rem">If <strong>$f''(c) > 0$</strong>, the curve is concave up (a bowl), so $f$ has a <strong>Relative Minimum</strong> at $x = c$.</li>
+                    <li style="margin-bottom: 0.45rem">If <strong>$f''(c) < 0$</strong>, the curve is concave down (an umbrella), so $f$ has a <strong>Relative Maximum</strong> at $x = c$.</li>
+                    <li>If <strong>$f''(c) = 0$</strong>, the test is <strong>inconclusive</strong>—it gives no answer, and you must fall back to the First Derivative Test.</li>
                 </ul>
+            </div>
+
+            <!-- VISUALIZATION: SECOND DERIVATIVE TEST (BOWL VS UMBRELLA) -->
+            <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin: 1.75rem 0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);">
+                <div style="display: flex; justify-content: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
+                    <svg viewBox="0 0 640 220" style="width: 100%; max-width: 620px; height: auto; display: block;" role="img" aria-label="Visual comparison of the two decisive cases of the Second Derivative Test">
+                        <!-- ==================== LEFT PANEL: RELATIVE MIN ==================== -->
+                        <text x="160" y="22" font-size="13" font-weight="800" fill="#0284c7" text-anchor="middle" font-family="system-ui, sans-serif">Relative Minimum</text>
+                        <text x="160" y="38" font-size="10.5" fill="#64748b" text-anchor="middle" font-family="system-ui, sans-serif">Flat spot at the bottom of a bowl</text>
+
+                        <!-- Bowl Curve: vertex at (160, 135) -->
+                        <path d="M 65 70 Q 160 200, 255 70" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+                        <line x1="105" y1="135" x2="215" y2="135" stroke="#0284c7" stroke-width="2.25" stroke-linecap="round" />
+                        <circle cx="160" cy="135" r="4.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />
+                        <text x="160" y="155" font-size="11" font-style="italic" font-weight="bold" fill="#0284c7" text-anchor="middle">x = c</text>
+
+                        <!-- Verdict -->
+                        <text x="160" y="186" font-size="12" font-weight="700" fill="#0284c7" text-anchor="middle" font-family="monospace">f'(c) = 0  &amp;  f''(c) &gt; 0</text>
+                        <text x="160" y="204" font-size="11" fill="#64748b" text-anchor="middle" font-family="system-ui, sans-serif">Concave Up (positive curvature)</text>
+
+                        <!-- Divider -->
+                        <line x1="320" y1="15" x2="320" y2="210" stroke="#e2e8f0" stroke-width="1.5" />
+
+                        <!-- ==================== RIGHT PANEL: RELATIVE MAX ==================== -->
+                        <text x="480" y="22" font-size="13" font-weight="800" fill="#b91c1c" text-anchor="middle" font-family="system-ui, sans-serif">Relative Maximum</text>
+                        <text x="480" y="38" font-size="10.5" fill="#64748b" text-anchor="middle" font-family="system-ui, sans-serif">Flat spot at the top of an umbrella</text>
+
+                        <!-- Umbrella Curve: vertex at (480, 90) -->
+                        <path d="M 385 155 Q 480 25, 575 155" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+                        <line x1="425" y1="90" x2="535" y2="90" stroke="#ef4444" stroke-width="2.25" stroke-linecap="round" />
+                        <circle cx="480" cy="90" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+                        <text x="480" y="76" font-size="11" font-style="italic" font-weight="bold" fill="#b91c1c" text-anchor="middle">x = c</text>
+
+                        <!-- Verdict -->
+                        <text x="480" y="186" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle" font-family="monospace">f'(c) = 0  &amp;  f''(c) &lt; 0</text>
+                        <text x="480" y="204" font-size="11" fill="#64748b" text-anchor="middle" font-family="system-ui, sans-serif">Concave Down (negative curvature)</text>
+                    </svg>
+                </div>
+            </div>
+
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                Notice why this feels slightly backwards at first glance if you only memorize symbols: a <strong>positive</strong> second derivative gives a <strong>minimum</strong>, and a <strong>negative</strong> second derivative gives a <strong>maximum</strong>. Don't memorize it as a rule—picture the bowl and the umbrella. A positive $f''$ means the curve smiles upward (so the flat spot is at the bottom); a negative $f''$ means it frowns downward (so the flat spot is at the top).
+            </p>
+
+            <!-- WORKED EXAMPLE: SECOND DERIVATIVE TEST -->
+            <div class="worked-example-box">
+                <h4>🧮 Worked Example: Classifying Extrema Without a Sign Chart</h4>
+                <p style="margin: 0 0 0.75rem 0; font-size: 0.95rem; line-height: 1.6;">
+                    Revisit our function from Section 1, $f(x) = x^3 - 3x^2 - 9x + 5$, and classify its stationary points using the Second Derivative Test.
+                </p>
+                <ol style="margin: 0 0 1rem 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.7;">
+                    <li><strong>Find the stationary points ($f'(x) = 0$):</strong>
+                        $$f'(x) = 3x^2 - 6x - 9 = 3(x - 3)(x + 1) = 0 \implies x = -1 \text{ and } x = 3$$
+                    </li>
+                    <li><strong>Compute the second derivative:</strong>
+                        $$f''(x) = 6x - 6$$
+                    </li>
+                    <li><strong>Plug each stationary point directly into $f''(x)$:</strong>
+                        <ul style="margin: 0.35rem 0 0 0; padding-left: 1.25rem;">
+                            <li style="margin-bottom: 0.35rem">
+                                At <strong>$x = -1$</strong>: $f''(-1) = 6(-1) - 6 = -12 < 0$ (concave down, umbrella) $\implies$ <strong>Relative Maximum</strong> at $(-1, f(-1)) = (-1, 10)$.
+                            </li>
+                            <li>
+                                At <strong>$x = 3$</strong>: $f''(3) = 6(3) - 6 = 12 > 0$ (concave up, bowl) $\implies$ <strong>Relative Minimum</strong> at $(3, f(3)) = (3, -22)$.
+                            </li>
+                        </ul>
+                    </li>
+                </ol>
+                <p style="margin: 0; font-size: 0.95rem; line-height: 1.6;">
+                    No interval splitting and no test points needed—two quick substitutions gave us the complete classification.
+                </p>
+            </div>
+
+            <h3>Why Is $f''(c) = 0$ Inconclusive?</h3>
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                A very common mistake is assuming that if $f''(c) = 0$, there must be no extremum (or that it must be an inflection point). In reality, $f''(c) = 0$ simply means the curve is <em>momentarily too flat</em> at $c$ for the second derivative to tell which way it bends nearby. All three outcomes—a minimum, a maximum, or a terrace—can produce the exact same result $f'(0) = 0$ and $f''(0) = 0$:
+            </p>
+
+            <!-- VISUALIZATION: THREE FUNCTIONS WHERE f'(0) = 0 AND f''(0) = 0 -->
+            <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin: 1.5rem 0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);">
+                <div style="display: flex; justify-content: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
+                    <svg viewBox="0 0 660 225" style="width: 100%; max-width: 640px; height: auto; display: block;" role="img" aria-label="Three functions with f'(0) = 0 and f''(0) = 0: x^4 has a minimum, -x^4 has a maximum, and x^3 has neither">
+                        <!-- ==================== PANEL 1: f(x) = x^4 ==================== -->
+                        <text x="110" y="22" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle" font-family="serif" font-style="italic">f(x) = x⁴</text>
+                        <text x="110" y="38" font-size="10.5" fill="#64748b" text-anchor="middle" font-family="monospace">f'(0)=0, f''(0)=0</text>
+
+                        <!-- Axes -->
+                        <line x1="45" y1="145" x2="175" y2="145" stroke="#cbd5e1" stroke-width="1.25" />
+                        <line x1="110" y1="165" x2="110" y2="52" stroke="#cbd5e1" stroke-width="1.25" />
+
+                        <!-- Flat-bottomed quartic -->
+                        <path d="M 55 60 C 68 145, 86 145, 110 145 C 134 145, 152 145, 165 60" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+                        <line x1="74" y1="145" x2="146" y2="145" stroke="#0284c7" stroke-width="2" />
+                        <circle cx="110" cy="145" r="4.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />
+
+                        <!-- Verdict -->
+                        <text x="110" y="190" font-size="12" font-weight="800" fill="#0284c7" text-anchor="middle" font-family="system-ui, sans-serif">Relative Minimum</text>
+                        <text x="110" y="208" font-size="11" fill="#64748b" text-anchor="middle" font-family="monospace">f' flips - → +</text>
+
+                        <!-- Divider 1 -->
+                        <line x1="220" y1="15" x2="220" y2="215" stroke="#e2e8f0" stroke-width="1.5" />
+
+                        <!-- ==================== PANEL 2: f(x) = -x^4 ==================== -->
+                        <text x="330" y="22" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle" font-family="serif" font-style="italic">f(x) = −x⁴</text>
+                        <text x="330" y="38" font-size="10.5" fill="#64748b" text-anchor="middle" font-family="monospace">f'(0)=0, f''(0)=0</text>
+
+                        <!-- Axes -->
+                        <line x1="265" y1="75" x2="395" y2="75" stroke="#cbd5e1" stroke-width="1.25" />
+                        <line x1="330" y1="165" x2="330" y2="52" stroke="#cbd5e1" stroke-width="1.25" />
+
+                        <!-- Flat-topped inverted quartic -->
+                        <path d="M 275 160 C 288 75, 306 75, 330 75 C 354 75, 372 75, 385 160" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+                        <line x1="294" y1="75" x2="366" y2="75" stroke="#ef4444" stroke-width="2" />
+                        <circle cx="330" cy="75" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+
+                        <!-- Verdict -->
+                        <text x="330" y="190" font-size="12" font-weight="800" fill="#b91c1c" text-anchor="middle" font-family="system-ui, sans-serif">Relative Maximum</text>
+                        <text x="330" y="208" font-size="11" fill="#64748b" text-anchor="middle" font-family="monospace">f' flips + → -</text>
+
+                        <!-- Divider 2 -->
+                        <line x1="440" y1="15" x2="440" y2="215" stroke="#e2e8f0" stroke-width="1.5" />
+
+                        <!-- ==================== PANEL 3: f(x) = x^3 ==================== -->
+                        <text x="550" y="22" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle" font-family="serif" font-style="italic">f(x) = x³</text>
+                        <text x="550" y="38" font-size="10.5" fill="#64748b" text-anchor="middle" font-family="monospace">f'(0)=0, f''(0)=0</text>
+
+                        <!-- Axes -->
+                        <line x1="485" y1="110" x2="615" y2="110" stroke="#cbd5e1" stroke-width="1.25" />
+                        <line x1="550" y1="165" x2="550" y2="52" stroke="#cbd5e1" stroke-width="1.25" />
+
+                        <!-- Exact Cubic Bezier for f(x) = x^3 -->
+                        <path d="M 495 160 C 531.7 60, 568.3 160, 605 60" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+                        <line x1="514" y1="110" x2="586" y2="110" stroke="#d97706" stroke-width="2" />
+                        <circle cx="550" cy="110" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5" />
+
+                        <!-- Verdict -->
+                        <text x="550" y="190" font-size="12" font-weight="800" fill="#b45309" text-anchor="middle" font-family="system-ui, sans-serif">Neither (Inflection)</text>
+                        <text x="550" y="208" font-size="11" fill="#64748b" text-anchor="middle" font-family="monospace">f' stays + → +</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- CHOOSING BETWEEN THE TWO TESTS -->
+            <div class="infobox" style="border-left-color: #0284c7; background: #f8fafc;">
+                <h4 style="color: #0369a1; margin-bottom: 0.75rem;">⚖️ First vs. Second Derivative Test: Which Should You Use?</h4>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.9rem; border: 1px solid #cbd5e1;">
+                        <thead>
+                            <tr style="background: #e0f2fe; color: #0369a1; text-align: left;">
+                                <th style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;">Feature</th>
+                                <th style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;">First Derivative Test</th>
+                                <th style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;">Second Derivative Test</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1; font-weight: 600;">Best used when…</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;">$f''(x)$ is messy to compute (e.g., heavy quotient or chain rules) or you already built a sign chart for $f'(x)$.</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;">$f''(x)$ is quick and clean (polynomials, exponentials, simple trig functions).</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1; font-weight: 600;">Handles sharp corners?</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;"><strong>Yes</strong> — works even when $f'(c)$ is undefined (like $|x|$).</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;"><strong>No</strong> — requires $f'(c) = 0$ and $f''(c)$ to exist.</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1; font-weight: 600;">Can it be inconclusive?</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;"><strong>No</strong> — as long as $f$ is continuous at $c$, the sign change gives a definitive answer.</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;"><strong>Yes</strong> — if $f''(c) = 0$, you must revert to the First Derivative Test.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- ================================================================= -->
