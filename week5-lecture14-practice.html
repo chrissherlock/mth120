@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 5, Lecture 14 Practice: Monotone Functions &amp; Concavity | MTHS120</title>
+    <!-- KaTeX Integration -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --card: #ffffff;
+            --border: #cbd5e1;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --practice: #10b981;
+            --practice-dark: #047857;
+            --font-ui: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { max-width: 100%; overflow-x: hidden; }
+        body {
+            font-family: var(--font-ui);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+        }
+        .container { max-width: 1050px; margin: 0 auto; width: 100%; }
+
+        .header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+        }
+        .nav-btn-group {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        .nav-btn {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.85rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-align: center;
+            white-space: nowrap;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .nav-btn:hover { background: #e2e8f0; border-color: #94a3b8; }
+        .nav-btn.return-lecture {
+            background: #fffbeb;
+            color: #92400e;
+            border-color: #fde68a;
+        }
+        .nav-btn.return-lecture:hover { background: #fef3c7; }
+
+        /* Telemetry Dashboard */
+        .score-bar {
+            background: #0f172a;
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 1.15rem 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+        }
+        .score-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.75rem;
+            align-items: center;
+        }
+        .metric-item { display: flex; flex-direction: column; }
+        .metric-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+        .metric-value {
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #1e293b;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 0.35rem;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #10b981, #38bdf8);
+            transition: width 0.3s ease;
+        }
+        .reset-btn {
+            background: #334155;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            padding: 0.5rem 0.95rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .reset-btn:hover { background: #475569; }
+
+        /* Topic Filters */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.75rem;
+            align-items: center;
+        }
+        .filter-btn {
+            background: #ffffff;
+            color: #334155;
+            border: 1px solid var(--border);
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .filter-btn:hover { border-color: #94a3b8; background: #f1f5f9; }
+        .filter-btn.active {
+            background: #047857;
+            color: #ffffff;
+            border-color: #047857;
+        }
+
+        /* Question Cards */
+        .question-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+            transition: border-left-color 0.2s;
+        }
+        .question-card.state-correct { border-left-color: #10b981; }
+        .question-card.state-incorrect { border-left-color: #ef4444; }
+        .question-card.hidden { display: none; }
+
+        .q-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .q-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+        .q-badge.sec-1 { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+        .q-badge.sec-2 { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+        .q-badge.sec-3 { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+        .q-badge.sec-4 { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+        .q-badge.sec-syn { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+
+        .q-status {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #64748b;
+        }
+        .q-status.correct { color: #047857; }
+        .q-status.incorrect { color: #b91c1c; }
+
+        .q-prompt {
+            font-size: 1.03rem;
+            color: #0f172a;
+            margin: 0 0 1.1rem 0;
+            line-height: 1.7;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+        .option-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            width: 100%;
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-family: var(--font-ui);
+            font-size: 0.96rem;
+            color: #1e293b;
+            line-height: 1.55;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: #f1f5f9;
+            border-color: #64748b;
+        }
+        .option-btn:disabled { cursor: default; }
+        .option-key {
+            flex: 0 0 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: #334155;
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-top: 0.05rem;
+        }
+        .option-btn.selected-correct {
+            background: #ecfdf5;
+            border-color: #10b981;
+            color: #064e3b;
+        }
+        .option-btn.selected-correct .option-key {
+            background: #10b981;
+            color: #ffffff;
+        }
+        .option-btn.selected-incorrect {
+            background: #fef2f2;
+            border-color: #ef4444;
+            color: #7f1d1d;
+        }
+        .option-btn.selected-incorrect .option-key {
+            background: #ef4444;
+            color: #ffffff;
+        }
+        .option-btn.reveal-correct {
+            background: #f0fdf4;
+            border-color: #10b981;
+            border-style: dashed;
+        }
+        .option-btn.reveal-correct .option-key {
+            background: #10b981;
+            color: #ffffff;
+        }
+
+        .q-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+        }
+        .hint-btn {
+            background: #fffbeb;
+            color: #92400e;
+            border: 1px solid #fde68a;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .hint-btn:hover { background: #fef3c7; }
+
+        .hint-box {
+            display: none;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #d97706;
+            border-radius: 0 6px 6px 0;
+            padding: 0.85rem 1.1rem;
+            margin-top: 0.85rem;
+            font-size: 0.93rem;
+            color: #78350f;
+            line-height: 1.6;
+        }
+        .hint-box.visible { display: block; }
+
+        .solution-box {
+            display: none;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-left: 4px solid #10b981;
+            border-radius: 0 6px 6px 0;
+            padding: 1rem 1.2rem;
+            margin-top: 1rem;
+            font-size: 0.94rem;
+            color: #0f172a;
+            line-height: 1.65;
+        }
+        .solution-box.visible { display: block; }
+        .solution-box.wrong-verdict {
+            background: #fef2f2;
+            border-color: #fecaca;
+            border-left-color: #ef4444;
+        }
+        .solution-title {
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .svg-wrap {
+            display: flex;
+            justify-content: center;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0 1.25rem 0;
+        }
+
+        .completion-banner {
+            display: none;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-left: 5px solid #10b981;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .completion-banner.visible { display: block; }
+
+        .footer-nav {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .katex-display { overflow-x: auto !important; overflow-y: hidden !important; -webkit-overflow-scrolling: touch !important; max-width: 100% !important; padding: 0.25rem 0 !important; }
+            body { background: #ffffff; padding: 1rem 0.75rem; }
+            .question-card { padding: 1.15rem 1rem; }
+            .header > .nav-btn-group, .footer-nav { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; width: 100% !important; gap: 0.5rem !important; }
+            .header > .nav-btn-group a, .footer-nav a { flex: 1 1 0 !important; min-width: 0 !important; text-align: center !important; padding: 0.55rem 0.4rem !important; font-size: 0.82rem !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+            p, div, li { word-break: break-word; overflow-wrap: break-word; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- TOP NAVIGATION HEADER -->
+        <div class="header">
+            <div class="nav-btn-group">
+                <a href="week5-lecture14.html" class="nav-btn return-lecture">&larr; Back to Lecture 14</a>
+                <a href="week5.html" class="nav-btn">&uarr; Week 5 Hub</a>
+                <a href="week5-lecture13.html" class="nav-btn">Lecture 13</a>
+                <a href="week5-lecture15.html" class="nav-btn">Lecture 15 &rarr;</a>
+            </div>
+            <div style="text-align: center; width: 100%;">
+                <h1 style="margin: 0; line-height: 1.3; font-size: 1.5rem;">Week 5, Lecture 14 Practice: Monotone Functions &amp; Concavity</h1>
+                <p style="margin: 0.4rem 0 0 0; color: #475569; font-size: 0.96rem;">
+                    Test your mastery of monotonicity, Rolle's Theorem, the Mean Value Theorem, critical points, concavity, and both derivative tests.
+                </p>
+            </div>
+        </div>
+
+        <!-- SCORE & PROGRESS TELEMETRY -->
+        <div class="score-bar">
+            <div style="flex: 1 1 320px;">
+                <div class="score-metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Progress</span>
+                        <span id="metric-progress" class="metric-value">0 / 11</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Score</span>
+                        <span id="metric-score" class="metric-value" style="color: #34d399;">0 / 0 (0%)</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Remaining</span>
+                        <span id="metric-remaining" class="metric-value" style="color: #fbbf24;">11</span>
+                    </div>
+                </div>
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+            <button type="button" class="reset-btn" onclick="practiceApp.resetAll()">↻ Reset Practice</button>
+        </div>
+
+        <!-- TOPIC FILTER PILLS -->
+        <div class="filter-bar" role="group" aria-label="Filter questions by lecture section">
+            <button type="button" class="filter-btn active" data-filter="all" onclick="practiceApp.filterBySection('all', this)">All (11)</button>
+            <button type="button" class="filter-btn" data-filter="sec1" onclick="practiceApp.filterBySection('sec1', this)">1. Monotonicity &amp; MVT (4)</button>
+            <button type="button" class="filter-btn" data-filter="sec2" onclick="practiceApp.filterBySection('sec2', this)">2. Critical Points &amp; 1st Test (2)</button>
+            <button type="button" class="filter-btn" data-filter="sec3" onclick="practiceApp.filterBySection('sec3', this)">3. Concavity &amp; Inflection (2)</button>
+            <button type="button" class="filter-btn" data-filter="sec4" onclick="practiceApp.filterBySection('sec4', this)">4. 2nd Derivative Test (2)</button>
+            <button type="button" class="filter-btn" data-filter="syn" onclick="practiceApp.filterBySection('syn', this)">Graph Synthesis (1)</button>
+        </div>
+
+        <!-- ==================== QUESTION 1 ==================== -->
+        <article class="question-card" id="q1" data-section="sec1" data-correct="B">
+            <div class="q-meta">
+                <span class="q-badge sec-1">Section 1 &bull; Monotonicity &amp; Sign Charts</span>
+                <span class="q-status" id="status-q1">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 1.</strong> On which open interval is the function $f(x) = 2x^3 - 9x^2 + 12x - 4$ strictly decreasing?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q1', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$(-\infty, 1)$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q1', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$(1, 2)$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q1', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$(2, \infty)$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q1', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$(-\infty, 1) \cup (2, \infty)$</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q1')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q1">
+                Differentiate $f(x)$, factor out $6$, and find where $f'(x) = 0$. Then test one point in each of the three resulting intervals to see where $f'(x) < 0$.
+            </div>
+            <div class="solution-box" id="sol-q1">
+                <div class="solution-title" id="verdict-q1"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    First, differentiate and factor:
+                    $$f'(x) = 6x^2 - 18x + 12 = 6(x^2 - 3x + 2) = 6(x - 1)(x - 2)$$
+                </p>
+                <p style="margin: 0;">
+                    The stationary points $x = 1$ and $x = 2$ split the real line into $(-\infty, 1)$, $(1, 2)$, and $(2, \infty)$. Testing $x = 0$ gives $f'(0) = 12 > 0$; testing $x = 1.5$ gives $f'(1.5) = 6(0.5)(-0.5) = -1.5 < 0$; testing $x = 3$ gives $f'(3) = 12 > 0$. By Theorem 14, $f$ is strictly decreasing on <strong>$(1, 2)$</strong>.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 2 ==================== -->
+        <article class="question-card" id="q2" data-section="sec1" data-correct="C">
+            <div class="q-meta">
+                <span class="q-badge sec-1">Section 1 &bull; Mean Value Theorem</span>
+                <span class="q-status" id="status-q2">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 2.</strong> Consider $f(x) = \sqrt{x}$ on the interval $[1, 4]$. Find the exact value $c \in (1, 4)$ guaranteed by the Mean Value Theorem.
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q2', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$c = 2$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q2', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$c = \dfrac{5}{2}$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q2', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$c = \dfrac{9}{4}$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q2', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$c = 3$</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q2')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q2">
+                Set the instantaneous slope $f'(c) = \dfrac{1}{2\sqrt{c}}$ equal to the average rate of change $\dfrac{f(4) - f(1)}{4 - 1}$ and solve for $c$.
+            </div>
+            <div class="solution-box" id="sol-q2">
+                <div class="solution-title" id="verdict-q2"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    Because $f(x) = \sqrt{x}$ is continuous on $[1, 4]$ and differentiable on $(1, 4)$, the Mean Value Theorem applies. First compute the secant slope:
+                    $$\frac{f(4) - f(1)}{4 - 1} = \frac{2 - 1}{3} = \frac{1}{3}$$
+                </p>
+                <p style="margin: 0;">
+                    Now set $f'(c) = \frac{1}{2\sqrt{c}} = \frac{1}{3}$, which gives $2\sqrt{c} = 3 \implies \sqrt{c} = \frac{3}{2} \implies c = \mathbf{\frac{9}{4}} = 2.25 \in (1, 4)$.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 3 ==================== -->
+        <article class="question-card" id="q3" data-section="sec1" data-correct="D">
+            <div class="q-meta">
+                <span class="q-badge sec-1">Section 1 &bull; Rolle's Theorem Hypotheses</span>
+                <span class="q-status" id="status-q3">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 3.</strong> For $f(x) = 1 - |x - 2|$ on $[0, 4]$, the endpoints have equal height: $f(0) = -1$ and $f(4) = -1$. Yet there is <em>no</em> point $c \in (0, 4)$ where $f'(c) = 0$. Why does this not contradict Rolle's Theorem?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q3', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>Because $f$ has a jump discontinuity at $x = 2$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q3', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>Because Rolle's Theorem only applies to polynomials.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q3', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>Because $f(0)$ and $f(4)$ are negative instead of zero.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q3', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>Because $f$ is not differentiable at the sharp corner $x = 2 \in (0, 4)$.</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q3')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q3">
+                Check all three hypotheses of Rolle's Theorem on $[0, 4]$: continuity on $[0, 4]$, differentiability on $(0, 4)$, and $f(0) = f(4)$. Which one breaks at $x = 2$?
+            </div>
+            <div class="solution-box" id="sol-q3">
+                <div class="solution-title" id="verdict-q3"></div>
+                <p style="margin: 0;">
+                    $f(x) = 1 - |x - 2|$ is continuous everywhere on $[0, 4]$ and satisfies $f(0) = f(4) = -1$. However, it forms a sharp corner at $x = 2$: the derivative is $+1$ for $x < 2$, $-1$ for $x > 2$, and <strong>undefined at $x = 2$</strong>. Because $f$ fails differentiability on $(0, 4)$, Rolle's Theorem does not apply.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 4 ==================== -->
+        <article class="question-card" id="q4" data-section="sec1" data-correct="A">
+            <div class="q-meta">
+                <span class="q-badge sec-1">Section 1 &bull; Monotonicity &amp; Discontinuities</span>
+                <span class="q-status" id="status-q4">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 4.</strong> The function $f(x) = -\dfrac{1}{x}$ has derivative $f'(x) = \dfrac{1}{x^2} > 0$ for every $x \neq 0$. Which statement accurately describes its monotonicity?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q4', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$f$ is strictly increasing on $(-\infty, 0)$ and on $(0, \infty)$ separately, but not across $x = 0$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q4', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$f$ is strictly increasing across its entire domain, so $f(x_1) < f(x_2)$ for every $x_1 < x_2$ in $\mathbb{R} \setminus \{0\}$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q4', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$f$ is strictly decreasing on $(-\infty, 0)$ and strictly increasing on $(0, \infty)$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q4', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$f$ has a relative minimum at $x = 0$ because $f'(x)$ is undefined there.</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q4')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q4">
+                Compare $f(-1)$ and $f(1)$. Remember that Theorem 14 requires continuity across the entire interval you apply it to.
+            </div>
+            <div class="solution-box" id="sol-q4">
+                <div class="solution-title" id="verdict-q4"></div>
+                <p style="margin: 0;">
+                    Theorem 14 applies only on intervals where $f$ is continuous. Because $f$ has a vertical asymptote at $x = 0$, we can apply $f'(x) > 0$ separately on $(-\infty, 0)$ and on $(0, \infty)$, but <strong>never across the discontinuity</strong>: for instance, $-1 < 1$, yet $f(-1) = 1 > f(1) = -1$.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 5 ==================== -->
+        <article class="question-card" id="q5" data-section="sec2" data-correct="B">
+            <div class="q-meta">
+                <span class="q-badge sec-2">Section 2 &bull; Critical Points &amp; Domain</span>
+                <span class="q-status" id="status-q5">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 5.</strong> Find all <strong>critical points</strong> of the rational function $f(x) = \dfrac{x^2}{x - 1}$.
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q5', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$x = 0$, $x = 1$, and $x = 2$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q5', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$x = 0$ and $x = 2$ only</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q5', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$x = 1$ only</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q5', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$x = 0$ and $x = 1$ only</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q5')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q5">
+                Use the quotient rule to compute $f'(x)$. Before listing where $f'(x)$ is undefined, check whether that $x$-value actually belongs to the domain of $f$.
+            </div>
+            <div class="solution-box" id="sol-q5">
+                <div class="solution-title" id="verdict-q5"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    Applying the quotient rule:
+                    $$f'(x) = \frac{2x(x - 1) - x^2(1)}{(x - 1)^2} = \frac{x^2 - 2x}{(x - 1)^2} = \frac{x(x - 2)}{(x - 1)^2}$$
+                </p>
+                <p style="margin: 0;">
+                    Setting the numerator to $0$ gives stationary points at <strong>$x = 0$</strong> and <strong>$x = 2$</strong> (both are in the domain of $f$). Although $f'(x)$ is undefined at $x = 1$, $f(1)$ does not exist either (it is a vertical asymptote). Since critical points must lie in the domain of $f$, the only critical points are <strong>$x = 0$ and $x = 2$</strong>.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 6 ==================== -->
+        <article class="question-card" id="q6" data-section="sec2" data-correct="C">
+            <div class="q-meta">
+                <span class="q-badge sec-2">Section 2 &bull; First Derivative Test</span>
+                <span class="q-status" id="status-q6">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 6.</strong> Suppose a smooth polynomial $f$ has first derivative $f'(x) = (x + 2)^2(x - 1)(x - 4)$. Using the First Derivative Test, how are its stationary points classified?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q6', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>Relative minimum at $x = -2$, relative maximum at $x = 1$, relative minimum at $x = 4$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q6', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>No extremum at $x = -2$, relative minimum at $x = 1$, relative maximum at $x = 4$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q6', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>No extremum (flat terrace) at $x = -2$, relative maximum at $x = 1$, relative minimum at $x = 4$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q6', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>Relative maximum at $x = -2$, no extremum at $x = 1$, relative minimum at $x = 4$.</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q6')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q6">
+                Notice the squared factor $(x + 2)^2$: it is strictly positive on both sides of $x = -2$, so it cannot flip the sign of $f'(x)$ across $-2$. Build a quick sign chart for $(-\infty, -2)$, $(-2, 1)$, $(1, 4)$, and $(4, \infty)$.
+            </div>
+            <div class="solution-box" id="sol-q6">
+                <div class="solution-title" id="verdict-q6"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    Because $(x + 2)^2 > 0$ away from $x = -2$, the sign of $f'(x)$ across the four intervals is:
+                    $(-\infty, -2): (+)(-)(-) = +$, $\quad (-2, 1): (+)(-)(-) = +$, $\quad (1, 4): (+)(+)(-) = -$, $\quad (4, \infty): (+)(+)(+) = +$.
+                </p>
+                <p style="margin: 0;">
+                    • At $x = -2$: $+ \to +$ (no sign change $\implies$ <strong>flat terrace / no extremum</strong>).<br>
+                    • At $x = 1$: $+ \to -$ ($\implies$ <strong>relative maximum</strong>).<br>
+                    • At $x = 4$: $- \to +$ ($\implies$ <strong>relative minimum</strong>).
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 7 ==================== -->
+        <article class="question-card" id="q7" data-section="sec3" data-correct="A">
+            <div class="q-meta">
+                <span class="q-badge sec-3">Section 3 &bull; Direction vs. Concavity</span>
+                <span class="q-status" id="status-q7">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 7.</strong> On an interval $(a, b)$, a twice-differentiable function satisfies $f'(x) > 0$ and $f''(x) < 0$. What does this tell you about the shape of the graph on $(a, b)$?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q7', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>The curve is rising from left to right, but bending downward (its positive slope is getting shallower).</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q7', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>The curve is falling from left to right and bending downward (falling faster and faster).</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q7', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>The curve is rising from left to right and bending upward (climbing steeper and steeper).</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q7', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>The curve must pass through a relative maximum inside $(a, b)$.</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q7')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q7">
+                Think of the driving analogy: $f' > 0$ means you are still moving forward (positive speed), while $f'' < 0$ means your foot is on the brake (speed is decreasing).
+            </div>
+            <div class="solution-box" id="sol-q7">
+                <div class="solution-title" id="verdict-q7"></div>
+                <p style="margin: 0;">
+                    $f'(x) > 0$ means the function values are strictly increasing (the graph rises left to right). $f''(x) < 0$ means the slope $f'(x)$ is strictly decreasing, so the curve bends downward like the left side of an umbrella (concave down)—just like $y = \ln(x)$ or a car braking while still rolling forward.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 8 ==================== -->
+        <article class="question-card" id="q8" data-section="sec3" data-correct="D">
+            <div class="q-meta">
+                <span class="q-badge sec-3">Section 3 &bull; Inflection Points</span>
+                <span class="q-status" id="status-q8">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 8.</strong> Find the $x$-coordinate(s) of all <strong>points of inflection</strong> of $f(x) = x^5 - 5x^4$.
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q8', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$x = 0$ and $x = 3$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q8', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$x = 0$ and $x = 4$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q8', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$x = 0$ only</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q8', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$x = 3$ only</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q8')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q8">
+                Compute $f''(x)$ and factor it completely. Remember: solving $f''(x) = 0$ only gives <em>candidates</em>—you must verify whether $f''(x)$ actually changes sign across each candidate!
+            </div>
+            <div class="solution-box" id="sol-q8">
+                <div class="solution-title" id="verdict-q8"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    Differentiate twice:
+                    $$f'(x) = 5x^4 - 20x^3 \implies f''(x) = 20x^3 - 60x^2 = 20x^2(x - 3)$$
+                </p>
+                <p style="margin: 0;">
+                    The candidates where $f''(x) = 0$ are $x = 0$ and $x = 3$. Because $20x^2 > 0$ for all $x \neq 0$, we get $f''(x) < 0$ on $(-\infty, 0)$, $f''(x) < 0$ on $(0, 3)$, and $f''(x) > 0$ on $(3, \infty)$. Concavity does <em>not</em> change across $x = 0$ ($- \to -$), so the only point of inflection occurs at <strong>$x = 3$</strong>.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 9 ==================== -->
+        <article class="question-card" id="q9" data-section="sec4" data-correct="B">
+            <div class="q-meta">
+                <span class="q-badge sec-4">Section 4 &bull; Second Derivative Test</span>
+                <span class="q-status" id="status-q9">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 9.</strong> The function $f(x) = x^3 - 6x^2 + 9x + 1$ has stationary points at $x = 1$ and $x = 3$. What does the Second Derivative Test conclude at these two points?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q9', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$f''(1) > 0$ (relative minimum at $x = 1$) and $f''(3) < 0$ (relative maximum at $x = 3$).</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q9', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$f''(1) = -6 < 0$ (relative maximum at $x = 1$) and $f''(3) = 6 > 0$ (relative minimum at $x = 3$).</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q9', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$f''(1) = -6 < 0$ (relative minimum at $x = 1$) and $f''(3) = 6 > 0$ (relative maximum at $x = 3$).</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q9', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>The Second Derivative Test is inconclusive at both points.</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q9')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q9">
+                Find $f''(x)$, plug in $x = 1$ and $x = 3$, and picture the shape: $f'' < 0$ is an umbrella (max), and $f'' > 0$ is a bowl (min).
+            </div>
+            <div class="solution-box" id="sol-q9">
+                <div class="solution-title" id="verdict-q9"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    We have $f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$ and $f''(x) = 6x - 12$.
+                </p>
+                <p style="margin: 0;">
+                    • At $x = 1$: $f''(1) = 6(1) - 12 = -6 < 0$ (concave down / umbrella) $\implies$ <strong>relative maximum</strong> at $(1, 5)$.<br>
+                    • At $x = 3$: $f''(3) = 6(3) - 12 = +6 > 0$ (concave up / bowl) $\implies$ <strong>relative minimum</strong> at $(3, 1)$.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 10 ==================== -->
+        <article class="question-card" id="q10" data-section="sec4" data-correct="C">
+            <div class="q-meta">
+                <span class="q-badge sec-4">Section 4 &bull; Inconclusive Case</span>
+                <span class="q-status" id="status-q10">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 10.</strong> Suppose $f$ is twice differentiable everywhere and you find that $f'(2) = 0$ and $f''(2) = 0$. What can you conclude from these two facts alone?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q10', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$f$ definitely has a point of inflection at $x = 2$, so it cannot have an extremum there.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q10', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$f$ must be constant in an open neighborhood around $x = 2$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q10', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>The Second Derivative Test is inconclusive; $x = 2$ could be a relative maximum, a relative minimum, or neither, so you must use the First Derivative Test.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q10', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$f$ has a sharp corner at $x = 2$.</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q10')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q10">
+                Compare the three shifted functions $(x - 2)^4$, $-(x - 2)^4$, and $(x - 2)^3$ at $x = 2$.
+            </div>
+            <div class="solution-box" id="sol-q10">
+                <div class="solution-title" id="verdict-q10"></div>
+                <p style="margin: 0;">
+                    All three functions $(x - 2)^4$ (relative minimum), $-(x - 2)^4$ (relative maximum), and $(x - 2)^3$ (terrace/inflection point) satisfy $f'(2) = 0$ and $f''(2) = 0$. Therefore, $f''(2) = 0$ gives <strong>no verdict</strong>, and you must revert to the First Derivative Test to check whether $f'(x)$ changes sign across $x = 2$.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 11 (SYNTHESIS SVG) ==================== -->
+        <article class="question-card" id="q11" data-section="syn" data-correct="A">
+            <div class="q-meta">
+                <span class="q-badge sec-syn">Graph Synthesis &bull; Reading $y = f'(x)$</span>
+                <span class="q-status" id="status-q11">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 11.</strong> Carefully read the label on the graph below: it shows the <strong>first derivative $y = f'(x)$</strong> (NOT the original function $f$). Based on this graph of $f'$, which statement about the <strong>original function $f(x)$</strong> is TRUE?
+            </p>
+
+            <div class="svg-wrap">
+                <svg viewBox="0 0 560 245" style="width: 100%; max-width: 520px; height: auto; display: block;" role="img" aria-label="Graph of the first derivative y = f'(x) = (x + 1)(x - 3), crossing the x-axis at -1 and 3 with a minimum at (1, -4)">
+                    <!-- Subtle Grid Lines -->
+                    <line x1="160" y1="20" x2="160" y2="225" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+                    <line x1="280" y1="20" x2="280" y2="225" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+                    <line x1="400" y1="20" x2="400" y2="225" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+
+                    <!-- Axes (x=0 at 220, y=0 at 120) -->
+                    <line x1="65" y1="120" x2="500" y2="120" stroke="#94a3b8" stroke-width="1.5" />
+                    <line x1="220" y1="230" x2="220" y2="15" stroke="#94a3b8" stroke-width="1.5" />
+                    <text x="508" y="124" font-size="12" font-weight="bold" fill="#64748b">x</text>
+                    <text x="212" y="20" font-size="12" font-weight="bold" fill="#0284c7" text-anchor="end">y = f'(x)</text>
+
+                    <!-- Exact Quadratic Bezier for y = (x + 1)(x - 3) on [-2, 4] -->
+                    <path d="M 100 20 Q 280 380, 460 20" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
+
+                    <!-- Key Points on f'(x) -->
+                    <circle cx="160" cy="120" r="5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" />
+                    <circle cx="280" cy="200" r="5" fill="#d97706" stroke="#ffffff" stroke-width="1.5" />
+                    <circle cx="400" cy="120" r="5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" />
+
+                    <!-- Sign Regions -->
+                    <text x="118" y="102" font-size="11" font-weight="700" fill="#047857" text-anchor="middle" font-family="monospace">f' &gt; 0</text>
+                    <text x="280" y="142" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle" font-family="monospace">f' &lt; 0</text>
+                    <text x="442" y="102" font-size="11" font-weight="700" fill="#047857" text-anchor="middle" font-family="monospace">f' &gt; 0</text>
+
+                    <!-- Axis Labels -->
+                    <text x="160" y="138" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">-1</text>
+                    <text x="280" y="112" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+                    <text x="400" y="138" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">3</text>
+                    <text x="280" y="218" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle" font-family="system-ui, sans-serif">Minimum of f' at (1, -4)</text>
+
+                    <!-- Curve Label -->
+                    <text x="468" y="34" font-size="13" font-style="italic" font-weight="800" fill="#0284c7" font-family="serif">y = f'(x)</text>
+                </svg>
+            </div>
+
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q11', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$f$ has a relative maximum at $x = -1$, a relative minimum at $x = 3$, and a point of inflection at $x = 1$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q11', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$f$ has a relative minimum at $x = 1$ and is increasing on $(1, \infty)$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q11', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$f$ is concave down on $(-1, 3)$ and concave up on $(-\infty, -1) \cup (3, \infty)$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q11', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$f$ has a relative minimum at $x = -1$ and a relative maximum at $x = 3$.</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q11')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q11">
+                Separate <strong>height</strong> of $f'$ from <strong>slope</strong> of $f'$: the <em>height</em> (above/below the $x$-axis) tells you whether $f$ is increasing or decreasing, while the <em>slope</em> of this graph is $f''(x)$, which tells you the concavity of $f$.
+            </div>
+            <div class="solution-box" id="sol-q11">
+                <div class="solution-title" id="verdict-q11"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    • <strong>Extrema of $f$:</strong> Look at where $f'(x)$ crosses the $x$-axis. At $x = -1$, $f'$ switches from $+$ to $-$ (<strong>relative maximum</strong> of $f$). At $x = 3$, $f'$ switches from $-$ to $+$ (<strong>relative minimum</strong> of $f$).
+                </p>
+                <p style="margin: 0;">
+                    • <strong>Inflection point of $f$:</strong> Remember that $f''(x)$ is the <em>slope</em> of the $f'(x)$ graph. On $(-\infty, 1)$, $f'$ is falling ($f'' < 0$, so $f$ is concave down). On $(1, \infty)$, $f'$ is rising ($f'' > 0$, so $f$ is concave up). Therefore, $f$ has a <strong>point of inflection at $x = 1$</strong>.
+                </p>
+            </div>
+        </article>
+
+        <!-- COMPLETION SUMMARY BANNER -->
+        <div id="completion-banner" class="completion-banner">
+            <h2 style="margin: 0 0 0.4rem 0; color: #047857; font-size: 1.35rem;">🎉 Practice Complete!</h2>
+            <p id="completion-summary" style="margin: 0 0 1.15rem 0; color: #065f46; font-size: 1.02rem;"></p>
+            <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+                <button type="button" class="reset-btn" style="background: #047857; border-color: #047857;" onclick="practiceApp.resetAll()">Try Again</button>
+                <a href="week5-lecture14.html" class="nav-btn return-lecture">Review Lecture 14 Notes</a>
+                <a href="week5-lecture15.html" class="nav-btn">Continue to Lecture 15 &rarr;</a>
+            </div>
+        </div>
+
+        <!-- FOOTER NAVIGATION -->
+        <div class="footer-nav">
+            <a href="week5-lecture14.html" class="nav-btn return-lecture">&larr; Back to Lecture 14</a>
+            <a href="week5.html" class="nav-btn">&uarr; Week 5 Hub</a>
+            <a href="week5-lecture13.html" class="nav-btn">Lecture 13</a>
+            <a href="week5-lecture15.html" class="nav-btn">Lecture 15 &rarr;</a>
+        </div>
+    </div>
+
+    <script>
+        const practiceApp = (function() {
+            const totalQuestions = 11;
+            const answeredState = {};
+
+            function updateScoreboard() {
+                const answeredIds = Object.keys(answeredState);
+                const answeredCount = answeredIds.length;
+                const correctCount = answeredIds.filter(id => answeredState[id] === true).length;
+                const remaining = totalQuestions - answeredCount;
+                const pct = answeredCount === 0 ? 0 : Math.round((correctCount / answeredCount) * 100);
+                const progressPct = Math.round((answeredCount / totalQuestions) * 100);
+
+                document.getElementById('metric-progress').textContent = `${answeredCount} / ${totalQuestions}`;
+                document.getElementById('metric-score').textContent = `${correctCount} / ${answeredCount} (${pct}%)`;
+                document.getElementById('metric-remaining').textContent = String(remaining);
+                document.getElementById('progress-fill').style.width = `${progressPct}%`;
+
+                const banner = document.getElementById('completion-banner');
+                if (answeredCount === totalQuestions) {
+                    const finalPct = Math.round((correctCount / totalQuestions) * 100);
+                    let feedback = "Strong grasp of curve telemetry—you are ready for optimization in Lecture 15.";
+                    if (finalPct < 70) {
+                        feedback = "Review the worked solutions above and revisit any tricky sections in Lecture 14 before trying again.";
+                    } else if (finalPct < 90) {
+                        feedback = "Solid work—double-check the edge cases you missed, then head into Lecture 15.";
+                    }
+                    document.getElementById('completion-summary').textContent =
+                        `You scored ${correctCount} out of ${totalQuestions} (${finalPct}%). ${feedback}`;
+                    banner.classList.add('visible');
+                } else {
+                    banner.classList.remove('visible');
+                }
+            }
+
+            function chooseAnswer(questionId, choice, clickedBtn) {
+                if (Object.prototype.hasOwnProperty.call(answeredState, questionId)) {
+                    return;
+                }
+
+                const card = document.getElementById(questionId);
+                const correctChoice = card.getAttribute('data-correct');
+                const isCorrect = (choice === correctChoice);
+                answeredState[questionId] = isCorrect;
+
+                const optionBtns = card.querySelectorAll('.option-btn');
+                optionBtns.forEach(btn => {
+                    btn.disabled = true;
+                    if (!isCorrect && btn.getAttribute('data-choice') === correctChoice) {
+                        btn.classList.add('reveal-correct');
+                    }
+                });
+
+                clickedBtn.classList.add(isCorrect ? 'selected-correct' : 'selected-incorrect');
+                card.classList.add(isCorrect ? 'state-correct' : 'state-incorrect');
+
+                const statusEl = document.getElementById(`status-${questionId}`);
+                statusEl.textContent = isCorrect ? '✓ Correct' : '✗ Incorrect';
+                statusEl.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+                const solBox = document.getElementById(`sol-${questionId}`);
+                const verdictEl = document.getElementById(`verdict-${questionId}`);
+                verdictEl.textContent = isCorrect
+                    ? '✓ Correct — Worked Solution'
+                    : `✗ Incorrect (Correct Answer: ${correctChoice}) — Worked Solution`;
+                verdictEl.style.color = isCorrect ? '#047857' : '#b91c1c';
+                solBox.classList.toggle('wrong-verdict', !isCorrect);
+                solBox.classList.add('visible');
+
+                updateScoreboard();
+            }
+
+            function toggleHint(questionId) {
+                const hintBox = document.getElementById(`hint-${questionId}`);
+                hintBox.classList.toggle('visible');
+            }
+
+            function filterBySection(sectionKey, activeBtn) {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn === activeBtn);
+                });
+
+                document.querySelectorAll('.question-card').forEach(card => {
+                    const cardSection = card.getAttribute('data-section');
+                    const show = (sectionKey === 'all' || cardSection === sectionKey);
+                    card.classList.toggle('hidden', !show);
+                });
+            }
+
+            function resetAll() {
+                Object.keys(answeredState).forEach(key => delete answeredState[key]);
+
+                document.querySelectorAll('.question-card').forEach(card => {
+                    const qId = card.id;
+                    card.classList.remove('state-correct', 'state-incorrect');
+
+                    card.querySelectorAll('.option-btn').forEach(btn => {
+                        btn.disabled = false;
+                        btn.classList.remove('selected-correct', 'selected-incorrect', 'reveal-correct');
+                    });
+
+                    const statusEl = document.getElementById(`status-${qId}`);
+                    statusEl.textContent = 'Unanswered';
+                    statusEl.classList.remove('correct', 'incorrect');
+
+                    document.getElementById(`hint-${qId}`).classList.remove('visible');
+                    const solBox = document.getElementById(`sol-${qId}`);
+                    solBox.classList.remove('visible', 'wrong-verdict');
+                });
+
+                updateScoreboard();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            return {
+                chooseAnswer: chooseAnswer,
+                toggleHint: toggleHint,
+                filterBySection: filterBySection,
+                resetAll: resetAll
+            };
+        })();
+    </script>
+</body>
+</html>
