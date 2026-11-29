@@ -400,7 +400,7 @@
             <!-- VISUALIZATION: IMPLICIT TANGENT ON A CIRCLE -->
             <div class="diagram-card">
                 <div class="diagram-stage">
-                    <svg viewBox="0 0 600 295" style="width: 100%; max-width: 580px; height: auto; display: block;" role="img" aria-label="Circle x^2 + y^2 = 25 with tangent line of slope -3/4 at (3, 4), vertical tangents at (-5, 0) and (5, 0), and a horizontal tangent at (0, -5)">
+                    <svg viewBox="0 0 600 295" style="width: 100%; max-width: 580px; height: auto; display: block;" role="img" aria-label="Circle x^2 + y^2 = 25 with tangent line of slope -3/4 at (3, 4), vertical tangents at (-5, 0) and (5, 0), and horizontal tangents at (0, 5) and (0, -5)">
                         <!-- Axes -->
                         <line x1="65" y1="145" x2="365" y2="145" stroke="#94a3b8" stroke-width="1.5" />
                         <line x1="210" y1="276" x2="210" y2="20" stroke="#94a3b8" stroke-width="1.5" />
@@ -411,7 +411,8 @@
                         <line x1="115" y1="88" x2="115" y2="202" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,4" />
                         <line x1="305" y1="88" x2="305" y2="202" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,4" />
 
-                        <!-- Horizontal Tangent at (0, -5) -->
+                        <!-- Horizontal Tangents at (0, 5) and (0, -5) -->
+                        <line x1="150" y1="50" x2="270" y2="50" stroke="#10b981" stroke-width="1.75" stroke-dasharray="4,4" />
                         <line x1="150" y1="240" x2="270" y2="240" stroke="#10b981" stroke-width="1.75" stroke-dasharray="4,4" />
 
                         <!-- Circle: centre (210, 145), r = 95 -->
@@ -428,6 +429,7 @@
                         <circle cx="267" cy="69" r="5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />
                         <circle cx="115" cy="145" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
                         <circle cx="305" cy="145" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="210" cy="50" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" />
                         <circle cx="210" cy="240" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" />
 
                         <!-- Labels -->
@@ -435,6 +437,7 @@
                         <text x="252" y="114" font-size="10.5" font-weight="700" fill="#475569" font-family="system-ui, sans-serif">r = 5</text>
                         <text x="313" y="138" font-size="10.5" font-weight="700" fill="#b91c1c" font-family="monospace">(5, 0)</text>
                         <text x="108" y="138" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="end" font-family="monospace">(-5, 0)</text>
+                        <text x="210" y="39" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle" font-family="monospace">(0, 5) [dy/dx = 0]</text>
                         <text x="210" y="259" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle" font-family="monospace">(0, -5) [dy/dx = 0]</text>
 
                         <!-- Right Info Callout Panel inside SVG -->
@@ -560,9 +563,9 @@
                 Notice that you actually have <strong>two equivalent routes</strong> for Step 2: you can differentiate the isolated fraction for $\frac{dy}{dx}$ using the Quotient Rule (<strong>Route A</strong>), or you can differentiate the simplified first-derivative equation <em>before</em> isolating $\frac{dy}{dx}$ using the Product Rule (<strong>Route B</strong>). Let's watch both routes land on the exact same curvature formula for the circle $x^2 + y^2 = 25$.
             </p>
 
-            <!-- WORKED EXAMPLE: CIRCLE CURVATURE VIA BOTH ROUTES -->
+            <!-- WORKED EXAMPLE 2: CIRCLE CURVATURE VIA BOTH ROUTES -->
             <div class="worked-example-box" style="border-left-color: #0284c7; background: #f0f9ff; border-color: #bae6fd;">
-                <h4 style="color: #0369a1;">🧮 Worked Example: Curvature of the Circle $x^2 + y^2 = 25$ (Two Routes)</h4>
+                <h4 style="color: #0369a1;">🧮 Worked Example 2: Curvature of the Circle $x^2 + y^2 = 25$ (Two Routes)</h4>
                 <p style="margin: 0 0 0.75rem 0; font-size: 0.95rem; line-height: 1.65;">
                     Differentiating $x^2 + y^2 = 25$ once and dividing by $2$ gives $x + y\dfrac{dy}{dx} = 0$, or $\dfrac{dy}{dx} = -\dfrac{x}{y}$. Now find $\dfrac{d^2y}{dx^2}$ in terms of $x$ and $y$:
                 </p>
@@ -646,9 +649,9 @@
                 </div>
             </div>
 
-            <!-- WORKED EXAMPLE: ROUTE B SHORTCUT FOR NUMERICAL POINT EVALUATION -->
+            <!-- WORKED EXAMPLE 3: ROUTE B SHORTCUT FOR NUMERICAL POINT EVALUATION -->
             <div class="worked-example-box">
-                <h4>⚡ Worked Example: The Route B Shortcut at a Specific Point</h4>
+                <h4>⚡ Worked Example 3: The Route B Shortcut at a Specific Point</h4>
                 <p style="margin: 0 0 0.65rem 0; font-size: 0.95rem;">
                     If a question only asks for the <strong>numerical value</strong> of $\dfrac{d^2y}{dx^2}$ at a given point—not a general formula—Route B saves huge amounts of algebra. Find $\dfrac{d^2y}{dx^2}$ at $(2, 2)$ for the curve $x^3 + y^3 = 16$.
                 </p>
@@ -665,7 +668,7 @@
                     </li>
                 </ol>
                 <p style="margin: 0.65rem 0 0 0; font-size: 0.92rem; line-height: 1.6;">
-                    <em>Interpretation:</em> At $(2, 2)$, the curve has slope $-1$ and second derivative $-2 < 0$, so it is falling and bending concave down. (If you want the general formula, solving Step 2 algebraically and using $x^3 + y^3 = 16$ gives $\frac{d^2y}{dx^2} = -\frac{32x}{y^5}$, which also evaluates to $-\frac{64}{32} = -2$.)
+                    <em>Interpretation:</em> At $(2, 2)$, the curve has slope $-1$ and second derivative $-2 &lt; 0$, so it is falling and bending concave down. (If you want the general formula, solving Step 2 algebraically and using $x^3 + y^3 = 16$ gives $\frac{d^2y}{dx^2} = -\frac{32x}{y^5}$, which also evaluates to $-\frac{64}{32} = -2$.)
                 </p>
             </div>
 
@@ -680,7 +683,6 @@
                 </ul>
             </div>
 
-
             <h3>Logarithmic Differentiation: Know Which Rule to Pick</h3>
             <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
                 Every time you see an exponent in calculus, pause for two seconds and ask one question: <strong>where does the variable $x$ live?</strong> Does it sit in the base, in the exponent, nowhere, or in <em>both</em> places at once? Each of those four setups belongs to a completely different differentiation rule:
@@ -689,22 +691,22 @@
             <!-- FOUR-CASE EXPONENT DECISION GRID -->
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1.25rem 0 1.5rem 0;">
                 <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #64748b; border-radius: 8px; padding: 1.05rem;">
-                    <div style="font-size: 0.74rem; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">1. $x$ Is Nowhere</div>
+                    <div style="font-size: 0.74rem; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">1. <span style="text-transform: none;">$x$</span> Is Nowhere</div>
                     <h4 style="margin: 0 0 0.35rem 0; color: #0f172a; font-size: 0.98rem;">$y = 2^5$ <span style="font-weight: 500; color: #64748b; font-size: 0.85rem;">(number ^ number)</span></h4>
                     <p style="margin: 0; color: #334155; font-size: 0.89rem; line-height: 1.55;">Just a fixed number ($32$). Use the <strong>Constant Rule</strong>: $y' = \mathbf{0}$.</p>
                 </div>
                 <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #0284c7; border-radius: 8px; padding: 1.05rem;">
-                    <div style="font-size: 0.74rem; font-weight: 800; color: #0369a1; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">2. $x$ Is in the Base Only</div>
+                    <div style="font-size: 0.74rem; font-weight: 800; color: #0369a1; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">2. <span style="text-transform: none;">$x$</span> Is in the Base Only</div>
                     <h4 style="margin: 0 0 0.35rem 0; color: #0f172a; font-size: 0.98rem;">$y = x^5$ <span style="font-weight: 500; color: #64748b; font-size: 0.85rem;">(variable ^ number)</span></h4>
                     <p style="margin: 0; color: #334155; font-size: 0.89rem; line-height: 1.55;">Fixed exponent. Use the <strong>Power Rule</strong>: $y' = \mathbf{5x^4}$.</p>
                 </div>
                 <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #10b981; border-radius: 8px; padding: 1.05rem;">
-                    <div style="font-size: 0.74rem; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">3. $x$ Is in the Exponent Only</div>
+                    <div style="font-size: 0.74rem; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">3. <span style="text-transform: none;">$x$</span> Is in the Exponent Only</div>
                     <h4 style="margin: 0 0 0.35rem 0; color: #0f172a; font-size: 0.98rem;">$y = 5^x$ <span style="font-weight: 500; color: #64748b; font-size: 0.85rem;">(number ^ variable)</span></h4>
                     <p style="margin: 0; color: #334155; font-size: 0.89rem; line-height: 1.55;">Fixed base. Use the <strong>Exponential Rule</strong>: $y' = \mathbf{5^x \ln 5}$.</p>
                 </div>
                 <div style="background: #f5f3ff; border: 1px solid #ddd6fe; border-top: 4px solid #7c3aed; border-radius: 8px; padding: 1.05rem;">
-                    <div style="font-size: 0.74rem; font-weight: 800; color: #6d28d9; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">4. $x$ Is in Both Places</div>
+                    <div style="font-size: 0.74rem; font-weight: 800; color: #6d28d9; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">4. <span style="text-transform: none;">$x$</span> Is in Both Places</div>
                     <h4 style="margin: 0 0 0.35rem 0; color: #0f172a; font-size: 0.98rem;">$y = x^x$ <span style="font-weight: 500; color: #6d28d9; font-size: 0.85rem;">(variable ^ variable)</span></h4>
                     <p style="margin: 0; color: #334155; font-size: 0.89rem; line-height: 1.55;">Neither old rule works! Use <strong>Logarithmic Differentiation</strong>.</p>
                 </div>
@@ -781,9 +783,9 @@
                 </ol>
             </div>
 
-            <!-- WORKED EXAMPLE 2: y = x^x -->
+            <!-- WORKED EXAMPLE 4: y = x^x -->
             <div class="worked-example-box" style="border-left-color: #8b5cf6; background: #f5f3ff; border-color: #ddd6fe;">
-                <h4 style="color: #6d28d9;">🧮 Worked Example 2 (Mandatory Case): Differentiating $y = x^x$ ($x > 0$)</h4>
+                <h4 style="color: #6d28d9;">🧮 Worked Example 4 (Mandatory Case): Differentiating $y = x^x$ ($x &gt; 0$)</h4>
                 <p style="margin: 0 0 0.65rem 0; font-size: 0.95rem;">
                     Here $x$ appears in both the base and the exponent, so we <em>must</em> use logarithmic differentiation.
                 </p>
@@ -804,9 +806,9 @@
                 </p>
             </div>
 
-            <!-- WORKED EXAMPLE 3: PRODUCT / QUOTIENT / ROOT MONSTER -->
+            <!-- WORKED EXAMPLE 5: PRODUCT / QUOTIENT / ROOT MONSTER -->
             <div class="worked-example-box">
-                <h4>🧮 Worked Example 3 (Time-Saver Case): Crushing a Fraction Monster Without the Quotient Rule</h4>
+                <h4>🧮 Worked Example 5 (Time-Saver Case): Crushing a Fraction Monster Without the Quotient Rule</h4>
                 <p style="margin: 0 0 0.65rem 0; font-size: 0.95rem;">
                     Differentiate $y = \dfrac{x^3 \sqrt{x + 1}}{(2x - 1)^4}$. Doing this directly would require a Quotient Rule wrapped around a Product Rule wrapped around two Chain Rules. Watch how logarithms flatten it into three tiny pieces:
                 </p>
@@ -1512,22 +1514,92 @@
                 In Lecture 12, we saw that zooming in on any smooth curve makes it look like a straight line—its tangent line. That single geometric property powers two huge computational tools: estimating messy function values without a calculator (<strong>Linear Approximation</strong>) and solving equations that algebra cannot touch (<strong>Newton's Method</strong>).
             </p>
 
+            <h3>Linear Approximation: "Start Here + Slope &times; Step"</h3>
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                Suppose you want $f(x)$ at a tricky input $x$, but you already know everything cleanly at a nearby "anchor" point $x = a$. Instead of evaluating the curvy function $f(x)$, hop along the straight tangent line starting at $(a, f(a))$ with slope $f'(a)$:
+            </p>
+
             <div class="definition-box" style="border-left-color: #d97706; background: #fffbeb;">
-                <h4 style="margin: 0 0 0.5rem 0; color: #b45309; font-size: 1.08rem;">Linear Approximation (The Tangent Line Estimate)</h4>
+                <h4 style="margin: 0 0 0.5rem 0; color: #b45309; font-size: 1.08rem;">Linear Approximation Formula</h4>
                 <p style="margin: 0 0 0.5rem 0; color: #92400e; font-size: 0.95rem; line-height: 1.6;">
-                    Near a known anchor point $x = a$, a differentiable function $f(x)$ is closely approximated by its tangent line $L(x)$:
+                    Near $x = a$, the tangent line $L(x)$ approximates $f(x)$ via:
                 </p>
                 <div style="text-align: center; margin: 0.65rem 0; font-size: 1.15rem; font-weight: bold; color: #0f172a;">
-                    $$f(x) \approx L(x) = f(a) + f'(a)(x - a)$$
+                    $$f(x) \approx L(x) = \underbrace{f(a)}_{\text{start height}} + \underbrace{f'(a)}_{\text{slope}} \cdot \underbrace{(x - a)}_{\text{horizontal step}}$$
                 </div>
                 <p style="margin: 0; color: #92400e; font-size: 0.93rem;">
-                    <strong>Quick Example:</strong> Estimate $\sqrt{4.1}$ using $f(x) = \sqrt{x}$ anchored at $a = 4$. Since $f(4) = 2$ and $f'(4) = \frac{1}{2\sqrt{4}} = 0.25$, we get $\sqrt{4.1} \approx 2 + 0.25(0.1) = \mathbf{2.025}$ (the true value is $2.024845\dots$—accurate to 4 significant digits in two seconds of mental arithmetic).
+                    <strong>Quick Example:</strong> Estimate $\sqrt{4.1}$ using $f(x) = \sqrt{x}$ anchored at $a = 4$. Since $f(4) = 2$ and $f'(4) = \frac{1}{2\sqrt{4}} = 0.25$, we get $\sqrt{4.1} \approx 2 + 0.25(0.1) = \mathbf{2.025}$ (true value: $2.024845\dots$).
+                </p>
+            </div>
+
+            <!-- VISUALIZATION: TANGENT LINE APPROXIMATION & CONCAVITY -->
+            <div class="diagram-card">
+                <div class="diagram-stage">
+                    <svg viewBox="0 0 620 245" style="width: 100%; max-width: 600px; height: auto; display: block;" role="img" aria-label="Tangent line approximation L(x) at anchor a showing f(x) is approximated by f(a) + f'(a)(x - a) and how concavity determines over- or under-estimation">
+                        <!-- Axes -->
+                        <line x1="50" y1="195" x2="365" y2="195" stroke="#94a3b8" stroke-width="1.5" />
+                        <line x1="75" y1="212" x2="75" y2="22" stroke="#94a3b8" stroke-width="1.5" />
+                        <text x="373" y="199" font-size="11.5" font-weight="bold" fill="#64748b">x</text>
+                        <text x="67" y="27" font-size="11.5" font-weight="bold" fill="#64748b" text-anchor="end">y</text>
+
+                        <!-- Concave-Down Curve f(x) = sqrt(x) -->
+                        <path d="M 75 195 Q 175 105, 345 42" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+
+                        <!-- Anchor x = a (X = 165, Y = 128) and Target x (X = 275) -->
+                        <line x1="165" y1="128" x2="165" y2="195" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+                        <line x1="275" y1="68" x2="275" y2="195" stroke="#0284c7" stroke-width="1.25" stroke-dasharray="3,3" />
+
+                        <!-- Tangent Line through (165, 128) with slope ~ -0.58 -->
+                        <line x1="95" y1="168.5" x2="325" y2="35.5" stroke="#d97706" stroke-width="2.25" stroke-linecap="round" />
+
+                        <!-- Points -->
+                        <circle cx="165" cy="128" r="5" fill="#d97706" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="275" cy="68" r="4.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="275" cy="64.5" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5" />
+
+                        <!-- Labels -->
+                        <text x="165" y="211" font-size="11.5" font-style="italic" font-weight="700" fill="#475569" text-anchor="middle">a</text>
+                        <text x="275" y="211" font-size="11.5" font-style="italic" font-weight="700" fill="#0369a1" text-anchor="middle">x</text>
+                        <text x="155" y="120" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="end" font-family="monospace">(a, f(a))</text>
+                        <text x="330" y="34" font-size="11" font-weight="800" fill="#b45309" font-family="monospace">L(x)</text>
+                        <text x="348" y="47" font-size="11" font-weight="800" fill="#0f172a" font-family="monospace">f(x)</text>
+
+                        <!-- Right Summary Card -->
+                        <rect x="392" y="26" width="206" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" />
+                        <text x="408" y="50" font-size="11.5" font-weight="800" fill="#0f172a" font-family="system-ui, sans-serif">Reading the Error Sign</text>
+                        <line x1="408" y1="62" x2="582" y2="62" stroke="#e2e8f0" stroke-width="1" />
+                        <text x="408" y="84" font-size="10.5" font-weight="700" fill="#b45309" font-family="system-ui, sans-serif">Concave down (f'' &lt; 0):</text>
+                        <text x="408" y="100" font-size="10" fill="#334155" font-family="system-ui, sans-serif">Tangent sits ABOVE curve</text>
+                        <text x="408" y="115" font-size="10" fill="#047857" font-family="monospace">L(x) ≥ f(x)  (overestimate)</text>
+                        <line x1="408" y1="130" x2="582" y2="130" stroke="#e2e8f0" stroke-width="1" />
+                        <text x="408" y="152" font-size="10.5" font-weight="700" fill="#0369a1" font-family="system-ui, sans-serif">Concave up (f'' &gt; 0):</text>
+                        <text x="408" y="168" font-size="10" fill="#334155" font-family="system-ui, sans-serif">Tangent sits BELOW curve</text>
+                        <text x="408" y="183" font-size="10" fill="#0369a1" font-family="monospace">L(x) ≤ f(x)  (underestimate)</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="worked-example-box">
+                <h4>🧮 Worked Example 1: Linear Approximation of $e^{0.02}$</h4>
+                <p style="margin: 0 0 0.6rem 0; font-size: 0.95rem; line-height: 1.65;">
+                    Let $f(x) = e^x$ and choose the convenient anchor $a = 0$, where $f(0) = e^0 = 1$ and $f'(0) = e^0 = 1$.
+                </p>
+                <p style="margin: 0; font-size: 0.95rem; line-height: 1.7;">
+                    For $x = 0.02$:
+                    $$e^{0.02} \approx L(0.02) = 1 + 1(0.02 - 0) = \mathbf{1.02}$$
+                    Because $f''(x) = e^x > 0$ (concave up), the tangent line stays below the curve—so $1.02$ is a slight underestimate (true value: $1.020201\dots$).
                 </p>
             </div>
 
             <h3>Newton's Method: Surfing Tangent Lines to a Root</h3>
             <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
-                Suppose you need to solve $f(x) = 0$ (such as $x^2 - 2 = 0$ or $\cos x = x$), where there is no quadratic formula to rescue you. Start with a rough guess $x_0$, draw the tangent line to the curve at $(x_0, f(x_0))$, and slide down that straight line until it hits the $x$-axis. Call that crossing point $x_1$, then repeat. Setting $L(x_{n+1}) = f(x_n) + f'(x_n)(x_{n+1} - x_n) = 0$ gives <strong>Newton's Iteration Formula</strong>:
+                Suppose you need to solve $f(x) = 0$—such as $x^3 - 2x - 5 = 0$ or $\cos x - x = 0$—where standard algebra cannot isolate $x$. Start with a rough guess $x_0$, draw the tangent line to the curve at $(x_0, f(x_0))$, and follow that straight line down until it hits the $x$-axis. Call that $x$-intercept $x_1$, and repeat.
+            </p>
+
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                Setting the tangent line height at the next guess $x_{n+1}$ equal to zero:
+                $$0 = f(x_n) + f'(x_n)(x_{n+1} - x_n) \implies x_{n+1} - x_n = -\frac{f(x_n)}{f'(x_n)}$$
+                gives <strong>Newton's Iteration Formula</strong>:
             </p>
 
             <div style="text-align: center; margin: 1rem 0; font-size: 1.15rem; font-weight: bold; color: #0f172a;">
@@ -1579,9 +1651,30 @@
                 </div>
             </div>
 
-            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
-                When Newton's Method works, it typically <strong>doubles the number of accurate decimal digits on every single step</strong> (from $2.0 \to 1.5 \to 1.4167 \to 1.4142156\dots$ in just three iterations). Watch out for two failure modes: landing on a flat spot where $f'(x_n) = 0$ (dividing by zero sends the tangent parallel to the $x$-axis) or starting too far from the root and getting trapped in an oscillating cycle.
-            </p>
+            <div class="worked-example-box" style="border-left-color: #0284c7; background: #f0f9ff; border-color: #bae6fd;">
+                <h4 style="color: #0369a1;">🧮 Worked Example 2: Solving $\cos x = x$ Step by Step</h4>
+                <p style="margin: 0 0 0.65rem 0; font-size: 0.95rem; line-height: 1.65;">
+                    Rewrite as $f(x) = \cos x - x = 0$, so $f'(x) = -\sin x - 1$. Starting with $x_0 = 1$ (in radians):
+                </p>
+                <ol style="margin: 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.7;">
+                    <li><strong>Iteration 1:</strong>
+                        $$x_1 = 1 - \frac{\cos 1 - 1}{-\sin 1 - 1} \approx 1 - \frac{0.54030 - 1}{-0.84147 - 1} = 1 - \frac{-0.45970}{-1.84147} \approx \mathbf{0.75036}$$
+                    </li>
+                    <li><strong>Iteration 2:</strong> Plugging $x_1 \approx 0.75036$ into $x_2 = x_1 - \dfrac{\cos x_1 - x_1}{-\sin x_1 - 1}$ gives $\mathbf{x_2 \approx 0.73911}$, and one more step lands on $\mathbf{x_3 \approx 0.73909}$ (accurate to five decimal places).</li>
+                </ol>
+            </div>
+
+            <div class="aside-box">
+                <h4>⚠️ Two Ways Newton's Method Can Stumble</h4>
+                <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.65;">
+                    <li style="margin-bottom: 0.45rem;">
+                        <strong>Zero slope ($f'(x_n) = 0$):</strong> A horizontal tangent line never crosses the $x$-axis, and dividing by $f'(x_n) = 0$ blows up the formula. Pick a slightly different starting guess $x_0$.
+                    </li>
+                    <li>
+                        <strong>Bad initial guess far from the root:</strong> On a wavy or steep curve, starting far away can bounce you toward the wrong root or trap you in a repeating loop. Always sketch or test a couple of points first to pick a sensible $x_0$.
+                    </li>
+                </ul>
+            </div>
 
             <!-- ================================================================= -->
             <!-- SECTION 5: COMPLETE CURVE SKETCHING WORKFLOW                      -->
