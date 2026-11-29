@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 5: Derivatives & Optimisation | MTHS120</title>
+    <title>Week 5: Derivatives &amp; Optimisation | MTHS120</title>
     <!-- KaTeX Integration -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
@@ -11,48 +11,290 @@
             onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
     <style>
         :root {
-            --bg: #f8fafc; --text: #0f172a; --card: #ffffff; --border: #cbd5e1;
-            --accent: #d97706; --accent-hover: #b45309;
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --card: #ffffff;
+            --border: #cbd5e1;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --bonus: #7c3aed;
+            --bonus-hover: #6d28d9;
             --font-ui: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
-        body { font-family: var(--font-ui); background: var(--bg); color: var(--text); line-height: 1.6; margin: 0; padding: 2rem; }
-        .container { max-width: 1200px; margin: 0 auto; }
-        .header { border-bottom: 2px solid var(--border); padding-bottom: 1rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-        .module-content { background: var(--card); padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03); margin-bottom: 2rem; border: 1px solid var(--border); }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { max-width: 100%; overflow-x: hidden; }
+        body {
+            font-family: var(--font-ui);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+        }
+        .container { max-width: 1200px; margin: 0 auto; width: 100%; }
 
-        .intro-lead { font-size: 1.05rem; color: #1e293b; line-height: 1.75; margin-bottom: 2rem; background: #f8fafc; padding: 1.75rem; border-radius: 8px; border: 1px solid var(--border); border-left: 5px solid var(--accent); }
+        .header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+        }
+        .nav-btn-group {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        .nav-btn {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.85rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .nav-btn:hover { background: #e2e8f0; border-color: #94a3b8; }
+
+        .module-content {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .intro-lead {
+            font-size: 1.05rem;
+            color: #1e293b;
+            line-height: 1.75;
+            margin-bottom: 2rem;
+            background: #f8fafc;
+            padding: 1.75rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--accent);
+        }
         .intro-lead h3 { margin-top: 0; margin-bottom: 0.75rem; color: #0f172a; font-size: 1.25rem; }
         .intro-lead p { margin: 0 0 1rem 0; }
         .intro-lead p:last-child { margin-bottom: 0; }
 
-        .orientation-section { margin: 2rem 0 2.5rem 0; color: #334155; line-height: 1.75; font-size: 1rem; }
-        .orientation-section h3 { margin-top: 0; color: #0f172a; font-size: 1.25rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+        .orientation-section {
+            margin: 2rem 0 2.5rem 0;
+            color: #334155;
+            line-height: 1.75;
+            font-size: 1rem;
+        }
+        .orientation-section h3 {
+            margin-top: 0;
+            color: #0f172a;
+            font-size: 1.25rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
         .orientation-section p { margin-bottom: 1.15rem; }
 
-        h2 { border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; margin-top: 2.5rem; color: #0f172a; font-family: var(--font-ui); scroll-margin-top: 2rem; }
-        h3 { color: #1e293b; margin-top: 1.5rem; font-family: var(--font-ui); scroll-margin-top: 2rem; }
+        h2 {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+            margin-top: 2.5rem;
+            color: #0f172a;
+            font-family: var(--font-ui);
+            scroll-margin-top: 2rem;
+        }
+        h3 {
+            color: #1e293b;
+            margin-top: 1.5rem;
+            font-family: var(--font-ui);
+            scroll-margin-top: 2rem;
+        }
 
-        .lecture-card { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; transition: transform 0.15s ease, box-shadow 0.15s ease; }
-        .lecture-card:hover { transform: translateY(-2px); box-shadow: 0 6px 12px -2px rgba(0,0,0,0.08); border-color: var(--accent); }
+        .lecture-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .lecture-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.08);
+            border-color: var(--accent);
+        }
+        .lecture-card.bonus-card {
+            background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%);
+            border-color: #ddd6fe;
+            border-left: 5px solid var(--bonus);
+        }
+        .lecture-card.bonus-card:hover {
+            border-color: var(--bonus);
+        }
         .lecture-card h3 { margin-top: 0; color: #0f172a; }
-        .lecture-badge { display: inline-block; background: var(--accent); color: white; padding: 0.2rem 0.55rem; border-radius: 4px; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 0.5rem; }
 
-        .assessment-alert { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 5px solid #10b981; padding: 1.5rem; border-radius: 8px; margin: 2rem 0; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
-        .assessment-alert.critical { background: #fef2f2; border-color: #fecaca; border-left-color: #ef4444; }
+        .lecture-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .lecture-badge.bonus-badge { background: var(--bonus); }
+
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+            padding: 0.45rem 0.9rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            white-space: nowrap;
+        }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-primary.bonus-btn { background: var(--bonus); }
+        .btn-primary.bonus-btn:hover { background: var(--bonus-hover); }
+
+        .btn-practice {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+            padding: 0.42rem 0.85rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.86rem;
+            white-space: nowrap;
+        }
+        .btn-practice:hover { background: #d1fae5; }
+
+        .btn-audio {
+            background: #f0f9ff;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+            padding: 0.42rem 0.85rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.86rem;
+            white-space: nowrap;
+        }
+        .btn-audio:hover { background: #e0f2fe; }
+
+        .topic-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin: 0 0 1.1rem 0;
+        }
+        .topic-pill {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #5b21b6;
+            background: #ede9fe;
+            border: 1px solid #ddd6fe;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+        }
+
+        .assessment-alert {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-left: 5px solid #10b981;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+        .assessment-alert.critical {
+            background: #fef2f2;
+            border-color: #fecaca;
+            border-left-color: #ef4444;
+        }
         .assessment-alert.critical h3 { color: #b91c1c; }
         .assessment-alert.critical p { color: #7f1d1d; }
-        .assessment-alert h3 { margin: 0 0 0.5rem 0; color: #047857; font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
-        .assessment-alert p { margin: 0; color: #065f46; font-size: 1.05rem; line-height: 1.6; }
+        .assessment-alert h3 {
+            margin: 0 0 0.5rem 0;
+            color: #047857;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .assessment-alert p {
+            margin: 0;
+            color: #065f46;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .footer-nav {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
 
         /* Mobile-first adjustments */
         @media (max-width: 768px) {
-            .katex-display { overflow-x: auto !important; overflow-y: hidden !important; -webkit-overflow-scrolling: touch !important; max-width: 100% !important; padding: 0.25rem 0 !important; }
+            .katex-display {
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                -webkit-overflow-scrolling: touch !important;
+                max-width: 100% !important;
+                padding: 0.25rem 0 !important;
+            }
             body { background: #ffffff; padding: 1rem 0.75rem; }
             .container { max-width: 100%; margin: 0; }
-            .module-content { background: transparent; padding: 0; border: none; border-radius: 0; box-shadow: none; margin-bottom: 1rem; }
+            .module-content {
+                background: transparent;
+                padding: 0;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+                margin-bottom: 1rem;
+            }
             .header { padding-bottom: 0.75rem; margin-bottom: 1.25rem; }
-            .header > div:last-child, .nav-btn-group { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; width: 100% !important; gap: 0.5rem !important; }
-            .header > div:last-child a, .nav-btn-group a { flex: 1 1 0 !important; min-width: 0 !important; text-align: center !important; padding: 0.55rem 0.4rem !important; font-size: 0.82rem !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+            .header > .nav-btn-group, .footer-nav {
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                width: 100% !important;
+                gap: 0.5rem !important;
+            }
+            .header > .nav-btn-group a, .footer-nav a {
+                flex: 1 1 0 !important;
+                min-width: 0 !important;
+                text-align: center !important;
+                padding: 0.55rem 0.4rem !important;
+                font-size: 0.82rem !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
             p, div, li, blockquote { word-break: break-word; overflow-wrap: break-word; }
         }
     </style>
@@ -60,11 +302,11 @@
 <body>
     <div class="container">
         <!-- TOP NAVIGATION HEADER -->
-        <div class="header" style="border-bottom: 2px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; display: flex; flex-direction: column; align-items: center; gap: 1.25rem;">
-            <div class="nav-btn-group" style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; width: 100%;">
-                <a href="week4.html" style="background: #f1f5f9; color: #475569; border: 1px solid var(--border); padding: 0.5rem 0.85rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.88rem; text-align: center; white-space: nowrap;">&larr; Prev Week</a>
-                <a href="index.html" style="background: #f1f5f9; color: #475569; border: 1px solid var(--border); padding: 0.5rem 0.85rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.88rem; text-align: center; white-space: nowrap;">&#8962; Curriculum Index</a>
-                <a href="week6.html" style="background: #f1f5f9; color: #475569; border: 1px solid var(--border); padding: 0.5rem 0.85rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.88rem; text-align: center; white-space: nowrap;">Next Week &rarr;</a>
+        <div class="header">
+            <div class="nav-btn-group">
+                <a href="week4.html" class="nav-btn">&larr; Prev Week</a>
+                <a href="index.html" class="nav-btn">&#8962; Curriculum Index</a>
+                <a href="week6.html" class="nav-btn">Next Week &rarr;</a>
             </div>
             <div style="text-align: center; width: 100%; min-width: 0;">
                 <h1 style="margin: 0; line-height: 1.3; font-size: 1.5rem;">Week 5 Overview Hub</h1>
@@ -73,8 +315,8 @@
 
         <div class="module-content">
             <!-- HERO IMAGE -->
-            <div style="margin-bottom: 2rem; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);">
-                <img src="images/chapter5-hero.jpg" alt="Week 5: Derivatives & Optimisation - UNE Mechanical Labs" style="width: 100%; height: auto; display: block;">
+            <div style="margin-bottom: 2rem; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);">
+                <img src="images/chapter5-hero.jpg" alt="Week 5: Derivatives &amp; Optimisation - UNE Mechanical Labs" style="width: 100%; height: auto; display: block;">
             </div>
 
             <!-- EMPATHETIC ORIENTATION LEAD -->
@@ -92,7 +334,7 @@
             <div class="assessment-alert critical">
                 <h3>⚠️ Critical Administrative Deadline</h3>
                 <p>
-                    Week 5 commences on <strong>Census Day</strong>. Please ensure all your enrolment and financial arrangements for the Trimester are finalized prior to this date.
+                    Week 5 commences on <strong>Census Day</strong>. Please ensure all your enrolment and financial arrangements for the Trimester are finalised prior to this date.
                 </p>
             </div>
 
@@ -100,16 +342,19 @@
             <div class="orientation-section">
                 <h3>The Big Picture: Moving from Secants to Optimisation</h3>
                 <p>
-                    In <strong>Lecture 12 (Rates of Change & Derivatives)</strong>, we bridge the gap between average and instantaneous speed. By shrinking the interval of a secant line down to exactly zero, we define the tangent line, solve the $0/0$ paradox, and officially give birth to the limit definition of the derivative.
+                    In <strong>Lecture 12 (Rates of Change &amp; Derivatives)</strong>, we bridge the gap between average and instantaneous speed. By shrinking the interval of a secant line down to zero, we define the tangent line, solve the $0/0$ paradox, explore local linearity, and officially give birth to the limit definition of the derivative.
                 </p>
                 <p>
-                    <strong>Lecture 13 (Derivatives of Elementary Functions)</strong> moves us away from computing limits from first principles. Instead, we build our "Lego brick" rules for differentiation: the Power, Product, Quotient, and Chain rules, allowing us to compute instantaneous rates of change for any algebraic or transcendental function on the fly.
+                    <strong>Lecture 13 (Derivatives of Elementary Functions)</strong> moves us away from computing limits from first principles. We anchor powers, sine/cosine, and $e^x$ in physical geometry, then forge our "Lego brick" assembly rules: the Product, Quotient, Chain, and Inverse Function rules.
                 </p>
                 <p>
-                    In <strong>Lecture 14 (Monotone Functions and Concavity)</strong>, we learn to read a function's mind. By tracking the sign of the first derivative $f'(x)$ and the second derivative $f''(x)$, we can perfectly map where a curve is climbing, falling, or changing its structural bend (points of inflection).
+                    In <strong>Lecture 14 (Monotone Functions &amp; Concavity)</strong>, we learn to map curve shapes without plotting points. Using Rolle's Theorem and the Mean Value Theorem, we link local derivatives to global behaviour, classify critical points via the First and Second Derivative Tests, and locate concavity and points of inflection.
                 </p>
                 <p>
-                    In <strong>Lecture 15 (Application: Optimisation)</strong>, we deploy our new analytical tools into the real world. We will hunt down absolute and relative extrema—the exact mathematical peaks and valleys (stationary points and critical points) where natural systems and business models operate at peak efficiency.
+                    In <strong>Lecture 15 (Application: Optimisation)</strong>, we deploy differential calculus on real-world constraints. We separate local from global extrema, use the Extreme Value Theorem and Closed Interval Method to check endpoints and corners, solve the river paddock problem, and diagnose when the Second Derivative Test fails.
+                </p>
+                <p>
+                    Finally, the <strong>Week 5 Bonus Hub (Closing the Differentiation Gaps)</strong> rounds out the complete single-variable differentiation toolkit—covering implicit and logarithmic differentiation, an interactive related rates lab, L'Hôpital's Rule, linear approximation and Newton's Method, full curve sketching, and quick-reference bridges to Taylor polynomials, parametric curves, and hyperbolic derivatives.
                 </p>
             </div>
 
@@ -122,7 +367,7 @@
             </div>
 
             <!-- WEEK 5 PODCAST COMPONENT -->
-            <div id="podcast" class="podcast-card" style="background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0 2rem 0; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
+            <div id="podcast" class="podcast-card" style="background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0 2rem 0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);">
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
                     <div>
                         <span style="display: inline-block; background: #fef3c7; color: #92400e; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.2rem 0.55rem; border-radius: 4px; margin-bottom: 0.35rem; border: 1px solid #fde68a;">
@@ -140,7 +385,7 @@
                 </div>
                 <div style="width: 100%; margin-top: 0.5rem;">
                     <audio controls preload="metadata" style="width: 100%; height: 42px; border-radius: 6px;">
-                        <!-- Placeholder for Week 5 audio -->
+                        <!-- Placeholder for Week 5 overview audio -->
                         <source src="#" type="audio/mp4">
                         Your browser does not support the audio element.
                     </audio>
@@ -149,18 +394,19 @@
 
             <div style="margin: 2rem 0;">
                 <h2 style="margin-top: 0;">Weekly Lecture Modules</h2>
-                <p style="color: #475569; font-size: 1.05rem;">Select a lecture module below to begin:</p>
+                <p style="color: #475569; font-size: 1.05rem;">Select a lecture module, audio deep dive, or practice set below to begin:</p>
             </div>
 
             <!-- LECTURE 12 CARD -->
             <div class="lecture-card">
                 <span class="lecture-badge">Lecture 12</span>
-                <h3><a href="week5-lecture12.html" style="color: inherit; text-decoration: none;">Rates of Change & Derivatives &rarr;</a></h3>
-                <p style="color: #334155; margin-bottom: 1.0rem;">
-                    Bridge the gap between average and instantaneous speed. We shrink the secant line down to zero to define the tangent line, officially giving birth to Differential Calculus and the limit definition of the derivative.
+                <h3><a href="week5-lecture12.html" style="color: inherit; text-decoration: none;">Rates of Change &amp; Derivatives &rarr;</a></h3>
+                <p style="color: #334155; margin-bottom: 1rem;">
+                    Bridge the gap between average and instantaneous speed. Shrink the secant line down to zero to conquer the $0/0$ paradox, differentiate from first principles, and explore local linearity and where differentiability breaks down.
                 </p>
-                <div>
-                    <a href="week5-lecture12.html" style="background: var(--accent); color: white; padding: 0.45rem 0.9rem; border-radius: 5px; text-decoration: none; font-weight: 600; font-size: 0.88rem;">Open Lecture 12 &rarr;</a>
+                <div class="card-actions">
+                    <a href="week5-lecture12.html" class="btn-primary">Open Lecture 12 &rarr;</a>
+                    <a href="week5-lecture12.html#podcast" class="btn-audio">🎧 Audio Deep Dive</a>
                 </div>
             </div>
 
@@ -168,23 +414,27 @@
             <div class="lecture-card">
                 <span class="lecture-badge">Lecture 13</span>
                 <h3><a href="week5-lecture13.html" style="color: inherit; text-decoration: none;">Derivatives of Elementary Functions &rarr;</a></h3>
-                <p style="color: #334155; margin-bottom: 1.0rem;">
-                    Bypass limit calculations by mastering the algebraic rules of differentiation. We cover the Power rule, Product and Quotient mechanics, and the all-important Chain rule for nested functions.
+                <p style="color: #334155; margin-bottom: 1rem;">
+                    Bypass limit calculations by grounding powers, sine/cosine, and $e^x$ in physical geometry, then assembling the calculus machine with the Product, Quotient, Chain, and Inverse Function rules.
                 </p>
-                <div>
-                    <a href="week5-lecture13.html" style="background: var(--accent); color: white; padding: 0.45rem 0.9rem; border-radius: 5px; text-decoration: none; font-weight: 600; font-size: 0.88rem;">Open Lecture 13 &rarr;</a>
+                <div class="card-actions">
+                    <a href="week5-lecture13.html" class="btn-primary">Open Lecture 13 &rarr;</a>
+                    <a href="week5-lecture13-practice.html" class="btn-practice">✎ Practice Problems</a>
+                    <a href="week5-lecture13.html#podcast" class="btn-audio">🎧 Audio Deep Dive</a>
                 </div>
             </div>
 
             <!-- LECTURE 14 CARD -->
             <div class="lecture-card">
                 <span class="lecture-badge">Lecture 14</span>
-                <h3><a href="week5-lecture14.html" style="color: inherit; text-decoration: none;">Monotone Functions & Concavity &rarr;</a></h3>
-                <p style="color: #334155; margin-bottom: 1.0rem;">
-                    Learn to reconstruct the physical shape of a curve by analyzing its telemetry. We use the first derivative to track increasing/decreasing intervals and the second derivative to find points of inflection and structural bends.
+                <h3><a href="week5-lecture14.html" style="color: inherit; text-decoration: none;">Monotone Functions &amp; Concavity &rarr;</a></h3>
+                <p style="color: #334155; margin-bottom: 1rem;">
+                    Map curve shapes without plotting points by analysing derivative telemetry. Master Rolle's Theorem, the Mean Value Theorem, critical points, the First Derivative Test, concavity, points of inflection, and the Second Derivative Test.
                 </p>
-                <div>
-                    <a href="week5-lecture14.html" style="background: var(--accent); color: white; padding: 0.45rem 0.9rem; border-radius: 5px; text-decoration: none; font-weight: 600; font-size: 0.88rem;">Open Lecture 14 &rarr;</a>
+                <div class="card-actions">
+                    <a href="week5-lecture14.html" class="btn-primary">Open Lecture 14 &rarr;</a>
+                    <a href="week5-lecture14-practice.html" class="btn-practice">✎ Practice Problems</a>
+                    <a href="week5-lecture14.html#podcast" class="btn-audio">🎧 Audio Deep Dive</a>
                 </div>
             </div>
 
@@ -192,19 +442,41 @@
             <div class="lecture-card">
                 <span class="lecture-badge">Lecture 15</span>
                 <h3><a href="week5-lecture15.html" style="color: inherit; text-decoration: none;">Application: Optimisation &rarr;</a></h3>
-                <p style="color: #334155; margin-bottom: 1.0rem;">
-                    Apply calculus to the real world by finding the exact points where systems peak or bottom out. Master the identification of stationary points, critical points, and the deployment of the First and Second Derivative Tests.
+                <p style="color: #334155; margin-bottom: 1rem;">
+                    Find the best and worst scenarios under real-world constraints. Distinguish local from global extrema, apply the Extreme Value Theorem and Closed Interval Method, solve the river paddock problem, and diagnose when the Second Derivative Test fails.
                 </p>
-                <div>
-                    <a href="week5-lecture15.html" style="background: var(--accent); color: white; padding: 0.45rem 0.9rem; border-radius: 5px; text-decoration: none; font-weight: 600; font-size: 0.88rem;">Open Lecture 15 &rarr;</a>
+                <div class="card-actions">
+                    <a href="week5-lecture15.html" class="btn-primary">Open Lecture 15 &rarr;</a>
+                    <a href="week5-lecture15-practice.html" class="btn-practice">✎ Practice Problems</a>
+                    <a href="week5-lecture15.html#podcast" class="btn-audio">🎧 Audio Deep Dive</a>
+                </div>
+            </div>
+
+            <!-- BONUS HUB CARD -->
+            <div class="lecture-card bonus-card">
+                <span class="lecture-badge bonus-badge">Bonus Reference Hub</span>
+                <h3><a href="week5-bonus.html" style="color: inherit; text-decoration: none;">Closing the Differentiation Gaps &rarr;</a></h3>
+                <p style="color: #334155; margin-bottom: 0.85rem;">
+                    A self-contained companion module covering the classic single-variable differentiation topics that sit outside Lectures 12–15, complete with an interactive Related Rates stepper lab and visual diagrams.
+                </p>
+                <div class="topic-pills">
+                    <span class="topic-pill">Implicit &amp; Logarithmic</span>
+                    <span class="topic-pill">Related Rates Lab</span>
+                    <span class="topic-pill">L'Hôpital's Rule</span>
+                    <span class="topic-pill">Linear Approx &amp; Newton's Method</span>
+                    <span class="topic-pill">Curve Sketching</span>
+                    <span class="topic-pill">Taylor / Parametric / Hyperbolic</span>
+                </div>
+                <div class="card-actions">
+                    <a href="week5-bonus.html" class="btn-primary bonus-btn">Open Bonus Hub &rarr;</a>
                 </div>
             </div>
 
             <!-- FOOTER NAVIGATION -->
-            <div class="footer-nav" style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; justify-content: center; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-                <a href="week4.html" style="background: #f1f5f9; color: #475569; border: 1px solid var(--border); padding: 0.5rem 0.85rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.88rem; text-align: center; white-space: nowrap;">&larr; Prev Week</a>
-                <a href="index.html" style="background: #f1f5f9; color: #475569; border: 1px solid var(--border); padding: 0.5rem 0.85rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.88rem; text-align: center; white-space: nowrap;">&#8962; Curriculum Index</a>
-                <a href="week6.html" style="background: #f1f5f9; color: #475569; border: 1px solid var(--border); padding: 0.5rem 0.85rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.88rem; text-align: center; white-space: nowrap;">Next Week &rarr;</a>
+            <div class="footer-nav">
+                <a href="week4.html" class="nav-btn">&larr; Prev Week</a>
+                <a href="index.html" class="nav-btn">&#8962; Curriculum Index</a>
+                <a href="week6.html" class="nav-btn">Next Week &rarr;</a>
             </div>
         </div>
     </div>

@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 5 Bonus Hub: Closing the Differentiation Gaps | MTHS120</title>
+    <!-- KaTeX Integration -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --card: #ffffff;
+            --border: #cbd5e1;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --font-ui: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { max-width: 100%; overflow-x: hidden; }
+        body {
+            font-family: var(--font-ui);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+        }
+        .container { max-width: 1200px; margin: 0 auto; width: 100%; }
+
+        .header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+        }
+        .nav-btn-group {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        .nav-btn {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.85rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .nav-btn:hover { background: #e2e8f0; border-color: #94a3b8; }
+        .nav-btn.practice-link {
+            background: #ecfdf5;
+            color: #047857;
+            border-color: #a7f3d0;
+        }
+
+        .module-content {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .toc-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 5px solid var(--accent);
+            border-radius: 6px;
+            padding: 1.25rem 1.75rem;
+            margin: 1.75rem 0 2.5rem 0;
+        }
+        .toc-box h4 { margin: 0 0 0.75rem 0; color: #92400e; font-size: 1.05rem; }
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 0.5rem 1.5rem;
+            margin: 0;
+            padding-left: 1.25rem;
+        }
+        .toc-grid li { margin-bottom: 0.35rem; font-size: 0.95rem; }
+        .toc-grid a { color: #b45309; text-decoration: none; font-weight: 500; }
+        .toc-grid a:hover { text-decoration: underline; color: var(--accent-hover); }
+
+        h2 {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+            margin-top: 2.75rem;
+            color: #0f172a;
+            font-family: var(--font-ui);
+            scroll-margin-top: 2rem;
+        }
+        h3 {
+            color: #1e293b;
+            margin-top: 1.75rem;
+            font-family: var(--font-ui);
+            scroll-margin-top: 2rem;
+        }
+
+        .infobox {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--accent);
+            border-radius: 6px;
+            padding: 1.25rem 1.5rem;
+            margin: 1.25rem 0 1.75rem 0;
+        }
+        .infobox h4 {
+            margin: 0 0 0.85rem 0;
+            color: #0f172a;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .definition-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            padding: 1.1rem 1.5rem;
+            margin: 1.25rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .aside-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #b45309;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .aside-box h4 {
+            margin-top: 0;
+            color: #b45309;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .aside-box p, .aside-box li, .infobox p, .infobox li { color: #0f172a !important; }
+
+        .worked-example-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-left: 5px solid #10b981;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .worked-example-box h4 {
+            margin: 0 0 0.85rem 0;
+            color: #047857;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .worked-example-box p, .worked-example-box li { color: #0f172a !important; }
+
+        .diagram-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+        }
+        .diagram-stage {
+            display: flex;
+            justify-content: center;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .footer-nav {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .katex-display {
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                -webkit-overflow-scrolling: touch !important;
+                max-width: 100% !important;
+                padding: 0.25rem 0 !important;
+            }
+            body { background: #ffffff; padding: 1rem 0.75rem; }
+            .container { max-width: 100%; margin: 0; }
+            .module-content {
+                background: transparent;
+                padding: 0;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+                margin-bottom: 1rem;
+            }
+            .header { padding-bottom: 0.75rem; margin-bottom: 1.25rem; }
+            ol, ul { padding-left: 1.25rem !important; margin-left: 0 !important; }
+            .header > .nav-btn-group, .footer-nav {
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                width: 100% !important;
+                gap: 0.5rem !important;
+            }
+            .header > .nav-btn-group a, .footer-nav a {
+                flex: 1 1 0 !important;
+                min-width: 0 !important;
+                text-align: center !important;
+                padding: 0.55rem 0.4rem !important;
+                font-size: 0.82rem !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
+            p, div, li, blockquote { word-break: break-word; overflow-wrap: break-word; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- TOP NAVIGATION HEADER -->
+        <div class="header">
+            <div class="nav-btn-group">
+                <a href="week5-lecture15.html" class="nav-btn">&larr; Lecture 15</a>
+                <a href="week5.html" class="nav-btn">&uarr; Week 5 Hub</a>
+                <a href="week5-bonus-practice.html" class="nav-btn practice-link">✎ Bonus Practice</a>
+                <a href="week6.html" class="nav-btn">Week 6 &rarr;</a>
+            </div>
+            <div style="text-align: center; width: 100%; min-width: 0;">
+                <span style="display: inline-block; background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.45rem;">
+                    Bonus Reference Hub &bull; Complete Differentiation Toolkit
+                </span>
+                <h1 style="margin: 0; line-height: 1.3; font-size: 1.55rem;">Week 5 Bonus: Closing the Differentiation Gaps</h1>
+            </div>
+        </div>
+
+        <div class="module-content">
+            <!-- INTRO LEAD -->
+            <div style="margin: 0.5rem 0 2rem 0;">
+                <h3 style="margin-top: 0; color: #0f172a; font-size: 1.3rem;">Completing the Single-Variable Differentiation Picture</h3>
+                <p style="margin: 0 0 1.1rem 0; color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                    Lectures 12–15 built the core spine of differential calculus: limits and local linearity, explicit differentiation rules, curve-shape theorems from Rolle and the Mean Value Theorem, and global optimisation. Because real-analysis-focused syllabi move swiftly into integration in Week 6, several classic differentiation workhorses often sit outside that four-lecture arc.
+                </p>
+                <p style="margin: 0 0 1.25rem 0; color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                    This bonus hub closes every major gap in one place—connecting tangled curves (<strong>implicit &amp; logarithmic differentiation</strong>), moving systems (<strong>related rates</strong>), stubborn limits (<strong>L'Hôpital's Rule</strong>), tangent-based root finding (<strong>linear approximation &amp; Newton's Method</strong>), and a complete <strong>curve-sketching checklist</strong>, plus compact bridges to Taylor polynomials, parametric curves, and hyperbolic functions.
+                </p>
+
+                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #7c3aed; border-radius: 8px; padding: 1.25rem 1.5rem;">
+                    <div style="font-size: 0.82rem; font-weight: 800; color: #6d28d9; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem;">🗺️ How Every Topic Connects Back to Lectures 12–15</div>
+                    <p style="margin: 0; color: #334155; font-size: 0.96rem; line-height: 1.65;">
+                        None of these require a new theory of calculus. <strong>Implicit differentiation</strong> and <strong>related rates</strong> are pure applications of the Chain Rule (Lecture 13); <strong>L'Hôpital's Rule</strong> comes from a generalisation of the Mean Value Theorem (Lecture 14); and <strong>Newton's Method</strong> weaponises the local linearity of tangent lines (Lecture 12).
+                    </p>
+                </div>
+            </div>
+
+            <!-- TABLE OF CONTENTS -->
+            <div class="toc-box">
+                <h4>📌 Bonus Hub Topics</h4>
+                <ul class="toc-grid">
+                    <li><a href="#section-implicit">1. Implicit &amp; Logarithmic Differentiation</a></li>
+                    <li><a href="#section-related-rates">2. Related Rates (Interactive Stepper Lab)</a></li>
+                    <li><a href="#section-lhopital">3. L'Hôpital's Rule &amp; Indeterminate Forms</a></li>
+                    <li><a href="#section-newton">4. Linear Approximation &amp; Newton's Method</a></li>
+                    <li><a href="#section-sketching">5. The Complete Curve Sketching Workflow</a></li>
+                    <li><a href="#section-bridges">6. Beyond Week 5: Taylor, Parametric &amp; Hyperbolic Bridges</a></li>
+                </ul>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- SECTION 1: IMPLICIT & LOGARITHMIC DIFFERENTIATION                 -->
+            <!-- ================================================================= -->
+            <h2 id="section-implicit">1. Implicit &amp; Logarithmic Differentiation</h2>
+
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem; margin-top: 1.25rem;">
+                Every rule in Lecture 13 assumed you were handed a tidy, <em>explicit</em> formula $y = f(x)$ with $y$ already isolated on the left. Real geometric curves rarely cooperate. A circle $x^2 + y^2 = 25$ fails the vertical line test, and an equation like $y^5 + xy + \sin(y) = 4$ cannot be solved for $y$ algebraically at all—yet at almost every point on the curve, a clean tangent line still exists.
+            </p>
+
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                <strong>Implicit differentiation</strong> sidesteps isolating $y$. Instead, you treat $y$ as a hidden inner function $y(x)$ and differentiate <em>both sides</em> of the equation with respect to $x$. Whenever you differentiate a term containing $y$, the <strong>Chain Rule</strong> automatically multiplies by $\frac{dy}{dx}$.
+            </p>
+
+            <!-- VISUALIZATION: IMPLICIT TANGENT ON A CIRCLE -->
+            <div class="diagram-card">
+                <div class="diagram-stage">
+                    <svg viewBox="0 0 600 280" style="width: 100%; max-width: 580px; height: auto; display: block;" role="img" aria-label="Circle x^2 + y^2 = 25 with tangent line of slope -3/4 at (3, 4) and vertical tangents at (-5, 0) and (5, 0)">
+                        <!-- Axes -->
+                        <line x1="65" y1="145" x2="365" y2="145" stroke="#94a3b8" stroke-width="1.5" />
+                        <line x1="210" y1="262" x2="210" y2="20" stroke="#94a3b8" stroke-width="1.5" />
+                        <text x="372" y="149" font-size="12" font-weight="bold" fill="#64748b">x</text>
+                        <text x="202" y="25" font-size="12" font-weight="bold" fill="#64748b" text-anchor="end">y</text>
+
+                        <!-- Vertical Tangents at x = -5 and x = 5 -->
+                        <line x1="115" y1="88" x2="115" y2="202" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,4" />
+                        <line x1="305" y1="88" x2="305" y2="202" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,4" />
+
+                        <!-- Circle: centre (210, 145), r = 95 -->
+                        <circle cx="210" cy="145" r="95" fill="#eff6ff" fill-opacity="0.45" stroke="#0f172a" stroke-width="2.5" />
+
+                        <!-- Radius to (3, 4) => (267, 69) -->
+                        <line x1="210" y1="145" x2="267" y2="69" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" />
+
+                        <!-- Tangent Line at (3, 4), slope = -3/4 => SVG vector (4, 3) -->
+                        <line x1="211" y1="27" x2="323" y2="111" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+
+                        <!-- Key Points -->
+                        <circle cx="210" cy="145" r="3" fill="#475569" />
+                        <circle cx="267" cy="69" r="5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="115" cy="145" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="305" cy="145" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+
+                        <!-- Labels -->
+                        <text x="278" y="61" font-size="11.5" font-weight="800" fill="#0369a1" font-family="monospace">(3, 4)</text>
+                        <text x="252" y="114" font-size="10.5" font-weight="700" fill="#475569" font-family="system-ui, sans-serif">r = 5</text>
+                        <text x="313" y="138" font-size="10.5" font-weight="700" fill="#b91c1c" font-family="monospace">(5, 0)</text>
+                        <text x="108" y="138" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="end" font-family="monospace">(-5, 0)</text>
+
+                        <!-- Right Info Callout Panel inside SVG -->
+                        <rect x="392" y="34" width="192" height="212" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" />
+                        <text x="408" y="58" font-size="12" font-weight="800" fill="#0f172a" font-family="system-ui, sans-serif">x² + y² = 25</text>
+                        <text x="408" y="80" font-size="11" font-weight="700" fill="#0369a1" font-family="monospace">dy/dx = −x / y</text>
+
+                        <line x1="408" y1="94" x2="568" y2="94" stroke="#e2e8f0" stroke-width="1" />
+
+                        <text x="408" y="115" font-size="10.5" font-weight="700" fill="#0369a1" font-family="system-ui, sans-serif">At (3, 4):</text>
+                        <text x="408" y="132" font-size="10.5" fill="#334155" font-family="monospace">slope = −3/4 = −0.75</text>
+                        <text x="408" y="148" font-size="10" fill="#64748b" font-family="system-ui, sans-serif">Perpendicular to radius</text>
+
+                        <line x1="408" y1="164" x2="568" y2="164" stroke="#e2e8f0" stroke-width="1" />
+
+                        <text x="408" y="185" font-size="10.5" font-weight="700" fill="#b91c1c" font-family="system-ui, sans-serif">At (±5, 0):</text>
+                        <text x="408" y="202" font-size="10.5" fill="#334155" font-family="monospace">y = 0 → undefined</text>
+                        <text x="408" y="218" font-size="10" fill="#64748b" font-family="system-ui, sans-serif">Vertical tangent lines</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="definition-box" style="border-left-color: #0284c7; background: #f0f9ff;">
+                <h4 style="margin: 0 0 0.5rem 0; color: #0369a1; font-size: 1.08rem;">Three-Step Recipe: Implicit Differentiation</h4>
+                <ol style="margin: 0; padding-left: 1.4rem; color: #0c4a6e; line-height: 1.65; font-size: 0.95rem;">
+                    <li style="margin-bottom: 0.4rem;"><strong>Differentiate both sides with respect to $x$:</strong> Differentiate pure $x$-terms normally. For any $y$-term, differentiate with respect to $y$ and multiply by $\frac{dy}{dx}$ (e.g., $\frac{d}{dx}(y^3) = 3y^2\frac{dy}{dx}$). Watch for hidden products like $xy$, which require the Product Rule: $\frac{d}{dx}(xy) = y + x\frac{dy}{dx}$.</li>
+                    <li style="margin-bottom: 0.4rem;"><strong>Group and factor:</strong> Move every term containing $\frac{dy}{dx}$ to one side and all remaining terms to the other, then factor out $\frac{dy}{dx}$.</li>
+                    <li><strong>Isolate $\frac{dy}{dx}$:</strong> Divide through to get an expression that typically involves <em>both</em> $x$ and $y$.</li>
+                </ol>
+            </div>
+
+            <div class="worked-example-box">
+                <h4>🧮 Worked Example 1: Finding a Tangent on a Tangled Curve</h4>
+                <p style="margin: 0 0 0.65rem 0; font-size: 0.95rem;">
+                    Find $\dfrac{dy}{dx}$ for the curve $x^3 + y^3 = 6xy$ (the <em>Folium of Descartes</em>) and compute its tangent slope at $(3, 3)$.
+                </p>
+                <ol style="margin: 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.7;">
+                    <li><strong>Differentiate term by term with respect to $x$</strong> (using the Product Rule on $6xy$):
+                        $$3x^2 + 3y^2\frac{dy}{dx} = 6y + 6x\frac{dy}{dx}$$
+                    </li>
+                    <li><strong>Collect $\frac{dy}{dx}$ terms on the left and factor:</strong>
+                        $$(3y^2 - 6x)\frac{dy}{dx} = 6y - 3x^2 \implies \frac{dy}{dx} = \frac{6y - 3x^2}{3y^2 - 6x} = \frac{2y - x^2}{y^2 - 2x}$$
+                    </li>
+                    <li><strong>Evaluate at $(3, 3)$:</strong> $\left.\dfrac{dy}{dx}\right|_{(3,3)} = \dfrac{6 - 9}{9 - 6} = \mathbf{-1}$.</li>
+                </ol>
+            </div>
+
+            <h3>Logarithmic Differentiation: Taming Variable Exponents</h3>
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                How do you differentiate <strong>$y = x^x$</strong>? The Power Rule ($x^n \to nx^{n-1}$) requires a <em>constant</em> exponent, and the Exponential Rule ($a^x \to a^x \ln a$) requires a <em>constant</em> base. Here, <em>both</em> the base and the exponent vary. The trick is to take the natural logarithm of both sides first—pulling the exponent down into a simple product—and then differentiate implicitly.
+            </p>
+
+            <div class="worked-example-box" style="border-left-color: #8b5cf6; background: #f5f3ff; border-color: #ddd6fe;">
+                <h4 style="color: #6d28d9;">🧮 Worked Example 2: Differentiating $y = x^x$ ($x > 0$)</h4>
+                <ol style="margin: 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.7;">
+                    <li><strong>Take $\ln$ of both sides and drop the exponent:</strong> $\ln y = \ln(x^x) = x \ln x$.</li>
+                    <li><strong>Differentiate implicitly with respect to $x$</strong> (using the Product Rule on the right):
+                        $$\frac{1}{y}\frac{dy}{dx} = (1)\ln x + x\left(\frac{1}{x}\right) = \ln x + 1$$
+                    </li>
+                    <li><strong>Multiply through by $y$ and substitute $y = x^x$ back in:</strong>
+                        $$\frac{dy}{dx} = y(\ln x + 1) = \mathbf{x^x(\ln x + 1)}$$
+                    </li>
+                </ol>
+                <p style="margin: 0.65rem 0 0 0; font-size: 0.92rem;">
+                    <em>Bonus use:</em> Logarithmic differentiation also turns gnarly products and quotients like $y = \dfrac{(x^2 + 1)^5 \sqrt{x - 3}}{(2x + 7)^4}$ into simple sums and differences of logs before you differentiate.
+                </p>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- SECTION 2: RELATED RATES (INTERACTIVE PEDAGOGICAL STEPPER)        -->
+            <!-- ================================================================= -->
+            <h2 id="section-related-rates">2. Related Rates: Tracking Moving Systems</h2>
+
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem; margin-top: 1.25rem;">
+                In Lecture 15 (Optimisation), we froze time and chose the single best static dimension—solving $A'(x) = 0$. In a <strong>Related Rates</strong> problem, the entire system is actively moving: every changing quantity is an implicit function of time $t$, and we <strong>never set a derivative to zero</strong>. Instead, we write one geometric equation linking the variables, differentiate both sides with respect to $t$, and plug in our exact instant of interest to uncover an unknown speed.
+            </p>
+
+            <!-- INTERACTIVE STEPPER: DIRECTED NARRATIVE STANDARD -->
+            <div class="stepper-walkthrough" id="rr-walkthrough" style="margin: 2rem 0; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+                <style>
+                    #rr-walkthrough .mode-bar { background: #1e293b; padding: 0.85rem 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; border-bottom: 1px solid #334155; }
+                    #rr-walkthrough .mode-btn { background: #334155; color: #cbd5e1; border: 1px solid #475569; padding: 0.45rem 0.9rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+                    #rr-walkthrough .mode-btn:hover { background: #475569; color: #ffffff; }
+                    #rr-walkthrough .mode-btn.active { background: #d97706; color: #ffffff; border-color: #f59e0b; }
+
+                    #rr-walkthrough .telemetry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; background: #0f172a; padding: 1rem 1.25rem; }
+                    #rr-walkthrough .telemetry-card { display: flex; flex-direction: column; }
+                    #rr-walkthrough .telemetry-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; font-weight: 700; margin-bottom: 0.2rem; }
+                    #rr-walkthrough .telemetry-badge { font-family: monospace; font-size: 0.92rem; font-weight: 700; }
+
+                    #rr-walkthrough .nav-strip { display: flex; gap: 1.25rem; padding: 1.15rem 1.5rem; background: #f8fafc; border-bottom: 1px solid #cbd5e1; align-items: center; flex-wrap: wrap; }
+                    #rr-walkthrough .step-btn { padding: 0.5rem 0.9rem; border-radius: 6px; font-weight: 600; cursor: pointer; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; }
+                    #rr-walkthrough .step-btn.primary { background: #d97706; color: #ffffff; border-color: #d97706; }
+                    #rr-walkthrough .step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+                    #rr-walkthrough .preview-box { flex: 1; min-width: 240px; font-size: 0.94rem; color: #1e293b; border-left: 4px solid #0284c7; padding-left: 0.95rem; line-height: 1.55; }
+
+                    #rr-walkthrough .canvas-wrap { padding: 1.5rem; background: #ffffff; border-bottom: 1px solid #cbd5e1; display: flex; justify-content: center; align-items: center; }
+                    #rr-walkthrough .analysis-panes { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #cbd5e1; }
+                    @media (max-width: 640px) { #rr-walkthrough .analysis-panes { grid-template-columns: 1fr !important; } }
+                </style>
+
+                <!-- Comparative Dimension Toggles -->
+                <div class="mode-bar">
+                    <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #94a3b8; margin-right: 0.4rem;">Compare Geometry:</span>
+                    <button type="button" class="mode-btn active" id="btn-rr-mode-0" onclick="relatedRatesLab.selectScenario(0)">Sliding Ladder (2D Pythagoras)</button>
+                    <button type="button" class="mode-btn" id="btn-rr-mode-1" onclick="relatedRatesLab.selectScenario(1)">Inflating Balloon (3D Volume)</button>
+                </div>
+
+                <!-- Live State Telemetry -->
+                <div class="telemetry-grid">
+                    <div class="telemetry-card">
+                        <span class="telemetry-label">Active Phase</span>
+                        <span class="telemetry-badge" id="rr-tel-phase" style="color: #fbbf24;">1. Lock the Geometry</span>
+                    </div>
+                    <div class="telemetry-card">
+                        <span class="telemetry-label">Active Equation</span>
+                        <span class="telemetry-badge" id="rr-tel-eq" style="color: #38bdf8;">x² + y² = 25</span>
+                    </div>
+                    <div class="telemetry-card">
+                        <span class="telemetry-label">Known Rate</span>
+                        <span class="telemetry-badge" id="rr-tel-known" style="color: #34d399;">dx/dt = +0.8 m/s</span>
+                    </div>
+                    <div class="telemetry-card">
+                        <span class="telemetry-label">Target Rate</span>
+                        <span class="telemetry-badge" id="rr-tel-target" style="color: #f87171;">dy/dt = ?</span>
+                    </div>
+                </div>
+
+                <!-- Navigation + Inline Preview -->
+                <div class="nav-strip">
+                    <div style="display: flex; gap: 0.5rem; flex-shrink: 0;">
+                        <button type="button" class="step-btn" id="btn-rr-prev" onclick="relatedRatesLab.step(-1)" disabled>&larr; Prev</button>
+                        <button type="button" class="step-btn primary" id="btn-rr-next" onclick="relatedRatesLab.step(1)">Next Step &rarr;</button>
+                        <button type="button" class="step-btn" onclick="relatedRatesLab.reset()">Reset</button>
+                    </div>
+                    <div id="rr-preview-text" class="preview-box">
+                        A 5 m ladder leans against a vertical wall while its base slides away at 0.8 m/s. We want to know how fast the top is sliding down the wall at the exact instant the base is 3 m out.
+                    </div>
+                </div>
+
+                <!-- Synchronized Visual Canvas -->
+                <div class="canvas-wrap">
+                    <svg id="rr-svg-canvas" viewBox="0 0 560 250" style="width: 100%; max-width: 540px; height: auto; display: block;" role="img" aria-label="Interactive related rates diagram synchronized with the active step"></svg>
+                </div>
+
+                <!-- Paired Analytical Panes -->
+                <div class="analysis-panes">
+                    <div style="background: #ffffff; padding: 1.4rem;">
+                        <h4 style="margin: 0 0 0.5rem 0; color: #0284c7; font-size: 0.84rem; text-transform: uppercase; font-weight: 800; letter-spacing: 0.04em;">What Is Happening</h4>
+                        <div id="rr-pane-what" style="font-size: 0.94rem; color: #334155; line-height: 1.65;"></div>
+                    </div>
+                    <div style="background: #ffffff; padding: 1.4rem;">
+                        <h4 style="margin: 0 0 0.5rem 0; color: #b45309; font-size: 0.84rem; text-transform: uppercase; font-weight: 800; letter-spacing: 0.04em;">Why The System Does This</h4>
+                        <div id="rr-pane-why" style="font-size: 0.94rem; color: #334155; line-height: 1.65;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                const relatedRatesLab = (function() {
+                    let currentScenario = 0;
+                    let currentStep = 0;
+
+                    const scenarios = [
+                        {
+                            name: "Sliding Ladder",
+                            steps: [
+                                {
+                                    phase: "1. Lock the Geometry",
+                                    eq: "x(t)² + y(t)² = 25",
+                                    known: "dx/dt = +0.8 m/s",
+                                    target: "dy/dt = ?",
+                                    preview: "A rigid 5 m ladder leans against a vertical wall while its base slides outward at 0.8 m/s. First, we write the permanent geometric law linking the moving distances x(t) and y(t) for ALL times t.",
+                                    what: "Because the wall and floor form a right angle and the ladder length stays locked at $5\\text{ m}$, Pythagoras links the two moving coordinates at every moment: $x(t)^2 + y(t)^2 = 5^2 = 25$.",
+                                    why: "We deliberately keep $x$ and $y$ as general variables instead of plugging in $x = 3$ yet. We need an equation that remains true throughout the motion so we can legally differentiate it."
+                                },
+                                {
+                                    phase: "2. Differentiate w.r.t. t",
+                                    eq: "2x(dx/dt) + 2y(dy/dt) = 0",
+                                    known: "dx/dt = +0.8 m/s",
+                                    target: "dy/dt = −(x/y)(dx/dt)",
+                                    preview: "We differentiate both sides of x² + y² = 25 with respect to time t. The Chain Rule unlocks the hidden velocity terms dx/dt and dy/dt, while the constant ladder length differentiates to 0.",
+                                    what: "Applying $\\frac{d}{dt}$ to each term gives $2x\\frac{dx}{dt} + 2y\\frac{dy}{dt} = 0$. Dividing by $2$ and rearranging isolates our unknown speed: $\\frac{dy}{dt} = -\\frac{x}{y}\\frac{dx}{dt}$.",
+                                    why: "The constant $25$ vanishes because the ladder cannot stretch or shrink ($dL/dt = 0$). The minus sign confirms that whenever the base moves outward ($dx/dt > 0$), the top must fall ($dy/dt < 0$)."
+                                },
+                                {
+                                    phase: "3. Freeze the Snapshot",
+                                    eq: "x = 3 m  ⇒  y = 4 m",
+                                    known: "dx/dt = +0.8 m/s",
+                                    target: "dy/dt = −(3/4)(0.8)",
+                                    preview: "Only AFTER differentiating do we freeze the frame at the exact instant x = 3 m. We use the original geometry equation once more to recover the missing height y at that instant.",
+                                    what: "At the instant $x = 3\\text{ m}$, substituting into $3^2 + y^2 = 25$ gives $y^2 = 16$, so $y = 4\\text{ m}$. Now every variable in our rate formula except $\\frac{dy}{dt}$ is known.",
+                                    why: "Differentiating connects velocities, but those velocities depend on the ladder's current angle ($x/y$). Near the top ($x$ small, $y$ large), the ladder falls gently; near the floor ($y \\to 0$), its falling speed explodes."
+                                },
+                                {
+                                    phase: "4. Solve & Interpret",
+                                    eq: "dy/dt = −0.6 m/s",
+                                    known: "dx/dt = +0.8 m/s",
+                                    target: "Falling at 0.6 m/s",
+                                    preview: "Substituting x = 3, y = 4, and dx/dt = +0.8 produces the exact instantaneous downward velocity of the ladder's top: −0.6 m/s.",
+                                    what: "We calculate $\\frac{dy}{dt} = -\\frac{3}{4}(0.8) = -0.6\\text{ m/s}$. The negative sign signifies downward motion along the wall.",
+                                    why: "Notice the clean geometric ratio: because $x < y$ at this instant, the top slides down slightly slower than the base slides out. Always state both the magnitude ($0.6\\text{ m/s}$) and the physical direction (downward)."
+                                }
+                            ]
+                        },
+                        {
+                            name: "Inflating Balloon",
+                            steps: [
+                                {
+                                    phase: "1. Lock the Geometry",
+                                    eq: "V(t) = (4/3)πr(t)³",
+                                    known: "dV/dt = 100π cm³/s",
+                                    target: "dr/dt = ?",
+                                    preview: "Air is pumped into a spherical balloon at a steady 100π cm³/s. We want to find how fast its radius r is expanding at the exact instant r = 5 cm. First, we lock in the 3D volume equation.",
+                                    what: "Both volume $V(t)$ and radius $r(t)$ grow continuously over time, bound together by the sphere volume formula $V = \\frac{4}{3}\\pi r^3$.",
+                                    why: "Even though air enters at a constant rate, the radius does NOT grow at a constant speed—each extra millimetre of radius requires wrapping air around an ever-larger surface area."
+                                },
+                                {
+                                    phase: "2. Differentiate w.r.t. t",
+                                    eq: "dV/dt = 4πr² (dr/dt)",
+                                    known: "dV/dt = 100π cm³/s",
+                                    target: "dr/dt = (dV/dt) / (4πr²)",
+                                    preview: "We differentiate both sides with respect to time t. The Power Rule and Chain Rule reveal a remarkable geometric fact: the multiplier in front of dr/dt is literally the sphere's surface area 4πr².",
+                                    what: "Differentiating gives $\\frac{dV}{dt} = \\frac{4}{3}\\pi \\cdot 3r^2 \\frac{dr}{dt} = 4\\pi r^2 \\frac{dr}{dt}$. Dividing through gives $\\frac{dr}{dt} = \\frac{1}{4\\pi r^2}\\frac{dV}{dt}$.",
+                                    why: "Physically, adding a thin shell of new air volume $dV$ spreads it over the outer skin ($4\\pi r^2$) with thickness $dr$. That is why the derivative of volume is surface area—the exact 3D analogue of Lecture 13's expanding square."
+                                },
+                                {
+                                    phase: "3. Freeze the Snapshot",
+                                    eq: "100π = 4π(5²)(dr/dt)",
+                                    known: "r = 5 cm (Area = 100π)",
+                                    target: "dr/dt = 100π / 100π",
+                                    preview: "With the rate equation built, we freeze the animation at r = 5 cm and plug in our snapshot values: r = 5 cm and dV/dt = 100π cm³/s.",
+                                    what: "At $r = 5\\text{ cm}$, the balloon's current surface area is $4\\pi(5)^2 = 100\\pi\\text{ cm}^2$. Substituting into our differentiated equation gives $100\\pi = 100\\pi \\frac{dr}{dt}$.",
+                                    why: "Plugging in $r = 5$ before differentiating would have turned $V$ into a static constant ($\\frac{500}{3}\\pi$) whose derivative is zero, destroying the rate information completely."
+                                },
+                                {
+                                    phase: "4. Solve & Interpret",
+                                    eq: "dr/dt = +1.0 cm/s",
+                                    known: "dV/dt = 100π cm³/s",
+                                    target: "Growing at 1.0 cm/s",
+                                    preview: "Dividing both sides by 100π yields dr/dt = +1 cm/s. At r = 5 cm, the balloon's radius is growing by exactly 1 centimetre per second.",
+                                    what: "Solving gives $\\frac{dr}{dt} = \\frac{100\\pi}{100\\pi} = +1\\text{ cm/s}$. If the balloon doubles in size to $r = 10\\text{ cm}$, the same airflow drops $\\frac{dr}{dt}$ by a factor of four to $0.25\\text{ cm/s}$.",
+                                    why: "Because $\\frac{dr}{dt} \\propto \\frac{1}{r^2}$, the radius expands furiously when a balloon is tiny and slows down dramatically as it inflates—something every person who has blown up a party balloon has felt."
+                                }
+                            ]
+                        }
+                    ];
+
+                    function buildLadderSvg(stepIdx) {
+                        const showVel = stepIdx >= 1;
+                        const showSnap = stepIdx >= 2;
+                        const showAns = stepIdx >= 3;
+                        const wallX = 110;
+                        const floorY = 205;
+                        const baseX = showSnap ? 245 : 230;
+                        const topY = showSnap ? 55 : 42;
+
+                        return `
+                            <!-- Wall and Floor -->
+                            <rect x="92" y="25" width="18" height="180" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" />
+                            <line x1="92" y1="${floorY}" x2="350" y2="${floorY}" stroke="#475569" stroke-width="3" />
+                            <rect x="${wallX}" y="${floorY - 14}" width="14" height="14" fill="none" stroke="#94a3b8" stroke-width="1.25" />
+
+                            <!-- Ladder -->
+                            <line x1="${wallX}" y1="${topY}" x2="${baseX}" y2="${floorY}" stroke="#d97706" stroke-width="5.5" stroke-linecap="round" />
+                            <circle cx="${wallX}" cy="${topY}" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+                            <circle cx="${baseX}" cy="${floorY}" r="5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" />
+
+                            <!-- Dimension Labels -->
+                            <text x="${(wallX + baseX) / 2 + 16}" y="${(topY + floorY) / 2 - 4}" font-size="12.5" font-weight="800" fill="#b45309" font-family="monospace">L = 5 m (fixed)</text>
+                            <text x="${(wallX + baseX) / 2}" y="${floorY + 22}" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle" font-family="monospace">${showSnap ? 'x = 3 m' : 'x(t)'}</text>
+                            <text x="${wallX - 24}" y="${(topY + floorY) / 2 + 4}" font-size="12" font-weight="700" fill="#0f172a" text-anchor="end" font-family="monospace">${showSnap ? 'y = 4 m' : 'y(t)'}</text>
+
+                            ${showVel ? `
+                                <!-- Horizontal Velocity Arrow -->
+                                <line x1="${baseX + 10}" y1="${floorY - 12}" x2="${baseX + 68}" y2="${floorY - 12}" stroke="#10b981" stroke-width="2.5" />
+                                <polygon points="${baseX + 74},${floorY - 12} ${baseX + 64},${floorY - 17} ${baseX + 64},${floorY - 7}" fill="#10b981" />
+                                <text x="${baseX + 42}" y="${floorY - 22}" font-size="11" font-weight="800" fill="#047857" text-anchor="middle" font-family="monospace">dx/dt = +0.8</text>
+
+                                <!-- Vertical Velocity Arrow -->
+                                <line x1="${wallX + 16}" y1="${topY + 6}" x2="${wallX + 16}" y2="${topY + 56}" stroke="#ef4444" stroke-width="2.5" />
+                                <polygon points="${wallX + 16},${topY + 64} ${wallX + 11},${topY + 54} ${wallX + 21},${topY + 54}" fill="#ef4444" />
+                                <text x="${wallX + 24}" y="${topY + 34}" font-size="11" font-weight="800" fill="#b91c1c" font-family="monospace">${showAns ? 'dy/dt = −0.6 m/s' : 'dy/dt < 0 (?)'}</text>
+                            ` : ''}
+
+                            <!-- Right-side Step Formula Card -->
+                            <rect x="372" y="34" width="176" height="175" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" />
+                            <text x="386" y="58" font-size="11" font-weight="800" fill="#64748b" font-family="system-ui, sans-serif">ACTIVE ALGEBRA</text>
+                            <text x="386" y="84" font-size="11.5" font-weight="700" fill="${stepIdx === 0 ? '#0284c7' : '#334155'}" font-family="monospace">1. x² + y² = 25</text>
+                            <text x="386" y="112" font-size="11.5" font-weight="700" fill="${stepIdx === 1 ? '#0284c7' : (stepIdx > 1 ? '#334155' : '#cbd5e1')}" font-family="monospace">2. x·x' + y·y' = 0</text>
+                            <text x="386" y="140" font-size="11.5" font-weight="700" fill="${stepIdx === 2 ? '#0284c7' : (stepIdx > 2 ? '#334155' : '#cbd5e1')}" font-family="monospace">3. 3(0.8) + 4y' = 0</text>
+                            <text x="386" y="172" font-size="12" font-weight="800" fill="${showAns ? '#047857' : '#cbd5e1'}" font-family="monospace">4. y' = −0.6 m/s</text>
+                        `;
+                    }
+
+                    function buildBalloonSvg(stepIdx) {
+                        const showShell = stepIdx >= 1;
+                        const showSnap = stepIdx >= 2;
+                        const showAns = stepIdx >= 3;
+                        const cx = 185;
+                        const cy = 128;
+                        const baseR = 64;
+                        const outerR = showShell ? 78 : 64;
+
+                        return `
+                            ${showShell ? `
+                                <!-- Expanding Outer Volume Shell -->
+                                <circle cx="${cx}" cy="${cy}" r="${outerR}" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5,4" />
+                            ` : ''}
+
+                            <!-- Inner Balloon Sphere -->
+                            <circle cx="${cx}" cy="${cy}" r="${baseR}" fill="#eff6ff" stroke="#0284c7" stroke-width="2.5" />
+                            <ellipse cx="${cx}" cy="${cy}" rx="${baseR}" ry="20" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="4,3" />
+
+                            <!-- Radius Vector -->
+                            <line x1="${cx}" y1="${cy}" x2="${cx + baseR}" y2="${cy}" stroke="#0f172a" stroke-width="2.25" />
+                            <circle cx="${cx}" cy="${cy}" r="3.5" fill="#0f172a" />
+                            <text x="${cx + baseR / 2}" y="${cy - 8}" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle" font-family="monospace">${showSnap ? 'r = 5 cm' : 'r(t)'}</text>
+
+                            ${showShell ? `
+                                <!-- Outward dr/dt Arrow -->
+                                <line x1="${cx + baseR + 2}" y1="${cy}" x2="${cx + outerR + 30}" y2="${cy}" stroke="#10b981" stroke-width="2.5" />
+                                <polygon points="${cx + outerR + 36},${cy} ${cx + outerR + 26},${cy - 5} ${cx + outerR + 26},${cy + 5}" fill="#10b981" />
+                                <text x="${cx + outerR + 18}" y="${cy - 12}" font-size="10.5" font-weight="800" fill="#047857" text-anchor="middle" font-family="monospace">${showAns ? 'dr/dt = +1' : 'dr/dt'}</text>
+                                <text x="${cx}" y="${cy + outerR + 22}" font-size="11" font-weight="700" fill="#1d4ed8" text-anchor="middle" font-family="system-ui, sans-serif">Outer shell area = 4πr²</text>
+                            ` : `
+                                <text x="${cx}" y="${cy + baseR + 24}" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle" font-family="monospace">dV/dt = +100π cm³/s</text>
+                            `}
+
+                            <!-- Right-side Step Formula Card -->
+                            <rect x="352" y="34" width="196" height="175" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" />
+                            <text x="366" y="58" font-size="11" font-weight="800" fill="#64748b" font-family="system-ui, sans-serif">ACTIVE ALGEBRA</text>
+                            <text x="366" y="84" font-size="11.5" font-weight="700" fill="${stepIdx === 0 ? '#0284c7' : '#334155'}" font-family="monospace">1. V = (4/3)πr³</text>
+                            <text x="366" y="112" font-size="11.5" font-weight="700" fill="${stepIdx === 1 ? '#0284c7' : (stepIdx > 1 ? '#334155' : '#cbd5e1')}" font-family="monospace">2. V' = 4πr² · r'</text>
+                            <text x="366" y="140" font-size="11.5" font-weight="700" fill="${stepIdx === 2 ? '#0284c7' : (stepIdx > 2 ? '#334155' : '#cbd5e1')}" font-family="monospace">3. 100π = 100π · r'</text>
+                            <text x="366" y="172" font-size="12" font-weight="800" fill="${showAns ? '#047857' : '#cbd5e1'}" font-family="monospace">4. r' = +1.0 cm/s</text>
+                        `;
+                    }
+
+                    function renderStage() {
+                        const scenario = scenarios[currentScenario];
+                        const s = scenario.steps[currentStep];
+
+                        document.getElementById('rr-tel-phase').textContent = s.phase;
+                        document.getElementById('rr-tel-eq').textContent = s.eq;
+                        document.getElementById('rr-tel-known').textContent = s.known;
+                        document.getElementById('rr-tel-target').textContent = s.target;
+                        document.getElementById('rr-preview-text').textContent = s.preview;
+
+                        const whatEl = document.getElementById('rr-pane-what');
+                        const whyEl = document.getElementById('rr-pane-why');
+                        whatEl.innerHTML = `<p style="margin: 0;">${s.what}</p>`;
+                        whyEl.innerHTML = `<p style="margin: 0;">${s.why}</p>`;
+
+                        if (typeof renderMathInElement === 'function') {
+                            renderMathInElement(whatEl, { delimiters: [{ left: '$', right: '$', display: false }] });
+                            renderMathInElement(whyEl, { delimiters: [{ left: '$', right: '$', display: false }] });
+                        }
+
+                        const svgEl = document.getElementById('rr-svg-canvas');
+                        svgEl.innerHTML = currentScenario === 0 ? buildLadderSvg(currentStep) : buildBalloonSvg(currentStep);
+
+                        document.getElementById('btn-rr-prev').disabled = (currentStep === 0);
+                        document.getElementById('btn-rr-next').disabled = (currentStep === scenario.steps.length - 1);
+                        document.getElementById('btn-rr-mode-0').classList.toggle('active', currentScenario === 0);
+                        document.getElementById('btn-rr-mode-1').classList.toggle('active', currentScenario === 1);
+                    }
+
+                    return {
+                        init: function() { renderStage(); },
+                        step: function(dir) {
+                            const maxIdx = scenarios[currentScenario].steps.length - 1;
+                            currentStep = Math.max(0, Math.min(maxIdx, currentStep + dir));
+                            renderStage();
+                        },
+                        reset: function() {
+                            currentStep = 0;
+                            renderStage();
+                        },
+                        selectScenario: function(idx) {
+                            currentScenario = idx;
+                            currentStep = 0;
+                            renderStage();
+                        }
+                    };
+                })();
+                document.addEventListener('DOMContentLoaded', relatedRatesLab.init);
+            </script>
+
+            <div class="aside-box">
+                <h4>⚠️ The #1 Related Rates Mistake: Substituting Too Early</h4>
+                <p style="margin: 0; font-size: 0.95rem; line-height: 1.65;">
+                    Distinguish <strong>permanent constants</strong> (like the fixed $5\text{ m}$ ladder length, which never changes and <em>should</em> be plugged in before differentiating) from <strong>snapshot values</strong> (like "at the instant $x = 3\text{ m}$", which is actively changing and must <em>only</em> be plugged in <strong>after</strong> you differentiate with respect to $t$). Substituting $x = 3$ and $y = 4$ before differentiating turns $x^2 + y^2 = 25$ into $25 = 25$, whose derivative is $0 = 0$.
+                </p>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- SECTION 3: L'HOPITAL'S RULE & INDETERMINATE FORMS                 -->
+            <!-- ================================================================= -->
+            <h2 id="section-lhopital">3. L'Hôpital's Rule &amp; Indeterminate Forms</h2>
+
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem; margin-top: 1.25rem;">
+                Remember the $\frac{0}{0}$ tug-of-war from Week 4 and Lecture 12? When both numerator $f(x)$ and denominator $g(x)$ race toward $0$ (or toward $\pm\infty$), the limit depends entirely on <em>which function is moving faster</em>. By zooming in with tangent lines—formalised rigorously by <strong>Cauchy's Mean Value Theorem</strong>—the ratio of the functions collapses to the ratio of their speeds: $\frac{f'(x)}{g'(x)}$.
+            </p>
+
+            <div class="definition-box" style="border-left-color: #10b981; background: #f0fdf4;">
+                <h4 style="margin: 0 0 0.5rem 0; color: #047857; font-size: 1.08rem;">Theorem: L'Hôpital's Rule</h4>
+                <p style="margin: 0 0 0.5rem 0; color: #065f46; font-size: 0.95rem; line-height: 1.6;">
+                    Suppose $f$ and $g$ are differentiable near $a$ (with $g'(x) \neq 0$ near $a$), and the limit $\lim_{x \to a} \dfrac{f(x)}{g(x)}$ produces an indeterminate form of type <strong>$\dfrac{0}{0}$</strong> or <strong>$\dfrac{\infty}{\infty}$</strong>. Then:
+                </p>
+                <div style="text-align: center; margin: 0.75rem 0; font-size: 1.15rem; font-weight: bold; color: #0f172a;">
+                    $$\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}$$
+                </div>
+                <p style="margin: 0; color: #065f46; font-size: 0.92rem;">
+                    provided the limit on the right exists (or is $\pm\infty$). The same rule holds for one-sided limits and limits as $x \to \pm\infty$, and may be applied repeatedly as long as each new fraction remains indeterminate.
+                </p>
+            </div>
+
+            <div class="worked-example-box">
+                <h4>🧮 Worked Example: Repeated L'Hôpital's Rule ($\infty / \infty$)</h4>
+                <p style="margin: 0 0 0.6rem 0; font-size: 0.95rem;">
+                    Evaluate $\displaystyle\lim_{x \to \infty} \frac{x^2}{e^x}$ to see why exponential growth crushes every polynomial.
+                </p>
+                <p style="margin: 0; font-size: 0.95rem; line-height: 1.7;">
+                    Direct substitution yields $\frac{\infty}{\infty}$. Differentiate top and bottom separately:
+                    $$\lim_{x \to \infty} \frac{x^2}{e^x} \;\overset{\text{L'H}}{=}\; \lim_{x \to \infty} \frac{2x}{e^x} \;\overset{\text{L'H}}{=}\; \lim_{x \to \infty} \frac{2}{e^x} = \mathbf{0}$$
+                </p>
+            </div>
+
+            <h3>Converting All Seven Indeterminate Forms</h3>
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                L'Hôpital's Rule only accepts $\frac{0}{0}$ or $\frac{\infty}{\infty}$ directly. When you encounter any of the other five indeterminate forms, rewrite the algebra first:
+            </p>
+
+            <div style="overflow-x: auto; margin: 1.25rem 0 1.75rem 0;">
+                <table style="width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.92rem; border: 1px solid #cbd5e1;">
+                    <thead>
+                        <tr style="background: #f1f5f9; color: #0f172a; text-align: left;">
+                            <th style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Indeterminate Form</th>
+                            <th style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Algebraic Rewrite</th>
+                            <th style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Classic Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">$\dfrac{0}{0}$ or $\dfrac{\infty}{\infty}$</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Ready immediately—apply L'Hôpital's Rule directly.</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$\lim_{x \to 0} \frac{e^x - 1}{x} = 1$</td>
+                        </tr>
+                        <tr style="background: #f8fafc;">
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">$0 \cdot \infty$</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Flip one factor into the denominator: $fg = \dfrac{f}{1/g}$.</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$\lim_{x \to 0^+} x \ln x = \lim_{x \to 0^+} \frac{\ln x}{1/x} = 0$</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">$\infty - \infty$</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Combine over a common denominator or factor out the dominant term.</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$\lim_{x \to 0^+} \left(\frac{1}{x} - \frac{1}{\sin x}\right) = 0$</td>
+                        </tr>
+                        <tr style="background: #f8fafc;">
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">$0^0,\; \infty^0,\; 1^\infty$</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Set $y = f(x)^{g(x)}$, evaluate $L = \lim g(x)\ln f(x)$, then return $e^L$.</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$\lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^x = e^1 = e$</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="aside-box">
+                <h4>⚠️ Two Classic L'Hôpital Traps</h4>
+                <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.65;">
+                    <li style="margin-bottom: 0.45rem;">
+                        <strong>Always verify the form first:</strong> Applying L'Hôpital's Rule to a limit that is <em>not</em> indeterminate gives garbage. For $\lim_{x \to 1} \frac{x^2 + 1}{x + 1}$, direct substitution gives $\frac{2}{2} = 1$, whereas blindly differentiating top and bottom gives $\frac{2(1)}{1} = 2$ (wrong!).
+                    </li>
+                    <li>
+                        <strong>Do NOT use the Quotient Rule:</strong> Differentiate the numerator $f(x)$ and denominator $g(x)$ completely independently—you want $\frac{f'(x)}{g'(x)}$, not $\left(\frac{f}{g}\right)'$.
+                    </li>
+                </ul>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- SECTION 4: LINEAR APPROXIMATION & NEWTON'S METHOD                 -->
+            <!-- ================================================================= -->
+            <h2 id="section-newton">4. Linear Approximation &amp; Newton's Method</h2>
+
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem; margin-top: 1.25rem;">
+                In Lecture 12, we saw that zooming in on any smooth curve makes it look like a straight line—its tangent line. That single geometric property powers two huge computational tools: estimating messy function values without a calculator (<strong>Linear Approximation</strong>) and solving equations that algebra cannot touch (<strong>Newton's Method</strong>).
+            </p>
+
+            <div class="definition-box" style="border-left-color: #d97706; background: #fffbeb;">
+                <h4 style="margin: 0 0 0.5rem 0; color: #b45309; font-size: 1.08rem;">Linear Approximation (The Tangent Line Estimate)</h4>
+                <p style="margin: 0 0 0.5rem 0; color: #92400e; font-size: 0.95rem; line-height: 1.6;">
+                    Near a known anchor point $x = a$, a differentiable function $f(x)$ is closely approximated by its tangent line $L(x)$:
+                </p>
+                <div style="text-align: center; margin: 0.65rem 0; font-size: 1.15rem; font-weight: bold; color: #0f172a;">
+                    $$f(x) \approx L(x) = f(a) + f'(a)(x - a)$$
+                </div>
+                <p style="margin: 0; color: #92400e; font-size: 0.93rem;">
+                    <strong>Quick Example:</strong> Estimate $\sqrt{4.1}$ using $f(x) = \sqrt{x}$ anchored at $a = 4$. Since $f(4) = 2$ and $f'(4) = \frac{1}{2\sqrt{4}} = 0.25$, we get $\sqrt{4.1} \approx 2 + 0.25(0.1) = \mathbf{2.025}$ (the true value is $2.024845\dots$—accurate to 4 significant digits in two seconds of mental arithmetic).
+                </p>
+            </div>
+
+            <h3>Newton's Method: Surfing Tangent Lines to a Root</h3>
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                Suppose you need to solve $f(x) = 0$ (such as $x^2 - 2 = 0$ or $\cos x = x$), where there is no quadratic formula to rescue you. Start with a rough guess $x_0$, draw the tangent line to the curve at $(x_0, f(x_0))$, and slide down that straight line until it hits the $x$-axis. Call that crossing point $x_1$, then repeat. Setting $L(x_{n+1}) = f(x_n) + f'(x_n)(x_{n+1} - x_n) = 0$ gives <strong>Newton's Iteration Formula</strong>:
+            </p>
+
+            <div style="text-align: center; margin: 1rem 0; font-size: 1.15rem; font-weight: bold; color: #0f172a;">
+                $$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$$
+            </div>
+
+            <!-- VISUALIZATION: NEWTON'S METHOD ON f(x) = x^2 - 2 -->
+            <div class="diagram-card">
+                <div class="diagram-stage">
+                    <svg viewBox="0 0 580 265" style="width: 100%; max-width: 560px; height: auto; display: block;" role="img" aria-label="Newton's Method converging rapidly toward sqrt(2) on f(x) = x^2 - 2 starting from x_0 = 2.0 to x_1 = 1.5 and x_2 = 1.4167">
+                        <!-- Axes (y = 0 at Y = 185) -->
+                        <line x1="65" y1="185" x2="530" y2="185" stroke="#94a3b8" stroke-width="1.5" />
+                        <line x1="90" y1="248" x2="90" y2="24" stroke="#94a3b8" stroke-width="1.5" />
+                        <text x="538" y="189" font-size="12" font-weight="bold" fill="#64748b">x</text>
+                        <text x="82" y="28" font-size="12" font-weight="bold" fill="#64748b" text-anchor="end">y</text>
+
+                        <!-- Exact Quadratic Bezier for f(x) = x^2 - 2 on [1.0, 2.1] -->
+                        <path d="M 150 240 Q 315 179.5, 480 52.45" fill="none" stroke="#0f172a" stroke-width="2.75" stroke-linecap="round" />
+
+                        <!-- Vertical Dashed Guide at x_0 = 2.0 (X = 450) -->
+                        <line x1="450" y1="75" x2="450" y2="185" stroke="#94a3b8" stroke-width="1.25" stroke-dasharray="4,3" />
+                        <!-- Tangent 1: (450, 75) -> (300, 185) -->
+                        <line x1="470" y1="60.3" x2="288" y2="193.8" stroke="#0284c7" stroke-width="2.25" stroke-linecap="round" />
+
+                        <!-- Vertical Dashed Guide at x_1 = 1.5 (X = 300) -->
+                        <line x1="300" y1="171.25" x2="300" y2="185" stroke="#d97706" stroke-width="1.25" stroke-dasharray="3,2" />
+                        <!-- Tangent 2: (300, 171.25) -> (275, 185) -->
+                        <line x1="322" y1="159.1" x2="262" y2="192.2" stroke="#d97706" stroke-width="2.25" stroke-linecap="round" />
+
+                        <!-- Curve Points -->
+                        <circle cx="450" cy="75" r="4.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="300" cy="171.25" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5" />
+
+                        <!-- X-Axis Iterates & True Root -->
+                        <circle cx="450" cy="185" r="4.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="300" cy="185" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="274.3" cy="185" r="5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" />
+
+                        <!-- Labels -->
+                        <text x="488" y="48" font-size="12.5" font-style="italic" font-weight="700" fill="#0f172a" font-family="serif">f(x) = x² − 2</text>
+                        <text x="438" y="70" font-size="10.5" font-weight="700" fill="#0369a1" text-anchor="end" font-family="system-ui, sans-serif">Tangent at x₀</text>
+                        <text x="450" y="205" font-size="11.5" font-weight="800" fill="#0369a1" text-anchor="middle" font-family="monospace">x₀ = 2.0</text>
+                        <text x="312" y="205" font-size="11.5" font-weight="800" fill="#b45309" text-anchor="start" font-family="monospace">x₁ = 1.5</text>
+                        <text x="266" y="226" font-size="11" font-weight="800" fill="#047857" text-anchor="middle" font-family="monospace">x₂ ≈ 1.4167 → √2 ≈ 1.4142</text>
+
+                        <!-- Callout Arrow from x_2 label to green dot -->
+                        <line x1="274.3" y1="212" x2="274.3" y2="192" stroke="#10b981" stroke-width="1.25" />
+                    </svg>
+                </div>
+            </div>
+
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                When Newton's Method works, it typically <strong>doubles the number of accurate decimal digits on every single step</strong> (from $2.0 \to 1.5 \to 1.4167 \to 1.4142156\dots$ in just three iterations). Watch out for two failure modes: landing on a flat spot where $f'(x_n) = 0$ (dividing by zero sends the tangent parallel to the $x$-axis) or starting too far from the root and getting trapped in an oscillating cycle.
+            </p>
+
+            <!-- ================================================================= -->
+            <!-- SECTION 5: COMPLETE CURVE SKETCHING WORKFLOW                      -->
+            <!-- ================================================================= -->
+            <h2 id="section-sketching">5. The Complete Curve Sketching Workflow</h2>
+
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem; margin-top: 1.25rem;">
+                Lecture 14 gave you the differential telemetry ($f'$ and $f''$). To sketch an unfamiliar function accurately by hand without plotting dozens of points, combine that telemetry with pre-calculus boundary checks in this six-stage pipeline:
+            </p>
+
+            <div style="overflow-x: auto; margin: 1.25rem 0 1.75rem 0;">
+                <table style="width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.92rem; border: 1px solid #cbd5e1;">
+                    <thead>
+                        <tr style="background: #f1f5f9; color: #0f172a; text-align: left;">
+                            <th style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Stage</th>
+                            <th style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">What to Compute</th>
+                            <th style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">What It Locks onto the Graph</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">1. Domain &amp; Gaps</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Check denominators $= 0$, negatives inside even roots, and $\ln(\le 0)$.</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Forbidden regions, removable holes, and candidate vertical asymptotes.</td>
+                        </tr>
+                        <tr style="background: #f8fafc;">
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">2. Intercepts</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Evaluate $f(0)$ and solve $f(x) = 0$ (when algebraically clean).</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Exact anchor points crossing the $x$- and $y$-axes.</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">3. Symmetry</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Test $f(-x) = f(x)$ (even), $f(-x) = -f(x)$ (odd), or periodicity.</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Cuts your sketching work in half by mirroring across the $y$-axis or origin.</td>
+                        </tr>
+                        <tr style="background: #f8fafc;">
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">4. Asymptotes &amp; Ends</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Evaluate $\lim_{x \to \pm\infty} f(x)$ and one-sided limits near vertical breaks.</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Horizontal, vertical, or oblique asymptotes—the skeleton guiding the edges.</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">5. First Derivative ($f'$)</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Find critical points and build a sign chart for $f'(x)$ (include asymptotes as dividers).</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Intervals of rise/fall and all local maxima and minima.</td>
+                        </tr>
+                        <tr style="background: #f8fafc;">
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">6. Second Derivative ($f''$)</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Solve $f''(x) = 0$ or undefined, and build a sign chart for $f''(x)$.</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Bowl vs. umbrella bending and exact points of inflection.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- SECTION 6: BRIDGES BEYOND WEEK 5                                  -->
+            <!-- ================================================================= -->
+            <h2 id="section-bridges">6. Beyond Week 5: Quick-Reference Bridges</h2>
+
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem; margin-top: 1.25rem;">
+                Three remaining differentiation families usually appear later in calculus, differential equations, or physics. Keeping their core formulas in view completes your reference map:
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; margin: 1.5rem 0 2rem 0;">
+                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #7c3aed; border-radius: 8px; padding: 1.25rem;">
+                    <div style="font-size: 0.76rem; font-weight: 800; color: #6d28d9; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.35rem;">Higher-Order Approximation</div>
+                    <h4 style="margin: 0 0 0.5rem 0; color: #0f172a; font-size: 1.02rem;">Taylor Polynomials</h4>
+                    <p style="margin: 0 0 0.65rem 0; color: #334155; font-size: 0.92rem; line-height: 1.6;">
+                        Linear approximation matches a curve's height ($f$) and slope ($f'$). A <strong>Taylor polynomial</strong> keeps going—matching concavity ($f''$), jerk ($f'''$), and beyond:
+                    </p>
+                    <div style="font-size: 0.92rem; color: #0f172a; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.55rem; text-align: center;">
+                        $$P_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x - a)^k$$
+                    </div>
+                </div>
+
+                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #0284c7; border-radius: 8px; padding: 1.25rem;">
+                    <div style="font-size: 0.76rem; font-weight: 800; color: #0369a1; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.35rem;">Looping Trajectories</div>
+                    <h4 style="margin: 0 0 0.5rem 0; color: #0f172a; font-size: 1.02rem;">Parametric Differentiation</h4>
+                    <p style="margin: 0 0 0.65rem 0; color: #334155; font-size: 0.92rem; line-height: 1.6;">
+                        When a particle's path is tracked separately by $(x(t), y(t))$, the Chain Rule recovers the geometric slope directly as the ratio of vertical to horizontal velocity:
+                    </p>
+                    <div style="font-size: 0.92rem; color: #0f172a; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.55rem; text-align: center;">
+                        $$\frac{dy}{dx} = \frac{dy/dt}{dx/dt} \quad \left(\frac{dx}{dt} \neq 0\right)$$
+                    </div>
+                </div>
+
+                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-top: 4px solid #10b981; border-radius: 8px; padding: 1.25rem;">
+                    <div style="font-size: 0.76rem; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.35rem;">Hanging Cables &amp; Relativity</div>
+                    <h4 style="margin: 0 0 0.5rem 0; color: #0f172a; font-size: 1.02rem;">Hyperbolic Derivatives</h4>
+                    <p style="margin: 0 0 0.65rem 0; color: #334155; font-size: 0.92rem; line-height: 1.6;">
+                        Built from exponentials ($\sinh x = \frac{e^x - e^{-x}}{2}$, $\cosh x = \frac{e^x + e^{-x}}{2}$), hyperbolic functions mirror trig rules—without the sign flip on $\cosh$:
+                    </p>
+                    <div style="font-size: 0.92rem; color: #0f172a; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.55rem; text-align: center;">
+                        $$(\sinh x)' = \cosh x, \quad (\cosh x)' = \sinh x$$
+                    </div>
+                </div>
+            </div>
+
+            <!-- KEY TAKEAWAYS -->
+            <div class="infobox" style="border-left-color: #3b82f6; background-color: #eff6ff; border: 1px solid #bfdbfe;">
+                <h4 style="color: #1e3a8a;">🎓 Complete Differentiation Checklist</h4>
+                <ul style="margin: 0; padding-left: 1.25rem; color: #1e3a8a; line-height: 1.65; font-size: 0.95rem;">
+                    <li style="margin-bottom: 0.45rem;"><strong>Implicit &amp; Logarithmic:</strong> Differentiate both sides and attach $\frac{dy}{dx}$ to every $y$-term; use $\ln$ whenever both the base and exponent vary.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Related Rates:</strong> Write the permanent geometric law first, differentiate with respect to $t$, and only substitute snapshot numbers <em>after</em> differentiating.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>L'Hôpital's Rule:</strong> Confirm $\frac{0}{0}$ or $\frac{\infty}{\infty}$ first, then differentiate numerator and denominator independently.</li>
+                    <li><strong>Linear Approximation &amp; Newton's Method:</strong> Tangent lines estimate nearby values via $f(a) + f'(a)(x - a)$ and hunt roots iteratively via $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$.</li>
+                </ul>
+            </div>
+
+            <!-- FOOTER NAVIGATION -->
+            <div class="footer-nav">
+                <a href="week5-lecture15.html" class="nav-btn">&larr; Lecture 15</a>
+                <a href="week5.html" class="nav-btn">&uarr; Week 5 Hub</a>
+                <a href="week5-bonus-practice.html" class="nav-btn practice-link">✎ Bonus Practice</a>
+                <a href="week6.html" class="nav-btn">Week 6 &rarr;</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

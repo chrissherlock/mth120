@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 5 Bonus Practice: Closing the Differentiation Gaps | MTHS120</title>
+    <!-- KaTeX Integration -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --card: #ffffff;
+            --border: #cbd5e1;
+            --accent: #7c3aed;
+            --accent-hover: #6d28d9;
+            --practice: #10b981;
+            --practice-dark: #047857;
+            --font-ui: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { max-width: 100%; overflow-x: hidden; }
+        body {
+            font-family: var(--font-ui);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+        }
+        .container { max-width: 1050px; margin: 0 auto; width: 100%; }
+
+        .header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+        }
+        .nav-btn-group {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        .nav-btn {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.85rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-align: center;
+            white-space: nowrap;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .nav-btn:hover { background: #e2e8f0; border-color: #94a3b8; }
+        .nav-btn.return-bonus {
+            background: #f5f3ff;
+            color: #5b21b6;
+            border-color: #ddd6fe;
+        }
+        .nav-btn.return-bonus:hover { background: #ede9fe; }
+
+        /* Telemetry Dashboard */
+        .score-bar {
+            background: #0f172a;
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 1.15rem 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+        }
+        .score-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.75rem;
+            align-items: center;
+        }
+        .metric-item { display: flex; flex-direction: column; }
+        .metric-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+        .metric-value {
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #1e293b;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 0.35rem;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #8b5cf6, #10b981);
+            transition: width 0.3s ease;
+        }
+        .reset-btn {
+            background: #334155;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            padding: 0.5rem 0.95rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .reset-btn:hover { background: #475569; }
+
+        /* Topic Filters */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.75rem;
+            align-items: center;
+        }
+        .filter-btn {
+            background: #ffffff;
+            color: #334155;
+            border: 1px solid var(--border);
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .filter-btn:hover { border-color: #94a3b8; background: #f1f5f9; }
+        .filter-btn.active {
+            background: #6d28d9;
+            color: #ffffff;
+            border-color: #6d28d9;
+        }
+
+        /* Question Cards */
+        .question-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+            transition: border-left-color 0.2s;
+        }
+        .question-card.state-correct { border-left-color: #10b981; }
+        .question-card.state-incorrect { border-left-color: #ef4444; }
+        .question-card.hidden { display: none; }
+
+        .q-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .q-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+        .q-badge.sec-1 { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+        .q-badge.sec-2 { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+        .q-badge.sec-3 { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+        .q-badge.sec-4 { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+        .q-badge.sec-5 { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+
+        .q-status {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #64748b;
+        }
+        .q-status.correct { color: #047857; }
+        .q-status.incorrect { color: #b91c1c; }
+
+        .q-prompt {
+            font-size: 1.03rem;
+            color: #0f172a;
+            margin: 0 0 1.1rem 0;
+            line-height: 1.7;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+        .option-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            width: 100%;
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-family: var(--font-ui);
+            font-size: 0.96rem;
+            color: #1e293b;
+            line-height: 1.55;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: #f1f5f9;
+            border-color: #64748b;
+        }
+        .option-btn:disabled { cursor: default; }
+        .option-key {
+            flex: 0 0 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: #334155;
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-top: 0.05rem;
+        }
+        .option-btn.selected-correct {
+            background: #ecfdf5;
+            border-color: #10b981;
+            color: #064e3b;
+        }
+        .option-btn.selected-correct .option-key {
+            background: #10b981;
+            color: #ffffff;
+        }
+        .option-btn.selected-incorrect {
+            background: #fef2f2;
+            border-color: #ef4444;
+            color: #7f1d1d;
+        }
+        .option-btn.selected-incorrect .option-key {
+            background: #ef4444;
+            color: #ffffff;
+        }
+        .option-btn.reveal-correct {
+            background: #f0fdf4;
+            border-color: #10b981;
+            border-style: dashed;
+        }
+        .option-btn.reveal-correct .option-key {
+            background: #10b981;
+            color: #ffffff;
+        }
+
+        .q-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+        }
+        .hint-btn {
+            background: #fffbeb;
+            color: #92400e;
+            border: 1px solid #fde68a;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .hint-btn:hover { background: #fef3c7; }
+
+        .hint-box {
+            display: none;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #d97706;
+            border-radius: 0 6px 6px 0;
+            padding: 0.85rem 1.1rem;
+            margin-top: 0.85rem;
+            font-size: 0.93rem;
+            color: #78350f;
+            line-height: 1.6;
+        }
+        .hint-box.visible { display: block; }
+
+        .solution-box {
+            display: none;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-left: 4px solid #10b981;
+            border-radius: 0 6px 6px 0;
+            padding: 1rem 1.2rem;
+            margin-top: 1rem;
+            font-size: 0.94rem;
+            color: #0f172a;
+            line-height: 1.65;
+        }
+        .solution-box.visible { display: block; }
+        .solution-box.wrong-verdict {
+            background: #fef2f2;
+            border-color: #fecaca;
+            border-left-color: #ef4444;
+        }
+        .solution-title {
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .svg-wrap {
+            display: flex;
+            justify-content: center;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0 1.25rem 0;
+        }
+
+        .completion-banner {
+            display: none;
+            background: #f5f3ff;
+            border: 1px solid #ddd6fe;
+            border-left: 5px solid #7c3aed;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .completion-banner.visible { display: block; }
+
+        .footer-nav {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .katex-display {
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                -webkit-overflow-scrolling: touch !important;
+                max-width: 100% !important;
+                padding: 0.25rem 0 !important;
+            }
+            body { background: #ffffff; padding: 1rem 0.75rem; }
+            .question-card { padding: 1.15rem 1rem; }
+            .header > .nav-btn-group, .footer-nav {
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                width: 100% !important;
+                gap: 0.5rem !important;
+            }
+            .header > .nav-btn-group a, .footer-nav a {
+                flex: 1 1 0 !important;
+                min-width: 0 !important;
+                text-align: center !important;
+                padding: 0.55rem 0.4rem !important;
+                font-size: 0.82rem !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
+            p, div, li { word-break: break-word; overflow-wrap: break-word; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- TOP NAVIGATION HEADER -->
+        <div class="header">
+            <div class="nav-btn-group">
+                <a href="week5-bonus.html" class="nav-btn return-bonus">&larr; Back to Bonus Hub</a>
+                <a href="week5.html" class="nav-btn">&uarr; Week 5 Hub</a>
+                <a href="week5-lecture15.html" class="nav-btn">Lecture 15</a>
+                <a href="week6.html" class="nav-btn">Week 6 &rarr;</a>
+            </div>
+            <div style="text-align: center; width: 100%;">
+                <h1 style="margin: 0; line-height: 1.3; font-size: 1.5rem;">Week 5 Bonus Practice: Closing the Differentiation Gaps</h1>
+                <p style="margin: 0.4rem 0 0 0; color: #475569; font-size: 0.96rem;">
+                    Drill implicit and logarithmic differentiation, related rates, L'Hôpital's Rule, linear approximation, Newton's Method, parametric slopes, and complete curve sketching.
+                </p>
+            </div>
+        </div>
+
+        <!-- SCORE & PROGRESS TELEMETRY -->
+        <div class="score-bar">
+            <div style="flex: 1 1 320px;">
+                <div class="score-metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Progress</span>
+                        <span id="metric-progress" class="metric-value">0 / 11</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Score</span>
+                        <span id="metric-score" class="metric-value" style="color: #34d399;">0 / 0 (0%)</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Remaining</span>
+                        <span id="metric-remaining" class="metric-value" style="color: #fbbf24;">11</span>
+                    </div>
+                </div>
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+            <button type="button" class="reset-btn" onclick="practiceApp.resetAll()">↻ Reset Practice</button>
+        </div>
+
+        <!-- TOPIC FILTER PILLS -->
+        <div class="filter-bar" role="group" aria-label="Filter questions by bonus hub topic">
+            <button type="button" class="filter-btn active" data-filter="all" onclick="practiceApp.filterBySection('all', this)">All (11)</button>
+            <button type="button" class="filter-btn" data-filter="sec1" onclick="practiceApp.filterBySection('sec1', this)">1. Implicit &amp; Log (2)</button>
+            <button type="button" class="filter-btn" data-filter="sec2" onclick="practiceApp.filterBySection('sec2', this)">2. Related Rates (2)</button>
+            <button type="button" class="filter-btn" data-filter="sec3" onclick="practiceApp.filterBySection('sec3', this)">3. L'Hôpital's Rule (3)</button>
+            <button type="button" class="filter-btn" data-filter="sec4" onclick="practiceApp.filterBySection('sec4', this)">4. Approx &amp; Newton (2)</button>
+            <button type="button" class="filter-btn" data-filter="sec5" onclick="practiceApp.filterBySection('sec5', this)">5. Sketching &amp; Bridges (2)</button>
+        </div>
+
+        <!-- ==================== QUESTION 1 ==================== -->
+        <article class="question-card" id="q1" data-section="sec1" data-correct="B">
+            <div class="q-meta">
+                <span class="q-badge sec-1">Section 1 &bull; Implicit Differentiation</span>
+                <span class="q-status" id="status-q1">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 1.</strong> Find the slope of the tangent line $\dfrac{dy}{dx}$ to the tilted ellipse $x^2 + xy + y^2 = 7$ at the point $(1, 2)$.
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q1', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$-\dfrac{1}{2}$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q1', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$-\dfrac{4}{5}$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q1', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$-\dfrac{3}{5}$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q1', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$\dfrac{4}{5}$</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q1')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q1">
+                Differentiate term by term with respect to $x$. Remember to apply the Product Rule to $xy$, giving $y + x\frac{dy}{dx}$, and multiply $\frac{d}{dy}(y^2)$ by $\frac{dy}{dx}$.
+            </div>
+            <div class="solution-box" id="sol-q1">
+                <div class="solution-title" id="verdict-q1"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    Differentiating both sides with respect to $x$:
+                    $$2x + \left(y + x\frac{dy}{dx}\right) + 2y\frac{dy}{dx} = 0$$
+                </p>
+                <p style="margin: 0;">
+                    Grouping the $\frac{dy}{dx}$ terms gives $(x + 2y)\frac{dy}{dx} = -(2x + y)$, so $\frac{dy}{dx} = -\frac{2x + y}{x + 2y}$. Substituting $(x, y) = (1, 2)$ yields $-\frac{2(1) + 2}{1 + 2(2)} = \mathbf{-\frac{4}{5}}$.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 2 ==================== -->
+        <article class="question-card" id="q2" data-section="sec1" data-correct="C">
+            <div class="q-meta">
+                <span class="q-badge sec-1">Section 1 &bull; Logarithmic Differentiation</span>
+                <span class="q-status" id="status-q2">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 2.</strong> Using logarithmic differentiation, find $\dfrac{dy}{dx}$ for $y = x^{\sin x}$ ($x > 0$).
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q2', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$(\sin x)x^{\sin x - 1}$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q2', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$x^{\sin x} \cos x \ln x$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q2', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$x^{\sin x}\left(\cos x \ln x + \dfrac{\sin x}{x}\right)$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q2', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$\cos x \ln x + \dfrac{\sin x}{x}$</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q2')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q2">
+                Take $\ln$ of both sides to get $\ln y = (\sin x)(\ln x)$, differentiate implicitly using the Product Rule on the right, and don't forget to multiply through by $y = x^{\sin x}$ at the end.
+            </div>
+            <div class="solution-box" id="sol-q2">
+                <div class="solution-title" id="verdict-q2"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    Taking natural logarithms gives $\ln y = \sin x \cdot \ln x$. Differentiating implicitly with respect to $x$:
+                    $$\frac{1}{y}\frac{dy}{dx} = (\cos x)(\ln x) + (\sin x)\left(\frac{1}{x}\right)$$
+                </p>
+                <p style="margin: 0;">
+                    Multiplying both sides by $y = x^{\sin x}$ gives $\dfrac{dy}{dx} = \mathbf{x^{\sin x}\left(\cos x \ln x + \dfrac{\sin x}{x}\right)}$. (Option A wrongly treats $\sin x$ as a constant power; Option D forgets to multiply by $y$.)
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 3 ==================== -->
+        <article class="question-card" id="q3" data-section="sec2" data-correct="A">
+            <div class="q-meta">
+                <span class="q-badge sec-2">Section 2 &bull; Related Rates (2D Pythagoras)</span>
+                <span class="q-status" id="status-q3">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 3.</strong> A rigid $10\text{ m}$ ladder leans against a vertical wall. Its base is pulled away from the wall at a steady rate of $1.2\text{ m/s}$. How fast is the top of the ladder sliding down the wall at the exact instant the base is $6\text{ m}$ from the wall?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q3', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$0.9\text{ m/s}$ downward ($\frac{dy}{dt} = -0.9\text{ m/s}$)</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q3', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$1.6\text{ m/s}$ downward ($\frac{dy}{dt} = -1.6\text{ m/s}$)</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q3', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$1.2\text{ m/s}$ downward ($\frac{dy}{dt} = -1.2\text{ m/s}$)</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q3', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$0.72\text{ m/s}$ downward ($\frac{dy}{dt} = -0.72\text{ m/s}$)</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q3')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q3">
+                Differentiate $x^2 + y^2 = 100$ with respect to $t$ first to get $x\frac{dx}{dt} + y\frac{dy}{dt} = 0$. Only then freeze the snapshot at $x = 6\text{ m}$ and recover $y = \sqrt{100 - 36}$.
+            </div>
+            <div class="solution-box" id="sol-q3">
+                <div class="solution-title" id="verdict-q3"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    From $x(t)^2 + y(t)^2 = 10^2 = 100$, differentiating with respect to $t$ gives $2x\frac{dx}{dt} + 2y\frac{dy}{dt} = 0$, so:
+                    $$\frac{dy}{dt} = -\frac{x}{y}\frac{dx}{dt}$$
+                </p>
+                <p style="margin: 0;">
+                    At the snapshot $x = 6\text{ m}$, Pythagoras gives $y = \sqrt{100 - 36} = 8\text{ m}$. Substituting $\frac{dx}{dt} = +1.2\text{ m/s}$ yields $\frac{dy}{dt} = -\frac{6}{8}(1.2) = \mathbf{-0.9\text{ m/s}}$ (sliding downward at $0.9\text{ m/s}$).
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 4 ==================== -->
+        <article class="question-card" id="q4" data-section="sec2" data-correct="D">
+            <div class="q-meta">
+                <span class="q-badge sec-2">Section 2 &bull; Related Rates (Area Expansion)</span>
+                <span class="q-status" id="status-q4">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 4.</strong> A stone dropped into a calm pond creates a circular ripple whose radius $r$ grows at a constant rate of $2\text{ cm/s}$. At what rate is the enclosed circular area $A = \pi r^2$ increasing at the exact instant $r = 10\text{ cm}$?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q4', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$20\pi\text{ cm}^2/\text{s}$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q4', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$100\pi\text{ cm}^2/\text{s}$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q4', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$200\pi\text{ cm}^2/\text{s}$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q4', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$40\pi\text{ cm}^2/\text{s}$</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q4')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q4">
+                Differentiate $A = \pi r^2$ with respect to $t$ using the Chain Rule, then substitute $r = 10$ and $\frac{dr}{dt} = 2$. Notice that the factor multiplying $\frac{dr}{dt}$ is the circle's circumference!
+            </div>
+            <div class="solution-box" id="sol-q4">
+                <div class="solution-title" id="verdict-q4"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    Differentiating $A(t) = \pi r(t)^2$ with respect to $t$ yields:
+                    $$\frac{dA}{dt} = 2\pi r \frac{dr}{dt}$$
+                </p>
+                <p style="margin: 0;">
+                    Freezing the snapshot at $r = 10\text{ cm}$ with $\frac{dr}{dt} = 2\text{ cm/s}$ gives $\frac{dA}{dt} = 2\pi(10)(2) = \mathbf{40\pi\text{ cm}^2/\text{s}}$ (literally the outer circumference $20\pi\text{ cm}$ sweeping outward at $2\text{ cm/s}$).
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 5 ==================== -->
+        <article class="question-card" id="q5" data-section="sec3" data-correct="B">
+            <div class="q-meta">
+                <span class="q-badge sec-3">Section 3 &bull; L'Hôpital's Rule ($0/0$)</span>
+                <span class="q-status" id="status-q5">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 5.</strong> Evaluate the limit $\displaystyle\lim_{x \to 0} \frac{1 - \cos x}{x^2}$.
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q5', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$0$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q5', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$\dfrac{1}{2}$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q5', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$1$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q5', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$-\dfrac{1}{2}$</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q5')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q5">
+                Confirm the form is $0/0$, apply L'Hôpital's Rule once, check whether the new fraction is still $0/0$, and apply L'Hôpital's Rule a second time.
+            </div>
+            <div class="solution-box" id="sol-q5">
+                <div class="solution-title" id="verdict-q5"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    Direct substitution gives $\frac{1 - 1}{0} = \frac{0}{0}$. Differentiating top and bottom independently:
+                    $$\lim_{x \to 0} \frac{1 - \cos x}{x^2} \;\overset{\text{L'H}}{=}\; \lim_{x \to 0} \frac{\sin x}{2x} \;\overset{\text{L'H}}{=}\; \lim_{x \to 0} \frac{\cos x}{2} = \frac{1}{2}$$
+                </p>
+                <p style="margin: 0;">
+                    Notice that after the first step, $\frac{\sin x}{2x}$ is still $\frac{0}{0}$, so a second application (or using $\lim_{x \to 0} \frac{\sin x}{x} = 1$) cleanly resolves the limit to <strong>$\frac{1}{2}$</strong>.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 6 ==================== -->
+        <article class="question-card" id="q6" data-section="sec3" data-correct="C">
+            <div class="q-meta">
+                <span class="q-badge sec-3">Section 3 &bull; Indeterminate Power ($1^\infty$)</span>
+                <span class="q-status" id="status-q6">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 6.</strong> Evaluate the indeterminate power limit $\displaystyle\lim_{x \to \infty} \left(1 + \frac{3}{x}\right)^x$.
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q6', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$1$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q6', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$3$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q6', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$e^3$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q6', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$\infty$</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q6')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q6">
+                Let $y = \left(1 + \frac{3}{x}\right)^x$, take $\ln y = \frac{\ln(1 + 3/x)}{1/x}$ (which is $0/0$ as $x \to \infty$), apply L'Hôpital's Rule to find $L = \lim \ln y$, and exponentiate at the end ($e^L$).
+            </div>
+            <div class="solution-box" id="sol-q6">
+                <div class="solution-title" id="verdict-q6"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    This has the indeterminate form $1^\infty$. Set $y = (1 + 3/x)^x$ and take logarithms:
+                    $$\lim_{x \to \infty} \ln y = \lim_{x \to \infty} \frac{\ln\!\left(1 + \frac{3}{x}\right)}{\frac{1}{x}} \;\overset{\text{L'H}}{=}\; \lim_{x \to \infty} \frac{\frac{1}{1 + 3/x}\left(-\frac{3}{x^2}\right)}{-\frac{1}{x^2}} = \lim_{x \to \infty} \frac{3}{1 + 3/x} = 3$$
+                </p>
+                <p style="margin: 0;">
+                    Because $\ln y \to 3$, undoing the logarithm gives $y = e^{\ln y} \to \mathbf{e^3}$. (Option B forgets the final $e^L$ step.)
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 7 ==================== -->
+        <article class="question-card" id="q7" data-section="sec3" data-correct="A">
+            <div class="q-meta">
+                <span class="q-badge sec-3">Section 3 &bull; L'Hôpital Verification Trap</span>
+                <span class="q-status" id="status-q7">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 7.</strong> A student evaluates $\displaystyle\lim_{x \to 2} \frac{x^2 + 4}{x - 1}$ by differentiating the top and bottom to get $\displaystyle\lim_{x \to 2} \frac{2x}{1} = 4$. What is the correct verdict on this work?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q7', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>Incorrect: the limit is not indeterminate ($\frac{8}{1}$), so L'Hôpital's Rule does not apply; direct substitution gives $8$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q7', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>Correct: L'Hôpital's Rule works on any quotient of differentiable functions.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q7', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>Incorrect: they should have applied the Quotient Rule instead of differentiating top and bottom separately.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q7', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>Incorrect: they needed to apply L'Hôpital's Rule a second time to get $2$.</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q7')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q7">
+                Always substitute $x = 2$ directly first before reaching for L'Hôpital's Rule. Does this fraction produce $\frac{0}{0}$ or $\frac{\infty}{\infty}$?
+            </div>
+            <div class="solution-box" id="sol-q7">
+                <div class="solution-title" id="verdict-q7"></div>
+                <p style="margin: 0;">
+                    Direct substitution at $x = 2$ immediately gives $\dfrac{2^2 + 4}{2 - 1} = \dfrac{8}{1} = \mathbf{8}$. Because the fraction is <em>not</em> of the form $\frac{0}{0}$ or $\frac{\infty}{\infty}$, L'Hôpital's Rule is invalid here and produces a completely wrong answer ($4$).
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 8 ==================== -->
+        <article class="question-card" id="q8" data-section="sec4" data-correct="D">
+            <div class="q-meta">
+                <span class="q-badge sec-4">Section 4 &bull; Linear Approximation</span>
+                <span class="q-status" id="status-q8">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 8.</strong> Use the linear approximation $L(x) = f(a) + f'(a)(x - a)$ of $f(x) = \sqrt[3]{x}$ anchored at $a = 8$ to estimate $\sqrt[3]{8.12}$.
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q8', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$2.04$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q8', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$2.005$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q8', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$2.12$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q8', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$2.01$</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q8')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q8">
+                Compute $f'(x) = \frac{1}{3}x^{-2/3}$, evaluate $f'(8) = \frac{1}{3 \cdot 8^{2/3}}$, and multiply by the tiny step $(x - a) = 0.12$.
+            </div>
+            <div class="solution-box" id="sol-q8">
+                <div class="solution-title" id="verdict-q8"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    At the anchor $a = 8$, we have $f(8) = \sqrt[3]{8} = 2$ and:
+                    $$f'(x) = \frac{1}{3}x^{-2/3} \implies f'(8) = \frac{1}{3 \cdot 8^{2/3}} = \frac{1}{3 \cdot 4} = \frac{1}{12}$$
+                </p>
+                <p style="margin: 0;">
+                    Therefore, $\sqrt[3]{8.12} \approx L(8.12) = 2 + \frac{1}{12}(8.12 - 8) = 2 + \frac{0.12}{12} = \mathbf{2.01}$ (the true value is $2.00995\dots$).
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 9 ==================== -->
+        <article class="question-card" id="q9" data-section="sec4" data-correct="B">
+            <div class="q-meta">
+                <span class="q-badge sec-4">Section 4 &bull; Newton's Method</span>
+                <span class="q-status" id="status-q9">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 9.</strong> Perform one iteration of Newton's Method to approximate a root of $f(x) = x^3 - 2x - 5 = 0$, starting from the initial guess $x_0 = 2$. What is the next iterate $x_1$?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q9', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$x_1 = 1.9$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q9', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$x_1 = 2.1$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q9', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$x_1 = 2.25$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q9', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$x_1 = 12$</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q9')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q9">
+                Use $x_1 = x_0 - \dfrac{f(x_0)}{f'(x_0)}$. Watch the double negative when substituting $f(2) = -1$!
+            </div>
+            <div class="solution-box" id="sol-q9">
+                <div class="solution-title" id="verdict-q9"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    We have $f(2) = 2^3 - 2(2) - 5 = -1$ and $f'(x) = 3x^2 - 2$, so $f'(2) = 3(4) - 2 = 10$.
+                </p>
+                <p style="margin: 0;">
+                    Plugging into Newton's formula:
+                    $$x_1 = 2 - \frac{f(2)}{f'(2)} = 2 - \frac{-1}{10} = 2 + 0.1 = \mathbf{2.1}$$
+                    (The true root is $2.09455\dots$—already within $0.006$ after a single step.)
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 10 ==================== -->
+        <article class="question-card" id="q10" data-section="sec5" data-correct="C">
+            <div class="q-meta">
+                <span class="q-badge sec-5">Section 6 &bull; Parametric Differentiation</span>
+                <span class="q-status" id="status-q10">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 10.</strong> A particle traces the parametric curve $x(t) = t^2 + 1$ and $y(t) = t^3 - 3t$. What is the geometric slope $\dfrac{dy}{dx}$ of its tangent line at $t = 2$?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q10', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$\dfrac{4}{9}$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q10', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$9$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q10', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$\dfrac{9}{4}$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q10', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$3$</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q10')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q10">
+                Compute both velocity components $\frac{dx}{dt}$ and $\frac{dy}{dt}$, evaluate them at $t = 2$, and divide vertical velocity by horizontal velocity: $\frac{dy}{dx} = \frac{dy/dt}{dx/dt}$.
+            </div>
+            <div class="solution-box" id="sol-q10">
+                <div class="solution-title" id="verdict-q10"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    Differentiate each coordinate with respect to $t$:
+                    $$\frac{dx}{dt} = 2t \implies \left.\frac{dx}{dt}\right|_{t=2} = 4, \qquad \frac{dy}{dt} = 3t^2 - 3 \implies \left.\frac{dy}{dt}\right|_{t=2} = 3(4) - 3 = 9$$
+                </p>
+                <p style="margin: 0;">
+                    Taking the ratio gives $\left.\dfrac{dy}{dx}\right|_{t=2} = \dfrac{dy/dt}{dx/dt} = \mathbf{\dfrac{9}{4}} = 2.25$.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 11 (CURVE SKETCHING SYNTHESIS SVG) ==================== -->
+        <article class="question-card" id="q11" data-section="sec5" data-correct="A">
+            <div class="q-meta">
+                <span class="q-badge sec-5">Section 5 &bull; Curve Sketching Synthesis</span>
+                <span class="q-status" id="status-q11">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 11.</strong> The graph below shows the complete sketch of $f(x) = \dfrac{x}{x - 2}$, with a vertical asymptote at $x = 2$, a horizontal asymptote at $y = 1$, and an intercept at $(0, 0)$. Which statement accurately summarises its derivative telemetry?
+            </p>
+
+            <div class="svg-wrap">
+                <svg viewBox="0 0 560 265" style="width: 100%; max-width: 540px; height: auto; display: block;" role="img" aria-label="Graph of f(x) = x / (x - 2) showing a vertical asymptote at x = 2, a horizontal asymptote at y = 1, an origin intercept at (0, 0), and two strictly decreasing branches">
+                    <!-- Axes: origin at (220, 145), 1 x-unit = 45px, 1 y-unit = 22px -->
+                    <line x1="55" y1="145" x2="515" y2="145" stroke="#94a3b8" stroke-width="1.5" />
+                    <line x1="220" y1="252" x2="220" y2="18" stroke="#94a3b8" stroke-width="1.5" />
+                    <text x="523" y="149" font-size="12" font-weight="bold" fill="#64748b">x</text>
+                    <text x="212" y="23" font-size="12" font-weight="bold" fill="#64748b" text-anchor="end">y</text>
+
+                    <!-- Vertical Asymptote x = 2 (X = 310) -->
+                    <line x1="310" y1="18" x2="310" y2="252" stroke="#ef4444" stroke-width="1.75" stroke-dasharray="5,4" />
+                    <text x="318" y="34" font-size="11" font-weight="800" fill="#b91c1c" font-family="monospace">x = 2 (VA)</text>
+
+                    <!-- Horizontal Asymptote y = 1 (Y = 123) -->
+                    <line x1="55" y1="123" x2="515" y2="123" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,4" />
+                    <text x="64" y="114" font-size="11" font-weight="800" fill="#0369a1" font-family="monospace">y = 1 (HA)</text>
+
+                    <!-- Left Branch: x from -3.5 to 1.65 -->
+                    <polyline points="62.5,131.0 85,131.8 130,134.0 175,137.7 220,145.0 242.5,152.3 265,167.0 278.5,184.3 287.5,211.0 294.3,248.7"
+                              fill="none" stroke="#0f172a" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+
+                    <!-- Right Branch: x from 2.43 to 6.3 -->
+                    <polyline points="329.4,20.7 332.5,35.0 341.5,60.3 355,79.0 377.5,93.7 400,101.0 445,108.3 490,112.0 503.5,112.8"
+                              fill="none" stroke="#0f172a" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+
+                    <!-- Origin Intercept Dot -->
+                    <circle cx="220" cy="145" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.5" />
+                    <text x="208" y="164" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="end" font-family="monospace">(0, 0)</text>
+
+                    <!-- Concavity & Curve Labels -->
+                    <text x="155" y="188" font-size="11" font-weight="700" fill="#475569" text-anchor="middle" font-family="system-ui, sans-serif">Decreasing, concave down</text>
+                    <text x="435" y="72" font-size="11" font-weight="700" fill="#475569" text-anchor="middle" font-family="system-ui, sans-serif">Decreasing, concave up</text>
+                    <text x="445" y="42" font-size="13" font-style="italic" font-weight="800" fill="#0f172a" font-family="serif">f(x) = x / (x − 2)</text>
+                </svg>
+            </div>
+
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q11', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$f'(x) < 0$ for all $x \neq 2$; $f$ is concave down on $(-\infty, 2)$ and concave up on $(2, \infty)$, with <strong>no point of inflection</strong> at $x = 2$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q11', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$f'(x) < 0$ for all $x \neq 2$, and $x = 2$ is a <strong>point of inflection</strong> because concavity switches from down to up across $x = 2$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q11', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$f$ is strictly decreasing across its entire domain, so $f(1) > f(3)$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q11', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$f$ has a critical point at $x = 2$ and a horizontal tangent at $(0, 0)$.</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q11')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q11">
+                Remember that both critical points and points of inflection must belong to the <em>domain</em> of $f$ (and $f$ must be continuous there). Also check whether $f(1) = -1$ is greater than $f(3) = 3$.
+            </div>
+            <div class="solution-box" id="sol-q11">
+                <div class="solution-title" id="verdict-q11"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    Differentiating twice gives $f'(x) = \dfrac{-2}{(x - 2)^2} < 0$ for all $x \neq 2$, and $f''(x) = \dfrac{4}{(x - 2)^3}$ (negative for $x < 2$, positive for $x > 2$).
+                </p>
+                <ul style="margin: 0; padding-left: 1.25rem;">
+                    <li style="margin-bottom: 0.35rem;"><strong>Why A is true (and B/D are false):</strong> Concavity flips across $x = 2$, so $x = 2$ belongs as a divider on the sign chart—yet because $f(2)$ does not exist (vertical asymptote), $x = 2$ is <em>neither</em> a critical point nor a point of inflection.</li>
+                    <li><strong>Why C is false:</strong> Monotonicity never bridges a discontinuity: $1 < 3$, yet $f(1) = -1 < f(3) = 3$.</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- COMPLETION SUMMARY BANNER -->
+        <div id="completion-banner" class="completion-banner">
+            <h2 style="margin: 0 0 0.4rem 0; color: #5b21b6; font-size: 1.35rem;">🎉 Bonus Practice Complete!</h2>
+            <p id="completion-summary" style="margin: 0 0 1.15rem 0; color: #4c1d95; font-size: 1.02rem;"></p>
+            <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+                <button type="button" class="reset-btn" style="background: #6d28d9; border-color: #6d28d9;" onclick="practiceApp.resetAll()">Try Again</button>
+                <a href="week5-bonus.html" class="nav-btn return-bonus">Review Bonus Hub</a>
+                <a href="week6.html" class="nav-btn">Continue to Week 6 &rarr;</a>
+            </div>
+        </div>
+
+        <!-- FOOTER NAVIGATION -->
+        <div class="footer-nav">
+            <a href="week5-bonus.html" class="nav-btn return-bonus">&larr; Back to Bonus Hub</a>
+            <a href="week5.html" class="nav-btn">&uarr; Week 5 Hub</a>
+            <a href="week5-lecture15.html" class="nav-btn">Lecture 15</a>
+            <a href="week6.html" class="nav-btn">Week 6 &rarr;</a>
+        </div>
+    </div>
+
+    <script>
+        const practiceApp = (function() {
+            const totalQuestions = document.querySelectorAll('.question-card').length;
+            const answeredState = {};
+
+            function updateScoreboard() {
+                const answeredIds = Object.keys(answeredState);
+                const answeredCount = answeredIds.length;
+                const correctCount = answeredIds.filter(id => answeredState[id] === true).length;
+                const remaining = totalQuestions - answeredCount;
+                const pct = answeredCount === 0 ? 0 : Math.round((correctCount / answeredCount) * 100);
+                const progressPct = Math.round((answeredCount / totalQuestions) * 100);
+
+                document.getElementById('metric-progress').textContent = `${answeredCount} / ${totalQuestions}`;
+                document.getElementById('metric-score').textContent = `${correctCount} / ${answeredCount} (${pct}%)`;
+                document.getElementById('metric-remaining').textContent = String(remaining);
+                document.getElementById('progress-fill').style.width = `${progressPct}%`;
+
+                const banner = document.getElementById('completion-banner');
+                if (answeredCount === totalQuestions) {
+                    const finalPct = Math.round((correctCount / totalQuestions) * 100);
+                    let feedback = "You now command the complete single-variable differentiation toolkit—ready for Week 6 Integration.";
+                    if (finalPct < 70) {
+                        feedback = "Review the worked solutions above and revisit the matching sections in the Bonus Hub before trying again.";
+                    } else if (finalPct < 90) {
+                        feedback = "Solid command of the toolkit—double-check the edge cases you missed, then head into Week 6.";
+                    }
+                    document.getElementById('completion-summary').textContent =
+                        `You scored ${correctCount} out of ${totalQuestions} (${finalPct}%). ${feedback}`;
+                    banner.classList.add('visible');
+                } else {
+                    banner.classList.remove('visible');
+                }
+            }
+
+            function chooseAnswer(questionId, choice, clickedBtn) {
+                if (Object.prototype.hasOwnProperty.call(answeredState, questionId)) {
+                    return;
+                }
+
+                const card = document.getElementById(questionId);
+                const correctChoice = card.getAttribute('data-correct');
+                const isCorrect = (choice === correctChoice);
+                answeredState[questionId] = isCorrect;
+
+                const optionBtns = card.querySelectorAll('.option-btn');
+                optionBtns.forEach(btn => {
+                    btn.disabled = true;
+                    if (!isCorrect && btn.getAttribute('data-choice') === correctChoice) {
+                        btn.classList.add('reveal-correct');
+                    }
+                });
+
+                clickedBtn.classList.add(isCorrect ? 'selected-correct' : 'selected-incorrect');
+                card.classList.add(isCorrect ? 'state-correct' : 'state-incorrect');
+
+                const statusEl = document.getElementById(`status-${questionId}`);
+                statusEl.textContent = isCorrect ? '✓ Correct' : '✗ Incorrect';
+                statusEl.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+                const solBox = document.getElementById(`sol-${questionId}`);
+                const verdictEl = document.getElementById(`verdict-${questionId}`);
+                verdictEl.textContent = isCorrect
+                    ? '✓ Correct — Worked Solution'
+                    : `✗ Incorrect (Correct Answer: ${correctChoice}) — Worked Solution`;
+                verdictEl.style.color = isCorrect ? '#047857' : '#b91c1c';
+                solBox.classList.toggle('wrong-verdict', !isCorrect);
+                solBox.classList.add('visible');
+
+                updateScoreboard();
+            }
+
+            function toggleHint(questionId) {
+                const hintBox = document.getElementById(`hint-${questionId}`);
+                hintBox.classList.toggle('visible');
+            }
+
+            function filterBySection(sectionKey, activeBtn) {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn === activeBtn);
+                });
+
+                document.querySelectorAll('.question-card').forEach(card => {
+                    const cardSection = card.getAttribute('data-section');
+                    const show = (sectionKey === 'all' || cardSection === sectionKey);
+                    card.classList.toggle('hidden', !show);
+                });
+            }
+
+            function resetAll() {
+                Object.keys(answeredState).forEach(key => delete answeredState[key]);
+
+                document.querySelectorAll('.question-card').forEach(card => {
+                    const qId = card.id;
+                    card.classList.remove('state-correct', 'state-incorrect');
+
+                    card.querySelectorAll('.option-btn').forEach(btn => {
+                        btn.disabled = false;
+                        btn.classList.remove('selected-correct', 'selected-incorrect', 'reveal-correct');
+                    });
+
+                    const statusEl = document.getElementById(`status-${qId}`);
+                    statusEl.textContent = 'Unanswered';
+                    statusEl.classList.remove('correct', 'incorrect');
+
+                    document.getElementById(`hint-${qId}`).classList.remove('visible');
+                    const solBox = document.getElementById(`sol-${qId}`);
+                    solBox.classList.remove('visible', 'wrong-verdict');
+                });
+
+                updateScoreboard();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            return {
+                chooseAnswer: chooseAnswer,
+                toggleHint: toggleHint,
+                filterBySection: filterBySection,
+                resetAll: resetAll
+            };
+        })();
+    </script>
+</body>
+</html>
