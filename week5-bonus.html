@@ -1676,6 +1676,7 @@
                 </ul>
             </div>
 
+
             <!-- ================================================================= -->
             <!-- SECTION 5: COMPLETE CURVE SKETCHING WORKFLOW                      -->
             <!-- ================================================================= -->
@@ -1685,7 +1686,7 @@
                 Lecture 14 gave you the differential telemetry ($f'$ and $f''$). To sketch an unfamiliar function accurately by hand without plotting dozens of points, combine that telemetry with pre-calculus boundary checks in this six-stage pipeline:
             </p>
 
-            <div style="overflow-x: auto; margin: 1.25rem 0 1.75rem 0;">
+            <div style="overflow-x: auto; margin: 1.25rem 0 1.5rem 0;">
                 <table style="width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.92rem; border: 1px solid #cbd5e1;">
                     <thead>
                         <tr style="background: #f1f5f9; color: #0f172a; text-align: left;">
@@ -1727,6 +1728,93 @@
                         </tr>
                     </tbody>
                 </table>
+            </div>
+
+            <h3>How to Put the Pieces on Paper Without Getting Lost</h3>
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                A common trap is jumping straight into $f'(x)$ before plotting where the curve is actually allowed to exist. Draw the <strong>structural skeleton</strong> first: mark vertical asymptotes as dashed vertical lines, draw horizontal or oblique asymptotes as dashed guides, and plot your intercepts and local extrema as solid dots. Once those guideposts are in place, connect them smoothly so every interval matches its $f'$ sign (rising when $f' &gt; 0$, falling when $f' &lt; 0$) and its $f''$ sign (concave up when $f'' &gt; 0$, concave down when $f'' &lt; 0$).
+            </p>
+
+            <!-- WORKED EXAMPLE: FULL SKETCH WITH VERTICAL & OBLIQUE ASYMPTOTES -->
+            <div class="worked-example-box">
+                <h4>🧮 Worked Example 1: Full Sketch of $f(x) = \dfrac{x^2}{x - 1}$</h4>
+                <p style="margin: 0 0 0.75rem 0; font-size: 0.95rem; line-height: 1.65;">
+                    Walk all six stages on $f(x) = \dfrac{x^2}{x - 1}$ (polynomial division gives $f(x) = x + 1 + \dfrac{1}{x - 1}$, which makes asymptotes and derivatives effortless).
+                </p>
+
+                <div style="display: flex; justify-content: center; background: #ffffff; border: 1px solid #bbf7d0; border-radius: 8px; padding: 0.85rem; margin-bottom: 1rem;">
+                    <svg viewBox="0 0 580 275" style="width: 100%; max-width: 560px; height: auto; display: block;" role="img" aria-label="Graph of f(x) = x^2 / (x - 1) showing vertical asymptote x = 1, oblique asymptote y = x + 1, local maximum at (0, 0), and local minimum at (2, 4)">
+                        <!-- Axes: origin at (210, 185), 1 x-unit = 42px, 1 y-unit = 20px -->
+                        <line x1="55" y1="185" x2="415" y2="185" stroke="#94a3b8" stroke-width="1.5" />
+                        <line x1="210" y1="258" x2="210" y2="20" stroke="#94a3b8" stroke-width="1.5" />
+                        <text x="423" y="189" font-size="11.5" font-weight="bold" fill="#64748b">x</text>
+                        <text x="202" y="25" font-size="11.5" font-weight="bold" fill="#64748b" text-anchor="end">y</text>
+
+                        <!-- Vertical Asymptote x = 1 (X = 252) -->
+                        <line x1="252" y1="20" x2="252" y2="258" stroke="#ef4444" stroke-width="1.75" stroke-dasharray="5,4" />
+                        <text x="259" y="34" font-size="10.5" font-weight="800" fill="#b91c1c" font-family="monospace">x = 1 (VA)</text>
+
+                        <!-- Oblique Asymptote y = x + 1: x=-3 -> (84, 205), x=4.5 -> (399, 55) -->
+                        <line x1="84" y1="205" x2="399" y2="55" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,4" />
+                        <text x="342" y="69" font-size="10.5" font-weight="800" fill="#0369a1" font-family="monospace">y = x + 1</text>
+
+                        <!-- Left Branch: x from -2.5 to 0.72 -->
+                        <polyline points="105.0,220.7 126.0,213.6 168.0,198.4 189.0,190.4 210.0,185.0 226.8,187.3 240.2,205.2"
+                                  fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                        <!-- Right Branch: x from 1.24 to 4.5 -->
+                        <polyline points="262.1,52.0 273.0,83.4 294.0,99.0 315.0,105.0 336.0,108.6 378.0,113.8 399.0,116.1"
+                                  fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                        <!-- Local Max (0, 0) => (210, 185) and Local Min (2, 4) => (294, 105) -->
+                        <circle cx="210" cy="185" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="294" cy="105" r="4.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" />
+
+                        <!-- Labels -->
+                        <text x="202" y="175" font-size="10.5" font-weight="800" fill="#b45309" text-anchor="end" font-family="monospace">Max (0, 0)</text>
+                        <text x="303" y="102" font-size="10.5" font-weight="800" fill="#047857" font-family="monospace">Min (2, 4)</text>
+
+                        <!-- Right Summary Card -->
+                        <rect x="434" y="24" width="136" height="224" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" />
+                        <text x="446" y="46" font-size="11" font-weight="800" fill="#0f172a" font-family="system-ui, sans-serif">Telemetry</text>
+                        <line x1="446" y1="56" x2="558" y2="56" stroke="#e2e8f0" stroke-width="1" />
+                        <text x="446" y="75" font-size="10" font-weight="700" fill="#334155" font-family="monospace">f'(x) = x(x−2)</text>
+                        <text x="446" y="89" font-size="10" font-weight="700" fill="#334155" font-family="monospace">      /(x−1)²</text>
+                        <text x="446" y="112" font-size="9.5" fill="#047857" font-family="system-ui, sans-serif">Rises: (−∞, 0) &amp; (2, ∞)</text>
+                        <text x="446" y="127" font-size="9.5" fill="#b91c1c" font-family="system-ui, sans-serif">Falls: (0, 1) &amp; (1, 2)</text>
+                        <line x1="446" y1="141" x2="558" y2="141" stroke="#e2e8f0" stroke-width="1" />
+                        <text x="446" y="160" font-size="10" font-weight="700" fill="#334155" font-family="monospace">f''(x) = 2/(x−1)³</text>
+                        <text x="446" y="180" font-size="9.5" fill="#b45309" font-family="system-ui, sans-serif">x &lt; 1: concave down</text>
+                        <text x="446" y="195" font-size="9.5" fill="#0369a1" font-family="system-ui, sans-serif">x &gt; 1: concave up</text>
+                        <text x="446" y="218" font-size="9.5" fill="#64748b" font-family="system-ui, sans-serif">No inflection point</text>
+                        <text x="446" y="232" font-size="9.5" fill="#64748b" font-family="system-ui, sans-serif">(x = 1 not in domain)</text>
+                    </svg>
+                </div>
+
+                <ol style="margin: 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.75;">
+                    <li><strong>Domain &amp; intercepts:</strong> Defined for all $x \neq 1$. Setting $x = 0$ or $x^2 = 0$ gives the single intercept $(0, 0)$.</li>
+                    <li><strong>Asymptotes:</strong> As $x \to 1^\pm$, $f(x) \to \pm\infty$, giving a vertical asymptote at $x = 1$. Since $f(x) = x + 1 + \frac{1}{x - 1}$ and $\frac{1}{x - 1} \to 0$ as $x \to \pm\infty$, the line $y = x + 1$ is an oblique asymptote.</li>
+                    <li><strong>First derivative ($f'$):</strong> Differentiating $x + 1 + (x - 1)^{-1}$ gives:
+                        $$f'(x) = 1 - \frac{1}{(x - 1)^2} = \frac{x(x - 2)}{(x - 1)^2}$$
+                        Critical points occur at $x = 0$ and $x = 2$ ($x = 1$ is outside the domain). Thus $f$ rises on $(-\infty, 0)$ and $(2, \infty)$, and falls on $(0, 1)$ and $(1, 2)$—giving a <strong>local maximum</strong> at $(0, 0)$ and a <strong>local minimum</strong> at $(2, 4)$.
+                    </li>
+                    <li><strong>Second derivative ($f''$):</strong> Differentiating $1 - (x - 1)^{-2}$ gives $f''(x) = \dfrac{2}{(x - 1)^3}$. So $f$ is concave down on $(-\infty, 1)$ and concave up on $(1, \infty)$, with <strong>no point of inflection</strong> because $x = 1$ is not in the domain of $f$.</li>
+                </ol>
+            </div>
+
+            <div class="aside-box">
+                <h4>⚠️ Three Classic Curve Sketching Traps</h4>
+                <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.65;">
+                    <li style="margin-bottom: 0.45rem;">
+                        <strong>Calling a vertical asymptote a critical point or inflection point:</strong> Both require $x$ to lie in the <em>domain</em> of $f$ (and $f$ to be continuous for inflection points).
+                    </li>
+                    <li style="margin-bottom: 0.45rem;">
+                        <strong>Omitting asymptotes from derivative sign charts:</strong> Even though $x = 1$ is not a critical point or inflection point above, it still divides the real line into separate intervals where $f'$ or $f''$ can change sign.
+                    </li>
+                    <li>
+                        <strong>Treating a horizontal asymptote as a "no-crossing wall":</strong> Unlike vertical asymptotes, a curve <em>can</em> cross a horizontal or oblique asymptote in the middle of the graph—asymptotes describe <strong>end behaviour</strong> as $x \to \pm\infty$ or near a blow-up.
+                    </li>
+                </ul>
             </div>
 
             <!-- ================================================================= -->
