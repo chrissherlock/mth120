@@ -857,6 +857,39 @@
                 In Lecture 15 (Optimisation), we froze time and chose the single best static dimension—solving $A'(x) = 0$. In a <strong>Related Rates</strong> problem, the entire system is actively moving: every changing quantity is an implicit function of time $t$, and we <strong>never set a derivative to zero</strong>. Instead, we write one geometric equation linking the variables, differentiate both sides with respect to $t$, and plug in our exact instant of interest to uncover an unknown speed.
             </p>
 
+            <div class="definition-box" style="border-left-color: #d97706; background: #fffbeb;">
+                <h4 style="margin: 0 0 0.55rem 0; color: #b45309; font-size: 1.06rem;">The Five-Step Related Rates Blueprint</h4>
+                <ol style="margin: 0; padding-left: 1.4rem; color: #78350f; line-height: 1.7; font-size: 0.95rem;">
+                    <li style="margin-bottom: 0.35rem;"><strong>Sketch and label the moving parts:</strong> Assign variable letters ($x, y, r, h, \theta$) to anything that changes over time, and write fixed numbers directly onto anything that stays permanently constant.</li>
+                    <li style="margin-bottom: 0.35rem;"><strong>Translate the English into rates:</strong> List every known rate (e.g., $\frac{dV}{dt} = -2\text{ m}^3/\text{min}$) and clearly circle the target rate you want (e.g., $\frac{dh}{dt} = \text{?}$) alongside the snapshot instant.</li>
+                    <li style="margin-bottom: 0.35rem;"><strong>Write one linking equation:</strong> Connect your variables using a permanent geometric law (Pythagoras, area/volume, similar triangles, or trigonometry). If an unwanted extra variable appears, eliminate it now.</li>
+                    <li style="margin-bottom: 0.35rem;"><strong>Differentiate both sides with respect to $t$:</strong> Apply the Chain Rule to <em>every</em> changing variable—each one pops out its own $\frac{d(\cdot)}{dt}$ speed factor.</li>
+                    <li><strong>Freeze the snapshot and solve:</strong> Only <em>now</em> substitute the snapshot numbers, solve for the target rate, and state your answer with both its <strong>sign (direction)</strong> and <strong>units</strong>.</li>
+                </ol>
+            </div>
+
+            <!-- SIGN & PHRASING TRANSLATOR -->
+            <div class="infobox" style="border-left-color: #10b981; background: #f8fafc;">
+                <h4 style="color: #047857; margin-bottom: 0.65rem;">🚦 Reading the Signs: Positive vs. Negative Rates</h4>
+                <p style="margin: 0 0 0.75rem 0; font-size: 0.94rem; line-height: 1.6;">
+                    Word problems rarely write minus signs explicitly—they hide them inside verbs. Always check whether the quantity itself is growing or shrinking before you plug in a number:
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.85rem;">
+                    <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; padding: 0.85rem 1rem;">
+                        <div style="font-size: 0.78rem; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.3rem;">Positive Rate ($&gt; 0$)</div>
+                        <p style="margin: 0; font-size: 0.9rem; color: #065f46; line-height: 1.55;">
+                            "inflating", "filling", "rising", "expanding", "moving <em>away</em> from the wall" $\implies \dfrac{dx}{dt} > 0$.
+                        </p>
+                    </div>
+                    <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; padding: 0.85rem 1rem;">
+                        <div style="font-size: 0.78rem; font-weight: 800; color: #b91c1c; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.3rem;">Negative Rate ($&lt; 0$)</div>
+                        <p style="margin: 0; font-size: 0.9rem; color: #7f1d1d; line-height: 1.55;">
+                            "draining", "leaking", "melting", "sliding <em>down</em>", "approaching the intersection" $\implies \dfrac{dx}{dt} < 0$.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
             <!-- INTERACTIVE STEPPER: DIRECTED NARRATIVE STANDARD -->
             <div class="stepper-walkthrough" id="rr-walkthrough" style="margin: 2rem 0; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
                 <style>
@@ -1169,11 +1202,143 @@
                 document.addEventListener('DOMContentLoaded', relatedRatesLab.init);
             </script>
 
-            <div class="aside-box">
-                <h4>⚠️ The #1 Related Rates Mistake: Substituting Too Early</h4>
-                <p style="margin: 0; font-size: 0.95rem; line-height: 1.65;">
-                    Distinguish <strong>permanent constants</strong> (like the fixed $5\text{ m}$ ladder length, which never changes and <em>should</em> be plugged in before differentiating) from <strong>snapshot values</strong> (like "at the instant $x = 3\text{ m}$", which is actively changing and must <em>only</em> be plugged in <strong>after</strong> you differentiate with respect to $t$). Substituting $x = 3$ and $y = 4$ before differentiating turns $x^2 + y^2 = 25$ into $25 = 25$, whose derivative is $0 = 0$.
+            <h3>The Four Classic Related Rates Families</h3>
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                Almost every related rates problem in first-year calculus is built on one of four geometric templates:
+            </p>
+
+            <div style="overflow-x: auto; margin: 1.15rem 0 1.75rem 0;">
+                <table style="width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.92rem; border: 1px solid #cbd5e1;">
+                    <thead>
+                        <tr style="background: #f1f5f9; color: #0f172a; text-align: left;">
+                            <th style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Geometry Family</th>
+                            <th style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Linking Equation</th>
+                            <th style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Differentiated w.r.t. $t$</th>
+                            <th style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Classic Scenarios</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">Right Triangles</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$x^2 + y^2 = z^2$</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$x\frac{dx}{dt} + y\frac{dy}{dt} = z\frac{dz}{dt}$</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Sliding ladders, cars approaching an intersection</td>
+                        </tr>
+                        <tr style="background: #f8fafc;">
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">2D / 3D Shapes</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$A = \pi r^2$, $V = \frac{4}{3}\pi r^3$</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$\frac{dA}{dt} = 2\pi r\frac{dr}{dt}$, $\frac{dV}{dt} = 4\pi r^2\frac{dr}{dt}$</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Pond ripples, inflating balloons, melting snowballs</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">Similar Triangles</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$\dfrac{r}{h} = \dfrac{R}{H}$</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Substitute $r = \frac{R}{H}h$ <em>before</em> differentiating</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Conical water tanks, streetlamp shadows</td>
+                        </tr>
+                        <tr style="background: #f8fafc;">
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">Trigonometry</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$\tan\theta = \dfrac{y}{D}$</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$\sec^2\theta \dfrac{d\theta}{dt} = \dfrac{1}{D}\dfrac{dy}{dt}$</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Tracking rockets, rotating lighthouse beams</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- WORKED EXAMPLE: DRAINING CONE (SIMILAR TRIANGLES) -->
+            <div class="worked-example-box">
+                <h4>🧮 Worked Example: The Draining Cone (Eliminating an Extra Variable)</h4>
+                <p style="margin: 0 0 0.75rem 0; font-size: 0.95rem; line-height: 1.65;">
+                    Water drains from an inverted conical tank (top radius $R = 2\text{ m}$, height $H = 4\text{ m}$) at a steady rate of $2\text{ m}^3/\text{min}$. How fast is the water depth $h$ dropping at the exact instant $h = 2\text{ m}$?
                 </p>
+
+                <div style="display: flex; justify-content: center; background: #ffffff; border: 1px solid #bbf7d0; border-radius: 8px; padding: 0.85rem; margin-bottom: 1rem;">
+                    <svg viewBox="0 0 560 240" style="width: 100%; max-width: 540px; height: auto; display: block;" role="img" aria-label="Cross-section of an inverted conical tank of radius 2 m and height 4 m, with water at height h and radius r showing the similar-triangle ratio r/h = 2/4">
+                        <!-- Outer Cone Outline: top (95, 35) to (255, 35), apex (175, 205) -->
+                        <polygon points="95,35 255,35 175,205" fill="#f8fafc" stroke="#475569" stroke-width="2.25" stroke-linejoin="round" />
+                        <!-- Water Region (halfway up: y = 120, x from 135 to 215) -->
+                        <polygon points="135,120 215,120 175,205" fill="#bae6fd" fill-opacity="0.75" stroke="#0284c7" stroke-width="1.75" />
+                        <!-- Centre Axis -->
+                        <line x1="175" y1="35" x2="175" y2="205" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3" />
+                        <!-- Top Radius & Water Radius Highlights -->
+                        <line x1="175" y1="35" x2="255" y2="35" stroke="#0f172a" stroke-width="2.5" />
+                        <line x1="175" y1="120" x2="215" y2="120" stroke="#0369a1" stroke-width="2.5" />
+
+                        <!-- Labels -->
+                        <text x="215" y="26" font-size="11.5" font-weight="800" fill="#0f172a" text-anchor="middle" font-family="monospace">R = 2 m</text>
+                        <text x="195" y="112" font-size="11.5" font-weight="800" fill="#0369a1" text-anchor="middle" font-family="monospace">r</text>
+                        <text x="82" y="124" font-size="11.5" font-weight="700" fill="#475569" text-anchor="end" font-family="monospace">H = 4 m</text>
+                        <text x="166" y="168" font-size="11.5" font-weight="800" fill="#0369a1" text-anchor="end" font-family="monospace">h</text>
+
+                        <!-- Draining Drop Arrow -->
+                        <line x1="175" y1="210" x2="175" y2="228" stroke="#ef4444" stroke-width="2.25" />
+                        <polygon points="175,234 170,225 180,225" fill="#ef4444" />
+                        <text x="186" y="227" font-size="10.5" font-weight="800" fill="#b91c1c" font-family="monospace">dV/dt = −2 m³/min</text>
+
+                        <!-- Right Summary Panel -->
+                        <rect x="295" y="24" width="246" height="192" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" />
+                        <text x="311" y="48" font-size="11.5" font-weight="800" fill="#0f172a" font-family="system-ui, sans-serif">Why Similar Triangles Matter</text>
+                        <line x1="311" y1="60" x2="525" y2="60" stroke="#e2e8f0" stroke-width="1" />
+                        <text x="311" y="82" font-size="10.5" fill="#334155" font-family="monospace">V = (1/3)πr²h   (two variables!)</text>
+                        <text x="311" y="106" font-size="10.5" font-weight="700" fill="#0369a1" font-family="monospace">Similar △:  r / h = 2 / 4 = 1/2</text>
+                        <text x="311" y="128" font-size="10.5" font-weight="700" fill="#047857" font-family="monospace">Substitute: r = h / 2</text>
+                        <line x1="311" y1="142" x2="525" y2="142" stroke="#e2e8f0" stroke-width="1" />
+                        <text x="311" y="164" font-size="11" font-weight="800" fill="#0f172a" font-family="monospace">V(h) = (π / 12) h³</text>
+                        <text x="311" y="186" font-size="10" fill="#64748b" font-family="system-ui, sans-serif">Now only h remains—ready to</text>
+                        <text x="311" y="201" font-size="10" fill="#64748b" font-family="system-ui, sans-serif">differentiate with respect to t.</text>
+                    </svg>
+                </div>
+
+                <ol style="margin: 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.75;">
+                    <li><strong>Eliminate $r$ using similar triangles:</strong> The water cone shares the exact same apex angle as the tank, so $\dfrac{r}{h} = \dfrac{2}{4} \implies r = \dfrac{h}{2}$. Substitute into $V = \frac{1}{3}\pi r^2 h$:
+                        $$V = \frac{1}{3}\pi\left(\frac{h}{2}\right)^2 h = \frac{\pi}{12}h^3$$
+                    </li>
+                    <li><strong>Differentiate both sides with respect to $t$:</strong>
+                        $$\frac{dV}{dt} = \frac{\pi}{12}\left(3h^2\frac{dh}{dt}\right) = \frac{\pi}{4}h^2\frac{dh}{dt}$$
+                    </li>
+                    <li><strong>Freeze the snapshot ($h = 2\text{ m}$, $\frac{dV}{dt} = -2\text{ m}^3/\text{min}$) and solve:</strong>
+                        $$-2 = \frac{\pi}{4}(2)^2\frac{dh}{dt} = \pi\frac{dh}{dt} \implies \frac{dh}{dt} = -\frac{2}{\pi} \approx \mathbf{-0.637\text{ m/min}}$$
+                    </li>
+                </ol>
+                <p style="margin: 0.6rem 0 0 0; font-size: 0.92rem; line-height: 1.6;">
+                    <em>Verdict:</em> At $h = 2\text{ m}$, the water level is dropping at approximately $0.637\text{ m/min}$ (and notice that as $h$ gets smaller near the pointed tip, the water drops faster and faster).
+                </p>
+            </div>
+
+            <!-- WORKED EXAMPLE: CAMERA TRACKING A ROCKET (TRIGONOMETRY) -->
+            <div class="worked-example-box" style="border-left-color: #0284c7; background: #f0f9ff; border-color: #bae6fd;">
+                <h4 style="color: #0369a1;">🧮 Worked Example: Tracking a Launching Rocket ($\tan\theta$)</h4>
+                <p style="margin: 0 0 0.65rem 0; font-size: 0.95rem; line-height: 1.65;">
+                    A tracking camera sits on the ground $500\text{ m}$ away from a launchpad. A rocket lifts off vertically at $\frac{dy}{dt} = 100\text{ m/s}$. How fast is the camera's angle of elevation $\theta$ rotating at the instant the rocket is $y = 500\text{ m}$ high?
+                </p>
+                <ol style="margin: 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.75;">
+                    <li><strong>Write the trig link:</strong> Because the horizontal distance is permanently fixed at $500\text{ m}$, $\tan\theta = \dfrac{y}{500}$.</li>
+                    <li><strong>Differentiate both sides with respect to $t$:</strong>
+                        $$\sec^2\theta \frac{d\theta}{dt} = \frac{1}{500}\frac{dy}{dt}$$
+                    </li>
+                    <li><strong>Freeze the snapshot at $y = 500\text{ m}$:</strong> Here $\tan\theta = \frac{500}{500} = 1$, so $\theta = \frac{\pi}{4}$ and $\sec^2\!\left(\frac{\pi}{4}\right) = \left(\sqrt{2}\right)^2 = 2$. Substituting $\frac{dy}{dt} = 100$:
+                        $$2\frac{d\theta}{dt} = \frac{100}{500} = 0.2 \implies \frac{d\theta}{dt} = \mathbf{0.1\text{ rad/s}}$$
+                    </li>
+                </ol>
+                <p style="margin: 0.55rem 0 0 0; font-size: 0.92rem;">
+                    <em>Units reminder:</em> Calculus trig derivatives always operate in <strong>radians</strong>, so $\frac{d\theta}{dt}$ automatically comes out in radians per second ($\approx 5.7^\circ/\text{s}$).
+                </p>
+            </div>
+
+            <div class="aside-box">
+                <h4>⚠️ Three Classic Related Rates Traps</h4>
+                <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.65;">
+                    <li style="margin-bottom: 0.45rem;">
+                        <strong>Substituting snapshot values too early:</strong> Plug in <em>permanent constants</em> (like the $5\text{ m}$ ladder or $500\text{ m}$ camera distance) before differentiating, but never plug in <em>moving snapshot values</em> (like $x = 3\text{ m}$ or $h = 2\text{ m}$) until <strong>after</strong> you differentiate with respect to $t$.
+                    </li>
+                    <li style="margin-bottom: 0.45rem;">
+                        <strong>Forgetting the minus sign on decreasing quantities:</strong> If water is draining at $2\text{ m}^3/\text{min}$, write $\frac{dV}{dt} = -2$, not $+2$.
+                    </li>
+                    <li>
+                        <strong>Differentiating before eliminating an unwanted variable:</strong> In the cone problem, differentiating $V = \frac{1}{3}\pi r^2 h$ directly produces both $\frac{dr}{dt}$ and $\frac{dh}{dt}$. Using similar triangles ($r = \frac{h}{2}$) first removes $r$ cleanly before any calculus starts.
+                    </li>
+                </ul>
             </div>
 
             <!-- ================================================================= -->
