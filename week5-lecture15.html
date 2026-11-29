@@ -144,44 +144,405 @@
             <h2 id="section-extrema">1. Local vs. Global Extrema</h2>
 
             <p style="color: #334155; line-height: 1.75; font-size: 1.05rem; margin-top: 1.25rem">
-                Before we start solving, we need to distinguish between two different types of peaks and valleys: <em>Local</em> and <em>Global</em> (also called relative and absolute).
-            </p>
-            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem">
-                Imagine hiking in a massive mountain range. You reach the top of a small hill. Relative to the immediate area around you, you are at the highest point—this is a <strong>Local Maximum</strong>. However, if you look across the horizon, there might be a massive, snow-capped summit that is the true highest point of the entire mountain range. That summit is the <strong>Global Maximum</strong>.
+                In Lecture 14, we used the First and Second Derivative Tests to hunt down local peaks and valleys. In applied optimisation, however, being the best in your immediate neighborhood is rarely good enough—an engineer wants the <em>lightest possible</em> beam across all allowed designs, and a business wants the <em>highest overall</em> profit across the entire pricing range. That requires a strict distinction between <strong>Local (Relative)</strong> and <strong>Global (Absolute)</strong> extrema.
             </p>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin: 1.5rem 0">
-                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #8b5cf6; border-radius: 8px; padding: 1.25rem">
-                    <h4 style="margin: 0 0 0.4rem 0; color: #6d28d9; font-size: 1rem">Relative (Local) Extrema</h4>
-                    <p style="margin: 0; color: #334155; font-size: 0.93rem; line-height: 1.55">
-                        A point $c$ is a relative maximum if $f(c) \ge f(x)$ for all $x$ in some small, localized neighborhood $(a, b)$ directly surrounding $c$. It is a "turning point" in the middle of a curve.
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                Imagine hiking along a fenced-in mountain trail from Gate $a$ to Gate $b$. You climb to the top of a rounded hill where the path briefly flattens out before dipping down again—relative to the ground immediately around your boots, you are at a <strong>Local Maximum</strong>. Yet further along the trail, the path climbs steadily up a steep ridge and stops abruptly at a cliffside viewpoint at Gate $b$, higher than every hill you crossed. That cliff edge is the <strong>Global Maximum</strong>, even though the trail never flattened out there.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin: 1.5rem 0;">
+                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #8b5cf6; border-radius: 8px; padding: 1.25rem;">
+                    <h4 style="margin: 0 0 0.45rem 0; color: #6d28d9; font-size: 1.02rem;">Relative (Local) Extrema</h4>
+                    <p style="margin: 0 0 0.5rem 0; color: #334155; font-size: 0.93rem; line-height: 1.6;">
+                        A function $f$ has a <strong>local maximum</strong> at $c$ if there exists some small open neighborhood $(c - \delta, c + \delta)$ around $c$ such that <strong>$f(c) \ge f(x)$</strong> for all $x$ in that neighborhood (and $f(c) \le f(x)$ for a <strong>local minimum</strong>).
+                    </p>
+                    <p style="margin: 0; color: #475569; font-size: 0.88rem; line-height: 1.5;">
+                        <em>Key property:</em> Purely local. Only compares $c$ against its immediate neighbors.
                     </p>
                 </div>
-                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #d97706; border-radius: 8px; padding: 1.25rem">
-                    <h4 style="margin: 0 0 0.4rem 0; color: #b45309; font-size: 1rem">Absolute (Global) Extrema</h4>
-                    <p style="margin: 0; color: #334155; font-size: 0.93rem; line-height: 1.55">
-                        A point $x_{max}$ is the absolute maximum if $f(x_{max}) \ge f(x)$ for <em>every single $x$</em> in the entire permitted domain. This is the ultimate peak of the entire system.
+                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #d97706; border-radius: 8px; padding: 1.25rem;">
+                    <h4 style="margin: 0 0 0.45rem 0; color: #b45309; font-size: 1.02rem;">Absolute (Global) Extrema</h4>
+                    <p style="margin: 0 0 0.5rem 0; color: #334155; font-size: 0.93rem; line-height: 1.6;">
+                        A function $f$ on a domain $D$ has a <strong>global maximum</strong> at $c \in D$ if <strong>$f(c) \ge f(x)$</strong> for <em>every single</em> $x \in D$ (and $f(c) \le f(x)$ for a <strong>global minimum</strong>).
+                    </p>
+                    <p style="margin: 0; color: #475569; font-size: 0.88rem; line-height: 1.5;">
+                        <em>Key property:</em> Domain-wide. Must beat every other point in $D$, including the endpoints.
                     </p>
                 </div>
+            </div>
+
+            <!-- VISUALIZATION: LOCAL PEAK VS GLOBAL ENDPOINT ON [a, b] -->
+            <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin: 1.75rem 0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);">
+                <div style="display: flex; justify-content: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
+                    <svg viewBox="0 0 640 272" style="width: 100%; max-width: 620px; height: auto; display: block;" role="img" aria-label="Graph on a closed interval [a, b] showing an interior local maximum beaten by a global maximum at the right endpoint b, plus an interior local and global minimum">
+                        <!-- Shaded Local Neighborhood around c1 = 215 -->
+                        <rect x="180" y="34" width="70" height="191" fill="#ede9fe" opacity="0.65" />
+                        <line x1="180" y1="34" x2="180" y2="225" stroke="#c4b5fd" stroke-width="1" stroke-dasharray="3,3" />
+                        <line x1="250" y1="34" x2="250" y2="225" stroke="#c4b5fd" stroke-width="1" stroke-dasharray="3,3" />
+                        <text x="215" y="47" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle" font-family="system-ui, sans-serif">Local Neighborhood</text>
+
+                        <!-- Axes -->
+                        <line x1="45" y1="225" x2="595" y2="225" stroke="#94a3b8" stroke-width="1.5" />
+                        <line x1="65" y1="240" x2="65" y2="20" stroke="#94a3b8" stroke-width="1.5" />
+                        <text x="603" y="229" font-size="12" font-weight="bold" fill="#64748b">x</text>
+                        <text x="58" y="24" font-size="12" font-weight="bold" fill="#64748b" text-anchor="end">y</text>
+
+                        <!-- Global Max Ceiling Reference Line -->
+                        <line x1="65" y1="48" x2="545" y2="48" stroke="#10b981" stroke-width="1.25" stroke-dasharray="4,4" opacity="0.7" />
+                        <text x="58" y="52" font-size="11" font-style="italic" font-weight="bold" fill="#047857" text-anchor="end">f(b)</text>
+
+                        <!-- Drop Lines to X Axis -->
+                        <line x1="105" y1="165" x2="105" y2="225" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+                        <line x1="215" y1="95" x2="215" y2="225" stroke="#8b5cf6" stroke-width="1" stroke-dasharray="3,3" />
+                        <line x1="355" y1="195" x2="355" y2="225" stroke="#ef4444" stroke-width="1" stroke-dasharray="3,3" />
+                        <line x1="545" y1="48" x2="545" y2="225" stroke="#10b981" stroke-width="1" stroke-dasharray="3,3" />
+
+                        <!-- Smooth Curve: a=(105,165), Local Max=(215,95), Local & Global Min=(355,195), Global Max b=(545,48) -->
+                        <path d="M 105 165 C 135 125, 170 95, 215 95 C 265 95, 305 195, 355 195 C 420 195, 485 110, 545 48" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+
+                        <!-- Horizontal Tangents at Stationary Points -->
+                        <line x1="185" y1="95" x2="245" y2="95" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" />
+                        <line x1="322" y1="195" x2="388" y2="195" stroke="#ef4444" stroke-width="2" stroke-linecap="round" />
+
+                        <!-- Dots -->
+                        <circle cx="105" cy="165" r="4.5" fill="#64748b" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="215" cy="95" r="5" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="355" cy="195" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="545" cy="48" r="5.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" />
+
+                        <!-- Feature Labels -->
+                        <text x="215" y="72" font-size="11.5" font-weight="800" fill="#6d28d9" text-anchor="middle" font-family="system-ui, sans-serif">Local Max</text>
+                        <text x="215" y="85" font-size="10" fill="#6d28d9" text-anchor="middle" font-family="system-ui, sans-serif">(not global)</text>
+
+                        <text x="355" y="215" font-size="11.5" font-weight="800" fill="#b91c1c" text-anchor="middle" font-family="system-ui, sans-serif">Local &amp; Global Min</text>
+
+                        <text x="538" y="34" font-size="11.5" font-weight="800" fill="#047857" text-anchor="end" font-family="system-ui, sans-serif">Global Max (at endpoint b, f' &gt; 0)</text>
+
+                        <!-- X-Axis Labels -->
+                        <text x="105" y="241" font-size="12" font-style="italic" fill="#475569" text-anchor="middle">a</text>
+                        <text x="215" y="241" font-size="12" font-style="italic" font-weight="bold" fill="#6d28d9" text-anchor="middle">c₁</text>
+                        <text x="355" y="241" font-size="12" font-style="italic" font-weight="bold" fill="#b91c1c" text-anchor="middle">c₂</text>
+                        <text x="545" y="241" font-size="12" font-style="italic" font-weight="bold" fill="#047857" text-anchor="middle">b</text>
+
+                        <!-- Takeaway Footer -->
+                        <text x="320" y="264" font-size="11" font-weight="600" fill="#475569" text-anchor="middle" font-family="system-ui, sans-serif">Global extrema can occur at interior turning points (c₂) OR at domain endpoints (b).</text>
+                    </svg>
+                </div>
+            </div>
+
+            <h3>Why the Derivative Alone Cannot Spot Global Extrema</h3>
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                Notice the critical limitation revealed by the diagram above: <strong>the derivative is a purely local sensor</strong>. Checking $f'(c_1) = 0$ and $f''(c_1) < 0$ confirms that $c_1$ is a local maximum, but those local numbers have no way of "seeing" across the domain to notice that the right endpoint $b$ climbs even higher. Conversely, $f'(b) > 0$ is not zero at all, so solving $f'(x) = 0$ completely misses the true global maximum at $x = b$.
+            </p>
+
+            <h3>The Domain Decides Everything</h3>
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                A global extremum is never a property of a formula alone—it is a property of a <strong>formula paired with a specific domain</strong>. Watch how the exact same parabola, $f(x) = x^2$, changes its global extrema completely as we change its permitted domain:
+            </p>
+
+            <div style="overflow-x: auto; margin: 1.25rem 0 1.75rem 0;">
+                <table style="width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.92rem; border: 1px solid #cbd5e1;">
+                    <thead>
+                        <tr style="background: #f1f5f9; color: #0f172a; text-align: left;">
+                            <th style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Domain of $f(x) = x^2$</th>
+                            <th style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Global Minimum</th>
+                            <th style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Global Maximum</th>
+                            <th style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Where They Occur</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 600;">$(-\infty, \infty)$ (Unbounded)</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$0$ (at $x = 0$)</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; color: #b91c1c; font-weight: 600;">None</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Min at interior stationary point; grows to $+\infty$</td>
+                        </tr>
+                        <tr style="background: #f8fafc;">
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 600;">$[-1, 2]$ (Closed)</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$0$ (at $x = 0$)</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$4$ (at $x = 2$)</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Min at interior; Max at right endpoint</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 600;">$[1, 3]$ (Closed, rising)</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$1$ (at $x = 1$)</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$9$ (at $x = 3$)</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">No interior turning points; both extrema at endpoints</td>
+                        </tr>
+                        <tr style="background: #f8fafc;">
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 600;">$(0, 2)$ (Open)</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; color: #b91c1c; font-weight: 600;">None</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; color: #b91c1c; font-weight: 600;">None</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Approaches $0$ and $4$ arbitrarily closely without reaching them</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>When Global Extrema Vanish (Why Theorem 8 Needs Both Conditions)</h3>
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                That last row of the table explains why the <strong>Extreme Value Theorem (Theorem 8)</strong> demands <em>both</em> a <strong>closed interval $[a, b]$</strong> and <strong>continuity</strong>. Drop either requirement, and a global maximum or minimum can slip right through your fingers:
+            </p>
+
+            <!-- VISUALIZATION: BREAKING THE EXTREME VALUE THEOREM -->
+            <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin: 1.5rem 0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);">
+                <div style="display: flex; justify-content: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
+                    <svg viewBox="0 0 640 245" style="width: 100%; max-width: 620px; height: auto; display: block;" role="img" aria-label="Two counterexamples showing how global extrema fail to exist on an open interval or with a discontinuity">
+                        <!-- ==================== LEFT PANEL: OPEN INTERVAL ==================== -->
+                        <text x="165" y="20" font-size="13" font-weight="800" fill="#b91c1c" text-anchor="middle" font-family="system-ui, sans-serif">Drop Closed Interval: (a, b)</text>
+                        <text x="165" y="36" font-size="10.5" fill="#64748b" text-anchor="middle" font-family="system-ui, sans-serif">Continuous, but boundary points missing</text>
+
+                        <!-- Axes -->
+                        <line x1="40" y1="190" x2="285" y2="190" stroke="#94a3b8" stroke-width="1.5" />
+                        <line x1="55" y1="200" x2="55" y2="50" stroke="#94a3b8" stroke-width="1.5" />
+                        <text x="291" y="194" font-size="11" font-weight="bold" fill="#64748b">x</text>
+                        <text x="49" y="54" font-size="11" font-weight="bold" fill="#64748b" text-anchor="end">y</text>
+
+                        <!-- Drop Lines -->
+                        <line x1="95" y1="160" x2="95" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+                        <line x1="250" y1="75" x2="250" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+
+                        <!-- Rising Segment with Open Endpoints -->
+                        <line x1="95" y1="160" x2="250" y2="75" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" />
+                        <circle cx="95" cy="160" r="4.5" fill="#f8fafc" stroke="#ef4444" stroke-width="2.5" />
+                        <circle cx="250" cy="75" r="4.5" fill="#f8fafc" stroke="#ef4444" stroke-width="2.5" />
+
+                        <!-- Annotations -->
+                        <text x="172" y="65" font-size="10.5" font-weight="600" fill="#b91c1c" text-anchor="middle" font-family="system-ui, sans-serif">Approaches ceiling, never hits it</text>
+                        <text x="95" y="206" font-size="11" font-style="italic" fill="#0f172a" text-anchor="middle">a</text>
+                        <text x="250" y="206" font-size="11" font-style="italic" fill="#0f172a" text-anchor="middle">b</text>
+                        <text x="165" y="232" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="middle" font-family="monospace">No Global Max or Global Min</text>
+
+                        <!-- Divider -->
+                        <line x1="320" y1="12" x2="320" y2="236" stroke="#e2e8f0" stroke-width="1.5" />
+
+                        <!-- ==================== RIGHT PANEL: DISCONTINUOUS ==================== -->
+                        <text x="485" y="20" font-size="13" font-weight="800" fill="#b45309" text-anchor="middle" font-family="system-ui, sans-serif">Drop Continuity on [a, b]</text>
+                        <text x="485" y="36" font-size="10.5" fill="#64748b" text-anchor="middle" font-family="system-ui, sans-serif">Closed interval, but hole at the peak</text>
+
+                        <!-- Axes -->
+                        <line x1="360" y1="190" x2="605" y2="190" stroke="#94a3b8" stroke-width="1.5" />
+                        <line x1="375" y1="200" x2="375" y2="50" stroke="#94a3b8" stroke-width="1.5" />
+                        <text x="611" y="194" font-size="11" font-weight="bold" fill="#64748b">x</text>
+                        <text x="369" y="54" font-size="11" font-weight="bold" fill="#64748b" text-anchor="end">y</text>
+
+                        <!-- Drop Lines -->
+                        <line x1="415" y1="160" x2="415" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+                        <line x1="495" y1="85" x2="495" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+                        <line x1="575" y1="160" x2="575" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+
+                        <!-- Arch Curve with Missing Peak at (495, 85) -->
+                        <path d="M 415 160 Q 495 10, 575 160" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+
+                        <!-- Closed Endpoints, Open Peak, Dropped Value -->
+                        <circle cx="415" cy="160" r="4.5" fill="#0f172a" />
+                        <circle cx="575" cy="160" r="4.5" fill="#0f172a" />
+                        <circle cx="495" cy="85" r="5" fill="#f8fafc" stroke="#d97706" stroke-width="2.5" />
+                        <circle cx="495" cy="145" r="4.5" fill="#d97706" />
+
+                        <!-- Annotations -->
+                        <text x="495" y="70" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="middle" font-family="system-ui, sans-serif">Missing peak (hole)</text>
+                        <text x="506" y="149" font-size="10" font-weight="600" fill="#b45309" text-anchor="start" font-family="system-ui, sans-serif">f(c) dropped</text>
+                        <text x="415" y="206" font-size="11" font-style="italic" fill="#0f172a" text-anchor="middle">a</text>
+                        <text x="495" y="206" font-size="11" font-style="italic" font-weight="bold" fill="#b45309" text-anchor="middle">c</text>
+                        <text x="575" y="206" font-size="11" font-style="italic" fill="#0f172a" text-anchor="middle">b</text>
+                        <text x="485" y="232" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle" font-family="monospace">No Global Max exists</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="aside-box">
+                <h4>💡 Subtle Detail: Ties Are Allowed</h4>
+                <p style="margin: 0; font-size: 0.95rem; line-height: 1.65;">
+                    Notice the $\ge$ and $\le$ signs (not strict $>$ or $<$) in both definitions. If a function has a global maximum, the <strong>maximum value</strong> (the output height) is unique, but it can occur at <em>more than one location</em>. For example, on $[-\pi, 3\pi]$, $f(x) = \sin x$ reaches its global maximum value of $1$ twice (at $x = \frac{\pi}{2}$ and $x = \frac{5\pi}{2}$). By the same token, a constant function $f(x) = 5$ attains both its global maximum and global minimum at every single point in its domain.
+                </p>
             </div>
 
             <!-- SECTION 2: CANDIDATE POINTS -->
             <h2 id="section-candidates">2. The Only Three Places to Look (Candidate Points)</h2>
 
             <p style="color: #334155; line-height: 1.75; font-size: 1.05rem; margin-top: 1.25rem">
-                If we are looking for the absolute highest or lowest value of a function on a closed interval $[a, b]$, we do not need to test every single decimal number. We only need to check three specific types of locations.
+                On a closed interval $[a, b]$, there are infinitely many real numbers to choose from—so how can we guarantee we have found the absolute highest and lowest points without checking them all? The secret is a two-theorem elimination argument that collapses an infinite search space down to a tiny, finite shortlist.
             </p>
 
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                By <strong>Theorem 8 (Extreme Value Theorem)</strong>, a continuous function on $[a, b]$ is guaranteed to hit an absolute maximum and an absolute minimum somewhere. Every point in $[a, b]$ is either strictly <em>inside</em> the open interval $(a, b)$ or sitting on one of the two <em>boundary endpoints</em> ($a$ or $b$). If an absolute extremum lands strictly inside $(a, b)$, it must also be a <em>local</em> extremum—and by <strong>Fermat's Theorem (Theorem 18)</strong> from Lecture 14, every interior local extremum must be a critical point ($f'(c) = 0$ or $f'(c)$ undefined). Anything else strictly inside $(a, b)$ is actively climbing or falling and can be ruled out immediately.
+            </p>
+
+            <!-- VISUALIZATION: THE THREE CANDIDATE TYPES -->
+            <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin: 1.75rem 0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);">
+                <div style="display: flex; justify-content: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
+                    <svg viewBox="0 0 660 225" style="width: 100%; max-width: 640px; height: auto; display: block;" role="img" aria-label="The three candidate locations for absolute extrema on a closed interval: stationary points, non-differentiable corners or cusps, and boundary endpoints">
+                        <!-- ==================== PANEL 1: STATIONARY POINT ==================== -->
+                        <text x="110" y="22" font-size="13" font-weight="800" fill="#0369a1" text-anchor="middle" font-family="system-ui, sans-serif">1. Stationary Point</text>
+                        <text x="110" y="38" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle" font-family="monospace">f'(c) = 0</text>
+
+                        <!-- Smooth Dome: vertex at (110, 95) -->
+                        <path d="M 40 160 Q 110 30, 180 160" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+                        <line x1="68" y1="95" x2="152" y2="95" stroke="#0284c7" stroke-width="2" stroke-linecap="round" />
+                        <circle cx="110" cy="95" r="5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5" />
+                        <text x="110" y="83" font-size="10.5" font-weight="700" fill="#0369a1" text-anchor="middle" font-family="system-ui, sans-serif">Horizontal tangent</text>
+
+                        <!-- Footer -->
+                        <text x="110" y="192" font-size="11.5" font-weight="700" fill="#0369a1" text-anchor="middle" font-family="system-ui, sans-serif">Smooth turning point</text>
+                        <text x="110" y="210" font-size="10.5" fill="#64748b" text-anchor="middle" font-family="system-ui, sans-serif">Curve flattens inside (a, b)</text>
+
+                        <!-- Divider 1 -->
+                        <line x1="220" y1="15" x2="220" y2="215" stroke="#e2e8f0" stroke-width="1.5" />
+
+                        <!-- ==================== PANEL 2: NON-DIFFERENTIABLE ==================== -->
+                        <text x="330" y="22" font-size="13" font-weight="800" fill="#b91c1c" text-anchor="middle" font-family="system-ui, sans-serif">2. Corner or Cusp</text>
+                        <text x="330" y="38" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle" font-family="monospace">f'(c) undefined</text>
+
+                        <!-- Sharp Tent Peak -->
+                        <polyline points="260,158 330,88 400,158" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="miter" />
+                        <circle cx="330" cy="88" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+                        <text x="330" y="75" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle" font-family="system-ui, sans-serif">Slope breaks abruptly</text>
+
+                        <!-- Footer -->
+                        <text x="330" y="192" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="middle" font-family="system-ui, sans-serif">Sharp interior turn</text>
+                        <text x="330" y="210" font-size="10.5" fill="#64748b" text-anchor="middle" font-family="system-ui, sans-serif">e.g. |x| or x^(2/3) inside (a, b)</text>
+
+                        <!-- Divider 2 -->
+                        <line x1="440" y1="15" x2="440" y2="215" stroke="#e2e8f0" stroke-width="1.5" />
+
+                        <!-- ==================== PANEL 3: BOUNDARY ENDPOINTS ==================== -->
+                        <text x="550" y="22" font-size="13" font-weight="800" fill="#047857" text-anchor="middle" font-family="system-ui, sans-serif">3. Domain Endpoints</text>
+                        <text x="550" y="38" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle" font-family="monospace">x = a  or  x = b</text>
+
+                        <!-- Domain Walls -->
+                        <line x1="490" y1="58" x2="490" y2="162" stroke="#94a3b8" stroke-width="1.25" stroke-dasharray="3,3" />
+                        <line x1="610" y1="58" x2="610" y2="162" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3,3" />
+
+                        <!-- Rising Curve Cut Off at Right Wall -->
+                        <path d="M 490 148 Q 555 130, 610 76" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+                        <circle cx="490" cy="148" r="4.5" fill="#64748b" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="610" cy="76" r="5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" />
+
+                        <text x="490" y="175" font-size="11" font-style="italic" fill="#475569" text-anchor="middle">a</text>
+                        <text x="610" y="175" font-size="11" font-style="italic" font-weight="bold" fill="#047857" text-anchor="middle">b</text>
+                        <text x="602" y="66" font-size="10.5" font-weight="700" fill="#047857" text-anchor="end" font-family="system-ui, sans-serif">Cutoff wall (f' ≠ 0)</text>
+
+                        <!-- Footer -->
+                        <text x="550" y="192" font-size="11.5" font-weight="700" fill="#047857" text-anchor="middle" font-family="system-ui, sans-serif">Boundary edge</text>
+                        <text x="550" y="210" font-size="10.5" fill="#64748b" text-anchor="middle" font-family="system-ui, sans-serif">Trail stops while still climbing</text>
+                    </svg>
+                </div>
+            </div>
+
             <div class="definition-box" style="border-left-color: #ef4444; background: #fef2f2;">
-                <h4 style="margin: 0 0 0.5rem 0; color: #b91c1c; font-size: 1.1rem">The Closed Interval Method</h4>
-                <p style="margin: 0 0 0.5rem 0; color: #7f1d1d; font-size: 0.95rem; line-height: 1.6">
-                    To find the absolute extrema of a continuous function on a closed interval $[a, b]$, you only ever need to evaluate the function at:
+                <h4 style="margin: 0 0 0.5rem 0; color: #b91c1c; font-size: 1.1rem">Algorithm: The Closed Interval Method</h4>
+                <p style="margin: 0 0 0.6rem 0; color: #7f1d1d; font-size: 0.95rem; line-height: 1.6">
+                    To find the <strong>absolute maximum</strong> and <strong>absolute minimum</strong> of a continuous function $f$ on a closed interval $[a, b]$:
                 </p>
-                <ol style="margin: 0; padding-left: 1.5rem; color: #7f1d1d; line-height: 1.6; font-size: 0.95rem">
-                    <li style="margin-bottom: 0.5rem"><strong>Stationary Points:</strong> Where $f'(x) = 0$ (the curve smoothly flattens out into a peak or valley).</li>
-                    <li style="margin-bottom: 0.5rem"><strong>Points of Non-Differentiability:</strong> Where $f'(x)$ is undefined (sharp, jagged corners or cusps).</li>
-                    <li><strong>The Boundary Endpoints:</strong> The strict cutoff edges of the domain, $x = a$ and $x = b$. The absolute highest point of a mountain trail might simply be the edge of a cliff where the trail ends, even if it isn't a "peak".</li>
+                <ol style="margin: 0; padding-left: 1.5rem; color: #7f1d1d; line-height: 1.65; font-size: 0.95rem">
+                    <li style="margin-bottom: 0.45rem"><strong>Verify continuity:</strong> Confirm that $f$ has no breaks, holes, or vertical asymptotes anywhere inside $[a, b]$.</li>
+                    <li style="margin-bottom: 0.45rem"><strong>Locate interior critical points:</strong> Find all $c \in (a, b)$ where <strong>$f'(c) = 0$</strong> (stationary points) or where <strong>$f'(c)$ is undefined</strong> (sharp corners or cusps). Discard any critical point that falls outside $[a, b]$.</li>
+                    <li style="margin-bottom: 0.45rem"><strong>Evaluate the original function $f(x)$:</strong> Compute the height $f(x)$ at every interior critical point <em>and</em> at both boundary endpoints, $f(a)$ and $f(b)$.</li>
+                    <li><strong>Compare the heights:</strong> The largest output value is the <strong>Global Maximum</strong>; the smallest output value is the <strong>Global Minimum</strong>.</li>
                 </ol>
+            </div>
+
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                Notice a huge practical bonus of the Closed Interval Method: <strong>you do not need the First or Second Derivative Test at all</strong>. Because Theorem 8 guarantees that the absolute winners are already sitting in your finite shortlist, simply comparing their $y$-values settles the contest directly.
+            </p>
+
+            <!-- WORKED EXAMPLE 1: ENDPOINT BEATS INTERIOR PEAK -->
+            <div class="worked-example-box">
+                <h4>🧮 Worked Example 1: When an Endpoint Beats a Local Peak</h4>
+                <p style="margin: 0 0 0.75rem 0; font-size: 0.95rem; line-height: 1.6;">
+                    Find the absolute maximum and absolute minimum of $f(x) = 2x^3 - 3x^2 - 12x + 1$ on the closed interval $[-2, 4]$.
+                </p>
+                <ol style="margin: 0 0 1rem 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.7;">
+                    <li><strong>Check continuity:</strong> $f$ is a polynomial, so it is continuous and differentiable everywhere on $[-2, 4]$.</li>
+                    <li><strong>Find interior critical points:</strong> Differentiate and factor:
+                        $$f'(x) = 6x^2 - 6x - 12 = 6(x^2 - x - 2) = 6(x - 2)(x + 1)$$
+                        Setting $f'(x) = 0$ gives stationary points at <strong>$x = -1$</strong> and <strong>$x = 2$</strong>. Both lie strictly inside $(-2, 4)$, so we keep both. There are no points where $f'(x)$ is undefined.
+                    </li>
+                    <li><strong>Evaluate $f(x)$ at all four candidates</strong> (both critical points plus both endpoints $x = -2$ and $x = 4$):</li>
+                </ol>
+
+                <div style="overflow-x: auto; margin-bottom: 1rem;">
+                    <table style="width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.9rem; border: 1px solid #bbf7d0;">
+                        <thead>
+                            <tr style="background: #dcfce7; color: #065f46; text-align: left;">
+                                <th style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0;">Candidate $x$</th>
+                                <th style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0;">Candidate Type</th>
+                                <th style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0;">Height $f(x) = 2x^3 - 3x^2 - 12x + 1$</th>
+                                <th style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0;">Verdict</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0; font-weight: 600;">$x = -2$</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0;">Left Endpoint</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0;">$2(-8) - 3(4) - 12(-2) + 1 = -3$</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0; color: #64748b;">Neither</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0; font-weight: 600;">$x = -1$</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0;">Stationary Point</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0;">$2(-1) - 3(1) - 12(-1) + 1 = 8$</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0; color: #6d28d9;">Local Max only</td>
+                            </tr>
+                            <tr style="background: #fef2f2;">
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0; font-weight: 700;">$x = 2$</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0;">Stationary Point</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0;">$2(8) - 3(4) - 12(2) + 1 = \mathbf{-19}$</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0; color: #b91c1c; font-weight: 700;">Global Minimum</td>
+                            </tr>
+                            <tr style="background: #ecfdf5;">
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0; font-weight: 700;">$x = 4$</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0;">Right Endpoint</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0;">$2(64) - 3(16) - 12(4) + 1 = \mathbf{33}$</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #bbf7d0; color: #047857; font-weight: 700;">Global Maximum</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p style="margin: 0; font-size: 0.95rem; line-height: 1.65;">
+                    <strong>Conclusion:</strong> On $[-2, 4]$, $f$ attains its <strong>Global Maximum of $33$</strong> at the right endpoint $x = 4$ (beating the interior local peak at $x = -1$) and its <strong>Global Minimum of $-19$</strong> at the stationary point $x = 2$.
+                </p>
+            </div>
+
+            <!-- WORKED EXAMPLE 2: NON-DIFFERENTIABLE CUSP WINS -->
+            <div class="worked-example-box" style="border-left-color: #0284c7; background: #f0f9ff; border-color: #bae6fd;">
+                <h4 style="color: #0369a1;">🧮 Worked Example 2: Why You Must Check Where $f'(x)$ Is Undefined</h4>
+                <p style="margin: 0 0 0.75rem 0; font-size: 0.95rem; line-height: 1.6;">
+                    Find the absolute extrema of $f(x) = x^{2/3}$ on $[-1, 8]$.
+                </p>
+                <ul style="margin: 0 0 0.75rem 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.65;">
+                    <li style="margin-bottom: 0.35rem">
+                        <strong>Differentiate:</strong> $f'(x) = \dfrac{2}{3}x^{-1/3} = \dfrac{2}{3\sqrt[3]{x}}$. Notice that the numerator is $2$, so $f'(x)$ is <em>never</em> equal to $0$—there are zero stationary points!
+                    </li>
+                    <li style="margin-bottom: 0.35rem">
+                        <strong>Check undefined derivatives:</strong> $f'(x)$ is undefined at <strong>$x = 0$</strong> (a vertical cusp). Because $f(0) = 0$ exists and $0 \in (-1, 8)$, $x = 0$ is a valid interior critical point.
+                    </li>
+                    <li>
+                        <strong>Evaluate $f(x)$ at all candidates:</strong> $f(-1) = 1$, $\; f(0) = 0$, and $f(8) = 8^{2/3} = 4$.
+                    </li>
+                </ul>
+                <p style="margin: 0; font-size: 0.95rem; line-height: 1.65;">
+                    <strong>Conclusion:</strong> The <strong>Global Minimum is $0$</strong> at the non-differentiable cusp $x = 0$ (which you would have missed completely if you only solved $f'(x) = 0$), and the <strong>Global Maximum is $4$</strong> at the right endpoint $x = 8$.
+                </p>
+            </div>
+
+            <!-- COMMON TRAPS ASIDE -->
+            <div class="aside-box">
+                <h4>⚠️ Three Classic Closed-Interval Traps</h4>
+                <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.65;">
+                    <li style="margin-bottom: 0.5rem">
+                        <strong>Throw away out-of-bounds critical points:</strong> Suppose you were solving Example 1 on $[0, 4]$ instead of $[-2, 4]$. Solving $f'(x) = 0$ still spits out $x = -1$ and $x = 2$, but $x = -1$ lies <em>outside</em> $[0, 4]$ and must be discarded before you compare heights.
+                    </li>
+                    <li style="margin-bottom: 0.5rem">
+                        <strong>Plug candidates into $f(x)$, never $f'(x)$:</strong> When building your comparison table, always substitute candidates back into the <em>original</em> function $f(x)$ to measure heights. Plugging stationary points into $f'(x)$ just gives you a column of zeros.
+                    </li>
+                    <li>
+                        <strong>What if the domain is open or unbounded?</strong> If a real-world problem has a domain like $(0, \infty)$ with no closed endpoints, the Closed Interval Method does not apply. In that case, you must verify global status using the First or Second Derivative Test (for instance, if $f$ has a <em>single</em> critical point on $(0, \infty)$ and $f''(x) > 0$ everywhere, that local minimum is automatically the global minimum).
+                    </li>
+                </ul>
             </div>
 
             <!-- ================================================================= -->
@@ -397,26 +758,188 @@
             <h2 id="section-warnings">4. Warnings: When the Second Derivative Test Fails</h2>
 
             <p style="color: #334155; line-height: 1.75; font-size: 1.05rem; margin-top: 1.25rem">
-                In our paddock problem, the Second Derivative Test was incredibly fast because $A''(x) = -4$ was a constant. However, as noted in Theorem 20, the Second Derivative Test is not infallible.
+                In our paddock problem, the Second Derivative Test felt effortless: $A''(x) = -4$ was negative everywhere, instantly locking in $x = 25$ as the maximum. In general optimisation problems, however, relying blindly on the Second Derivative Test can break down—or actively hand you the wrong global answer—in <strong>three distinct ways</strong>.
             </p>
 
-            <div class="worked-example-box" style="border-left-color: #f59e0b; background: #fffbeb;">
-                <h4 style="color: #b45309; margin-bottom: 0.5rem">⚠️ The Inconclusive Zero: $f(x) = x^4$</h4>
-                <p style="margin-bottom: 0.75rem; font-size: 0.95rem; line-height: 1.6;">
-                    Consider the quartic function $f(x) = x^4$.
+            <!-- VISUALIZATION: THREE FAILURE MODES OF THE SECOND DERIVATIVE TEST -->
+            <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin: 1.5rem 0 1.75rem 0; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);">
+                <div style="display: flex; justify-content: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
+                    <svg viewBox="0 0 660 232" style="width: 100%; max-width: 640px; height: auto; display: block;" role="img" aria-label="Three ways the Second Derivative Test fails in optimisation: inconclusive zero where f''(c) equals 0, undefined curvature at a sharp corner, and mistaking a local maximum for a global maximum">
+                        <!-- ==================== PANEL 1: INCONCLUSIVE ZERO ==================== -->
+                        <text x="110" y="22" font-size="13" font-weight="800" fill="#b45309" text-anchor="middle" font-family="system-ui, sans-serif">1. Inconclusive Zero</text>
+                        <text x="110" y="38" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle" font-family="monospace">f'(0) = 0 &amp; f''(0) = 0</text>
+
+                        <!-- Axes -->
+                        <line x1="42" y1="120" x2="178" y2="120" stroke="#cbd5e1" stroke-width="1.25" />
+                        <line x1="110" y1="172" x2="110" y2="54" stroke="#cbd5e1" stroke-width="1.25" />
+
+                        <!-- f(x) = x^3 (Dashed Amber Terrace) -->
+                        <path d="M 48 168 C 89.3 72, 130.7 168, 172 72" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4,3" stroke-linecap="round" />
+
+                        <!-- f(x) = x^4 (Solid Blue Min) -->
+                        <path d="M 65 70 C 76 120, 92 120, 110 120 C 128 120, 144 120, 155 70" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+
+                        <!-- Shared Horizontal Tangent & Origin Dot -->
+                        <line x1="78" y1="120" x2="142" y2="120" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+                        <circle cx="110" cy="120" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5" />
+
+                        <!-- Curve Labels -->
+                        <text x="64" y="64" font-size="10.5" font-weight="700" fill="#0284c7" text-anchor="middle" font-family="system-ui, sans-serif">x⁴ (Min)</text>
+                        <text x="66" y="168" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="start" font-family="system-ui, sans-serif">x³ (Terrace)</text>
+
+                        <!-- Footer -->
+                        <text x="110" y="198" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle" font-family="system-ui, sans-serif">Too flat to read curvature</text>
+                        <text x="110" y="216" font-size="10.5" fill="#64748b" text-anchor="middle" font-family="system-ui, sans-serif">Revert to 1st Derivative Test</text>
+
+                        <!-- Divider 1 -->
+                        <line x1="220" y1="15" x2="220" y2="220" stroke="#e2e8f0" stroke-width="1.5" />
+
+                        <!-- ==================== PANEL 2: UNDEFINED CURVATURE ==================== -->
+                        <text x="330" y="22" font-size="13" font-weight="800" fill="#b91c1c" text-anchor="middle" font-family="system-ui, sans-serif">2. Corner or Cusp</text>
+                        <text x="330" y="38" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle" font-family="monospace">f'(c) &amp; f''(c) undefined</text>
+
+                        <!-- Axes & Drop Line -->
+                        <line x1="262" y1="158" x2="398" y2="158" stroke="#cbd5e1" stroke-width="1.25" />
+                        <line x1="330" y1="138" x2="330" y2="158" stroke="#ef4444" stroke-width="1" stroke-dasharray="3,3" />
+
+                        <!-- Sharp V Corner -->
+                        <polyline points="268,72 330,138 392,72" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="miter" />
+                        <circle cx="330" cy="138" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+
+                        <!-- Slope Labels -->
+                        <text x="292" y="118" font-size="10.5" font-weight="700" fill="#ef4444" text-anchor="end" font-family="monospace">f' &lt; 0</text>
+                        <text x="364" y="118" font-size="10.5" font-weight="700" fill="#0284c7" text-anchor="start" font-family="monospace">f' &gt; 0</text>
+                        <text x="330" y="173" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle" font-family="system-ui, sans-serif">True Min at corner</text>
+
+                        <!-- Footer -->
+                        <text x="330" y="198" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="middle" font-family="system-ui, sans-serif">Test cannot even run</text>
+                        <text x="330" y="216" font-size="10.5" fill="#64748b" text-anchor="middle" font-family="system-ui, sans-serif">Use 1st Test or compare heights</text>
+
+                        <!-- Divider 2 -->
+                        <line x1="440" y1="15" x2="440" y2="220" stroke="#e2e8f0" stroke-width="1.5" />
+
+                        <!-- ==================== PANEL 3: LOCAL-ONLY TRAP ==================== -->
+                        <text x="550" y="22" font-size="13" font-weight="800" fill="#6d28d9" text-anchor="middle" font-family="system-ui, sans-serif">3. Local-Only Trap</text>
+                        <text x="550" y="38" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle" font-family="monospace">f''(c) &lt; 0 ≠ Global Max</text>
+
+                        <!-- Axes & Domain Walls -->
+                        <line x1="466" y1="165" x2="634" y2="165" stroke="#cbd5e1" stroke-width="1.25" />
+                        <line x1="478" y1="56" x2="478" y2="165" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+                        <line x1="618" y1="56" x2="618" y2="165" stroke="#10b981" stroke-width="1.25" stroke-dasharray="3,3" />
+
+                        <!-- Cubic with Local Max beaten by Right Endpoint -->
+                        <path d="M 478 145 C 488 122, 498 102, 515 102 C 534 102, 546 148, 565 148 C 586 148, 602 104, 618 62" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+                        <line x1="495" y1="102" x2="535" y2="102" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" />
+
+                        <!-- Key Points -->
+                        <circle cx="478" cy="145" r="4" fill="#64748b" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="515" cy="102" r="4.5" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.5" />
+                        <circle cx="618" cy="62" r="5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" />
+
+                        <!-- Labels -->
+                        <text x="515" y="90" font-size="10.5" font-weight="700" fill="#6d28d9" text-anchor="middle" font-family="system-ui, sans-serif">Local Max</text>
+                        <text x="614" y="54" font-size="10.5" font-weight="800" fill="#047857" text-anchor="end" font-family="system-ui, sans-serif">Global Max!</text>
+                        <text x="478" y="178" font-size="10.5" font-style="italic" fill="#475569" text-anchor="middle">a</text>
+                        <text x="515" y="178" font-size="10.5" font-style="italic" font-weight="bold" fill="#6d28d9" text-anchor="middle">c</text>
+                        <text x="618" y="178" font-size="10.5" font-style="italic" font-weight="bold" fill="#047857" text-anchor="middle">b</text>
+
+                        <!-- Footer -->
+                        <text x="550" y="198" font-size="11.5" font-weight="700" fill="#6d28d9" text-anchor="middle" font-family="system-ui, sans-serif">Curvature is purely local</text>
+                        <text x="550" y="216" font-size="10.5" fill="#64748b" text-anchor="middle" font-family="system-ui, sans-serif">Always check boundary heights</text>
+                    </svg>
+                </div>
+            </div>
+
+            <h3>Failure Mode 1: The Inconclusive Zero ($f''(c) = 0$)</h3>
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                When a stationary point satisfies $f''(c) = 0$, the curve is momentarily flatter than any parabola—so the second derivative cannot tell whether it bends up into a minimum, down into a maximum, or straight through a terrace. Never guess "no extremum" when you see $f''(c) = 0$; immediately fall back to the First Derivative Test.
+            </p>
+
+            <div class="worked-example-box" style="border-left-color: #f59e0b; background: #fffbeb; border-color: #fde68a;">
+                <h4 style="color: #b45309; margin-bottom: 0.5rem">⚠️ Worked Example: Rescuing $f(x) = x^4$ (and Contrasting $g(x) = x^3$)</h4>
+                <p style="margin: 0 0 0.6rem 0; font-size: 0.95rem; line-height: 1.65;">
+                    Consider the quartic function $f(x) = x^4$. Its first derivative is $f'(x) = 4x^3$, which gives a stationary point at $x = 0$. Checking the second derivative gives $f''(x) = 12x^2$, so <strong>$f''(0) = 0$</strong>—the test is <strong>inconclusive</strong>.
                 </p>
-                <p style="margin-bottom: 0.5rem; font-size: 0.95rem; line-height: 1.6;">
-                    The first derivative is $f'(x) = 4x^3$. We find a stationary point at $x = 0$. Is it a maximum or minimum?
+                <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.65;">
+                    <li style="margin-bottom: 0.45rem">
+                        <strong>First Derivative Rescue for $f(x) = x^4$:</strong> Testing on either side gives $f'(-1) = -4 < 0$ (falling) and $f'(1) = +4 > 0$ (rising). Because the slope flips from negative to positive, $x = 0$ is a strict <strong>Relative Minimum</strong> (and in fact the Global Minimum), despite $f''(0) = 0$.
+                    </li>
+                    <li>
+                        <strong>Why $g(x) = x^3$ Gives the Exact Same Zero:</strong> For $g(x) = x^3$, we also get $g'(0) = 0$ and $g''(0) = 0$. Yet checking both sides gives $g'(-1) = +3 > 0$ and $g'(1) = +3 > 0$ (no sign flip), proving $x = 0$ is a flat terrace with <strong>no extremum</strong>.
+                    </li>
+                </ul>
+            </div>
+
+            <h3>Failure Mode 2: Sharp Corners and Cusps ($f''(c)$ Does Not Exist)</h3>
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                The Second Derivative Test requires $f$ to be <em>twice differentiable</em> at $c$. In real-world cost, distance, or piecewise problems, optima often sit at sharp corners where $f'(c)$ and $f''(c)$ do not exist at all. For example, $h(x) = |x - 2| + 1$ has $h'(x) = -1$ for $x < 2$ and $h'(x) = +1$ for $x > 2$. At $x = 2$, neither $h'(2)$ nor $h''(2)$ exists—so the Second Derivative Test cannot even run. Switching to the First Derivative Test sees the $- \to +$ jump across $x = 2$ and immediately confirms the global minimum at $(2, 1)$.
+            </p>
+
+            <h3>Failure Mode 3: The Local-Only Trap (Succeeding Locally, Failing Globally)</h3>
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                This is the most dangerous mistake in applied optimisation: even when the Second Derivative Test gives a clean, decisive answer like $f''(c) < 0$, <strong>it only guarantees a local maximum</strong>. It is a microscope looking at an infinitely small neighborhood around $c$—completely blind to whether the function climbs far higher somewhere else in the domain.
+            </p>
+
+            <div class="worked-example-box" style="border-left-color: #8b5cf6; background: #f5f3ff; border-color: #ddd6fe;">
+                <h4 style="color: #6d28d9; margin-bottom: 0.5rem">🧮 Worked Example: When $f''(c) < 0$ Hands You the Wrong Global Maximum</h4>
+                <p style="margin: 0 0 0.65rem 0; font-size: 0.95rem; line-height: 1.65;">
+                    Suppose you want the <strong>global maximum</strong> of $f(x) = x^3 - 3x$ on the closed interval $[-2, 3]$.
                 </p>
-                <p style="margin-bottom: 0.5rem; font-size: 0.95rem; line-height: 1.6;">
-                    We try the Second Derivative Test: $f''(x) = 12x^2$. We evaluate this at our critical point: $f''(0) = 12(0)^2 = 0$.
+                <ol style="margin: 0 0 0.75rem 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.65;">
+                    <li style="margin-bottom: 0.35rem">
+                        <strong>Find stationary points:</strong> $f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1) = 0 \implies x = -1$ and $x = 1$.
+                    </li>
+                    <li style="margin-bottom: 0.35rem">
+                        <strong>Run the Second Derivative Test ($f''(x) = 6x$):</strong> At $x = -1$, $f''(-1) = -6 < 0$ (concave down, local max with height $f(-1) = 2$). At $x = 1$, $f''(1) = +6 > 0$ (concave up, local min with height $f(1) = -2$).
+                    </li>
+                    <li>
+                        <strong>Check the boundary endpoints:</strong> $f(-2) = (-2)^3 - 3(-2) = -2$, while at the right endpoint <strong>$f(3) = 3^3 - 3(3) = 18$</strong>.
+                    </li>
+                </ol>
+                <p style="margin: 0; font-size: 0.95rem; line-height: 1.65;">
+                    <strong>Verdict:</strong> Stopping after $f''(-1) = -6 < 0$ would have reported a maximum of $2$—missing the true <strong>Global Maximum of $18$</strong> at $x = 3$ by a factor of nine (while $x = -2$ and $x = 1$ tie for the Global Minimum of $-2$).
                 </p>
-                <p style="margin-bottom: 0.5rem; font-size: 0.95rem; font-weight: bold; color: #92400e;">
-                    The test is inconclusive!
+            </div>
+
+            <!-- WHEN IT DOES GUARANTEE A GLOBAL OPTIMUM + DECISION TABLE -->
+            <div class="infobox" style="border-left-color: #0284c7; background: #f8fafc;">
+                <h4 style="color: #0369a1; margin-bottom: 0.65rem;">🧭 So Why Did It Work Globally in the Paddock Problem?</h4>
+                <p style="margin: 0 0 0.9rem 0; font-size: 0.95rem; line-height: 1.65;">
+                    There is one powerful case where the Second Derivative Test <em>does</em> prove a global optimum without checking endpoints: when the sign of $f''(x)$ holds across the <strong>entire interval</strong>. In the paddock problem, $A''(x) = -4 < 0$ for <em>every</em> $x \in [0, 50]$. Because the whole graph is a single downward-bending umbrella with no other turning points, the stationary peak at $x = 25$ is mathematically forced to be the <strong>Global Maximum</strong>.
                 </p>
-                <p style="margin-bottom: 0; font-size: 0.95rem; line-height: 1.6;">
-                    Just because the second derivative is zero does <em>not</em> mean the point isn't an extremum. If we revert to the First Derivative Test, we see that $f'(-1) = -4$ (decreasing) and $f'(1) = +4$ (increasing). The curve clearly falls into a valley and rises, proving that $x=0$ is indeed a strict Relative Minimum despite the second derivative test failing.
-                </p>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.9rem; border: 1px solid #cbd5e1;">
+                        <thead>
+                            <tr style="background: #e0f2fe; color: #0369a1; text-align: left;">
+                                <th style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;">What You See</th>
+                                <th style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;">What It Means</th>
+                                <th style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;">Exact Next Step</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1; font-weight: 600;">$f''(c) = 0$</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;">Inconclusive (could be min, max, or terrace).</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;">Switch to the <strong>First Derivative Test</strong> across $c$.</td>
+                            </tr>
+                            <tr style="background: #f8fafc;">
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1; font-weight: 600;">$f''(c)$ undefined or messy</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;">Corner/cusp, or differentiating twice is error-prone.</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;">Use the <strong>First Derivative Test</strong> or evaluate $f(x)$ directly.</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1; font-weight: 600;">$f''(c) < 0$ on closed $[a, b]$</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;">Confirmed <em>local</em> max only—endpoints might beat it.</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;">Compare $f(c)$ against $f(a)$, $f(b)$, and all other critical points.</td>
+                            </tr>
+                            <tr style="background: #f8fafc;">
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1; font-weight: 600;">$f''(x) < 0$ for <em>all</em> $x \in I$</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;">Curve is globally concave down (one giant umbrella).</td>
+                                <td style="padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;">Any stationary point $c \in I$ is automatically the <strong>Global Max</strong>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- LECTURE SUMMARY -->

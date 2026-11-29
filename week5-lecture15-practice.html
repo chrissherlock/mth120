@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 5, Lecture 15 Practice: Application: Optimisation | MTHS120</title>
+    <!-- KaTeX Integration -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --card: #ffffff;
+            --border: #cbd5e1;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --practice: #10b981;
+            --practice-dark: #047857;
+            --font-ui: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { max-width: 100%; overflow-x: hidden; }
+        body {
+            font-family: var(--font-ui);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+        }
+        .container { max-width: 1050px; margin: 0 auto; width: 100%; }
+
+        .header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+        }
+        .nav-btn-group {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        .nav-btn {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.85rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-align: center;
+            white-space: nowrap;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .nav-btn:hover { background: #e2e8f0; border-color: #94a3b8; }
+        .nav-btn.return-lecture {
+            background: #fffbeb;
+            color: #92400e;
+            border-color: #fde68a;
+        }
+        .nav-btn.return-lecture:hover { background: #fef3c7; }
+
+        /* Telemetry Dashboard */
+        .score-bar {
+            background: #0f172a;
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 1.15rem 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+        }
+        .score-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.75rem;
+            align-items: center;
+        }
+        .metric-item { display: flex; flex-direction: column; }
+        .metric-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+        .metric-value {
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #1e293b;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 0.35rem;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #10b981, #38bdf8);
+            transition: width 0.3s ease;
+        }
+        .reset-btn {
+            background: #334155;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            padding: 0.5rem 0.95rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .reset-btn:hover { background: #475569; }
+
+        /* Topic Filters */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.75rem;
+            align-items: center;
+        }
+        .filter-btn {
+            background: #ffffff;
+            color: #334155;
+            border: 1px solid var(--border);
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .filter-btn:hover { border-color: #94a3b8; background: #f1f5f9; }
+        .filter-btn.active {
+            background: #047857;
+            color: #ffffff;
+            border-color: #047857;
+        }
+
+        /* Question Cards */
+        .question-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+            transition: border-left-color 0.2s;
+        }
+        .question-card.state-correct { border-left-color: #10b981; }
+        .question-card.state-incorrect { border-left-color: #ef4444; }
+        .question-card.hidden { display: none; }
+
+        .q-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .q-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+        .q-badge.sec-1 { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+        .q-badge.sec-2 { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+        .q-badge.sec-3 { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+        .q-badge.sec-4 { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+        .q-badge.sec-syn { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+
+        .q-status {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #64748b;
+        }
+        .q-status.correct { color: #047857; }
+        .q-status.incorrect { color: #b91c1c; }
+
+        .q-prompt {
+            font-size: 1.03rem;
+            color: #0f172a;
+            margin: 0 0 1.1rem 0;
+            line-height: 1.7;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+        .option-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            width: 100%;
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-family: var(--font-ui);
+            font-size: 0.96rem;
+            color: #1e293b;
+            line-height: 1.55;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: #f1f5f9;
+            border-color: #64748b;
+        }
+        .option-btn:disabled { cursor: default; }
+        .option-key {
+            flex: 0 0 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: #334155;
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-top: 0.05rem;
+        }
+        .option-btn.selected-correct {
+            background: #ecfdf5;
+            border-color: #10b981;
+            color: #064e3b;
+        }
+        .option-btn.selected-correct .option-key {
+            background: #10b981;
+            color: #ffffff;
+        }
+        .option-btn.selected-incorrect {
+            background: #fef2f2;
+            border-color: #ef4444;
+            color: #7f1d1d;
+        }
+        .option-btn.selected-incorrect .option-key {
+            background: #ef4444;
+            color: #ffffff;
+        }
+        .option-btn.reveal-correct {
+            background: #f0fdf4;
+            border-color: #10b981;
+            border-style: dashed;
+        }
+        .option-btn.reveal-correct .option-key {
+            background: #10b981;
+            color: #ffffff;
+        }
+
+        .q-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+        }
+        .hint-btn {
+            background: #fffbeb;
+            color: #92400e;
+            border: 1px solid #fde68a;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .hint-btn:hover { background: #fef3c7; }
+
+        .hint-box {
+            display: none;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #d97706;
+            border-radius: 0 6px 6px 0;
+            padding: 0.85rem 1.1rem;
+            margin-top: 0.85rem;
+            font-size: 0.93rem;
+            color: #78350f;
+            line-height: 1.6;
+        }
+        .hint-box.visible { display: block; }
+
+        .solution-box {
+            display: none;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-left: 4px solid #10b981;
+            border-radius: 0 6px 6px 0;
+            padding: 1rem 1.2rem;
+            margin-top: 1rem;
+            font-size: 0.94rem;
+            color: #0f172a;
+            line-height: 1.65;
+        }
+        .solution-box.visible { display: block; }
+        .solution-box.wrong-verdict {
+            background: #fef2f2;
+            border-color: #fecaca;
+            border-left-color: #ef4444;
+        }
+        .solution-title {
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .svg-wrap {
+            display: flex;
+            justify-content: center;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0 1.25rem 0;
+        }
+
+        .completion-banner {
+            display: none;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-left: 5px solid #10b981;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .completion-banner.visible { display: block; }
+
+        .footer-nav {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .katex-display { overflow-x: auto !important; overflow-y: hidden !important; -webkit-overflow-scrolling: touch !important; max-width: 100% !important; padding: 0.25rem 0 !important; }
+            body { background: #ffffff; padding: 1rem 0.75rem; }
+            .question-card { padding: 1.15rem 1rem; }
+            .header > .nav-btn-group, .footer-nav { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; width: 100% !important; gap: 0.5rem !important; }
+            .header > .nav-btn-group a, .footer-nav a { flex: 1 1 0 !important; min-width: 0 !important; text-align: center !important; padding: 0.55rem 0.4rem !important; font-size: 0.82rem !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+            p, div, li { word-break: break-word; overflow-wrap: break-word; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- TOP NAVIGATION HEADER -->
+        <div class="header">
+            <div class="nav-btn-group">
+                <a href="week5-lecture15.html" class="nav-btn return-lecture">&larr; Back to Lecture 15</a>
+                <a href="week5.html" class="nav-btn">&uarr; Week 5 Hub</a>
+                <a href="week5-lecture14.html" class="nav-btn">Lecture 14</a>
+                <a href="week6.html" class="nav-btn">Week 6 &rarr;</a>
+            </div>
+            <div style="text-align: center; width: 100%;">
+                <h1 style="margin: 0; line-height: 1.3; font-size: 1.5rem;">Week 5, Lecture 15 Practice: Application: Optimisation</h1>
+                <p style="margin: 0.4rem 0 0 0; color: #475569; font-size: 0.96rem;">
+                    Test your mastery of local vs. global extrema, the Extreme Value Theorem, the Closed Interval Method, applied optimisation modeling, and Second Derivative Test pitfalls.
+                </p>
+            </div>
+        </div>
+
+        <!-- SCORE & PROGRESS TELEMETRY -->
+        <div class="score-bar">
+            <div style="flex: 1 1 320px;">
+                <div class="score-metrics">
+                    <div class="metric-item">
+                        <span class="metric-label">Progress</span>
+                        <span id="metric-progress" class="metric-value">0 / 11</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Score</span>
+                        <span id="metric-score" class="metric-value" style="color: #34d399;">0 / 0 (0%)</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Remaining</span>
+                        <span id="metric-remaining" class="metric-value" style="color: #fbbf24;">11</span>
+                    </div>
+                </div>
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+            <button type="button" class="reset-btn" onclick="practiceApp.resetAll()">↻ Reset Practice</button>
+        </div>
+
+        <!-- TOPIC FILTER PILLS -->
+        <div class="filter-bar" role="group" aria-label="Filter questions by lecture section">
+            <button type="button" class="filter-btn active" data-filter="all" onclick="practiceApp.filterBySection('all', this)">All (11)</button>
+            <button type="button" class="filter-btn" data-filter="sec1" onclick="practiceApp.filterBySection('sec1', this)">1. Local vs. Global &amp; EVT (3)</button>
+            <button type="button" class="filter-btn" data-filter="sec2" onclick="practiceApp.filterBySection('sec2', this)">2. Closed Interval Method (3)</button>
+            <button type="button" class="filter-btn" data-filter="sec3" onclick="practiceApp.filterBySection('sec3', this)">3. Applied Optimisation (3)</button>
+            <button type="button" class="filter-btn" data-filter="sec4" onclick="practiceApp.filterBySection('sec4', this)">4. 2nd Test Warnings (1)</button>
+            <button type="button" class="filter-btn" data-filter="syn" onclick="practiceApp.filterBySection('syn', this)">Graph Synthesis (1)</button>
+        </div>
+
+        <!-- ==================== QUESTION 1 ==================== -->
+        <article class="question-card" id="q1" data-section="sec1" data-correct="B">
+            <div class="q-meta">
+                <span class="q-badge sec-1">Section 1 &bull; Domains &amp; Global Extrema</span>
+                <span class="q-status" id="status-q1">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 1.</strong> Consider the parabola $f(x) = x^2 - 4x + 5$ restricted to the <strong>open interval</strong> $(0, 3)$. Which statement accurately describes its global extrema on $(0, 3)$?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q1', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>Global minimum of $1$ at $x = 2$, and global maximum of $5$ at $x = 0$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q1', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>Global minimum of $1$ at $x = 2$, and <strong>no global maximum</strong>.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q1', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>Neither a global minimum nor a global maximum exists because the interval is open.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q1', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>Global minimum of $2$ at $x = 3$, and global maximum of $5$ at $x = 0$.</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q1')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q1">
+                Complete the square: $f(x) = (x - 2)^2 + 1$. Check whether the vertex lies inside $(0, 3)$, and check what happens as $x$ approaches the missing endpoint $0$.
+            </div>
+            <div class="solution-box" id="sol-q1">
+                <div class="solution-title" id="verdict-q1"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    Rewriting $f(x) = (x - 2)^2 + 1$ reveals an upward-opening parabola with its vertex at $(2, 1)$. Because $x = 2$ lies strictly inside $(0, 3)$, the curve attains its <strong>Global Minimum of $1$</strong> at $x = 2$.
+                </p>
+                <p style="margin: 0;">
+                    However, as $x \to 0^+$, $f(x)$ climbs arbitrarily close to $5$ without ever reaching $5$ (since $0 \notin (0, 3)$). Therefore, there is <strong>no global maximum</strong>. Dropping the closed-interval hypothesis removes the <em>guarantee</em> of Theorem 8—an extremum can still exist inside, while another vanishes at a missing boundary.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 2 ==================== -->
+        <article class="question-card" id="q2" data-section="sec1" data-correct="C">
+            <div class="q-meta">
+                <span class="q-badge sec-1">Section 1 &bull; Local vs. Global Extrema</span>
+                <span class="q-status" id="status-q2">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 2.</strong> Which of the following statements about continuous functions on a closed interval $[a, b]$ is <strong>FALSE</strong>?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q2', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>By Theorem 8, $f$ is guaranteed to attain both a global maximum and a global minimum on $[a, b]$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q2', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$f$ can attain its global maximum value at more than one $x$-coordinate in $[a, b]$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q2', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>Every global maximum of $f$ on $[a, b]$ must occur at a point where $f'(x) = 0$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q2', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>An interior local maximum can have a smaller value than an endpoint $f(a)$ or $f(b)$.</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q2')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q2">
+                Think about $f(x) = x$ on $[0, 5]$ or $f(x) = 1 - |x|$ on $[-1, 1]$. Does $f'(x) = 0$ at their global maxima?
+            </div>
+            <div class="solution-box" id="sol-q2">
+                <div class="solution-title" id="verdict-q2"></div>
+                <p style="margin: 0;">
+                    Statement <strong>C is false</strong>. A global maximum on $[a, b]$ does not have to be a smooth stationary point: it can occur at a <strong>domain endpoint</strong> where $f'(x) \neq 0$ (such as $f(x) = x$ at $x = 5$) or at an interior <strong>sharp corner or cusp</strong> where $f'(x)$ is undefined (such as $f(x) = 1 - |x|$ at $x = 0$).
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 3 ==================== -->
+        <article class="question-card" id="q3" data-section="sec1" data-correct="C">
+            <div class="q-meta">
+                <span class="q-badge sec-1">Section 1 &bull; Extreme Value Theorem Hypotheses</span>
+                <span class="q-status" id="status-q3">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 3.</strong> Define $f$ on $[0, 2]$ by $f(x) = x$ for $0 \le x < 2$ and $f(2) = 0$. This function has <strong>no global maximum</strong> on $[0, 2]$. Why does this not contradict the Extreme Value Theorem (Theorem 8)?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q3', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>Because $[0, 2]$ is not a bounded closed interval.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q3', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>Because $f'(x) = 1$ is never zero, and Theorem 8 requires a stationary point.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q3', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>Because $f$ has a jump discontinuity at $x = 2$, violating the continuity hypothesis of Theorem 8.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q3', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>Because $f$ attains its global minimum of $0$ twice (at $x = 0$ and $x = 2$).</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q3')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q3">
+                Check the two hypotheses of Theorem 8: (1) a closed, bounded interval $[a, b]$, and (2) continuity at every point of $[a, b]$. Compare $\lim_{x \to 2^-} f(x)$ with $f(2)$.
+            </div>
+            <div class="solution-box" id="sol-q3">
+                <div class="solution-title" id="verdict-q3"></div>
+                <p style="margin: 0;">
+                    As $x \to 2^-$, $f(x)$ approaches $2$, whereas $f(2) = 0$. Because $\lim_{x \to 2^-} f(x) \neq f(2)$, $f$ is <strong>discontinuous at $x = 2$</strong>. Theorem 8 requires continuity across the entire closed interval $[0, 2]$, so its guarantee does not apply here.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 4 ==================== -->
+        <article class="question-card" id="q4" data-section="sec2" data-correct="B">
+            <div class="q-meta">
+                <span class="q-badge sec-2">Section 2 &bull; Closed Interval Method</span>
+                <span class="q-status" id="status-q4">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 4.</strong> Find the global maximum and global minimum values of $f(x) = x^3 - 3x^2 - 9x + 5$ on the closed interval <strong>$[0, 4]$</strong>.
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q4', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>Global max $= 10$ (at $x = -1$), global min $= -22$ (at $x = 3$).</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q4', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>Global max $= 5$ (at $x = 0$), global min $= -22$ (at $x = 3$).</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q4', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>Global max $= -15$ (at $x = 4$), global min $= -22$ (at $x = 3$).</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q4', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>Global max $= 5$ (at $x = 0$), global min $= -15$ (at $x = 4$).</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q4')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q4">
+                Solve $f'(x) = 0$, then immediately discard any critical point that falls outside $[0, 4]$ before comparing heights at the remaining candidates and endpoints.
+            </div>
+            <div class="solution-box" id="sol-q4">
+                <div class="solution-title" id="verdict-q4"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    Differentiate and factor:
+                    $$f'(x) = 3x^2 - 6x - 9 = 3(x - 3)(x + 1) = 0 \implies x = -1 \text{ or } x = 3$$
+                    Because $x = -1$ lies <em>outside</em> $[0, 4]$, we discard it! That leaves three candidates: $x = 0$, $x = 3$, and $x = 4$.
+                </p>
+                <p style="margin: 0;">
+                    Evaluating the original function: $f(0) = \mathbf{5}$, $\; f(3) = 27 - 27 - 27 + 5 = \mathbf{-22}$, and $f(4) = 64 - 48 - 36 + 5 = -15$. Thus, on $[0, 4]$, the <strong>Global Max is $5$</strong> (at $x = 0$) and the <strong>Global Min is $-22$</strong> (at $x = 3$).
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 5 ==================== -->
+        <article class="question-card" id="q5" data-section="sec2" data-correct="C">
+            <div class="q-meta">
+                <span class="q-badge sec-2">Section 2 &bull; Non-Differentiable Corners</span>
+                <span class="q-status" id="status-q5">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 5.</strong> Find the global minimum and global maximum values of $f(x) = |2x - 4| + 3$ on the closed interval $[0, 5]$.
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q5', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>Global min $= 7$ (at $x = 0$), global max $= 9$ (at $x = 5$).</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q5', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>Global min $= 3$ (at $x = 2$), global max $= 7$ (at $x = 0$).</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q5', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>Global min $= 3$ (at $x = 2$), global max $= 9$ (at $x = 5$).</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q5', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>No global minimum exists because $f'(2)$ is undefined.</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q5')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q5">
+                Where does the expression inside the absolute value bars equal zero? That sharp corner is a critical point where $f'(x)$ is undefined—include it alongside $x = 0$ and $x = 5$.
+            </div>
+            <div class="solution-box" id="sol-q5">
+                <div class="solution-title" id="verdict-q5"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    $f$ is continuous everywhere on $[0, 5]$. For $x < 2$, $f'(x) = -2$; for $x > 2$, $f'(x) = +2$. There are no stationary points ($f'(x) \neq 0$), but $f'(2)$ is undefined, making <strong>$x = 2 \in (0, 5)$</strong> a critical point.
+                </p>
+                <p style="margin: 0;">
+                    Compare heights at all three candidates: $f(0) = |-4| + 3 = 7$, $\; f(2) = |0| + 3 = \mathbf{3}$, and $f(5) = |6| + 3 = \mathbf{9}$. Therefore, the <strong>Global Min is $3$</strong> (at $x = 2$) and the <strong>Global Max is $9$</strong> (at $x = 5$).
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 6 ==================== -->
+        <article class="question-card" id="q6" data-section="sec2" data-correct="D">
+            <div class="q-meta">
+                <span class="q-badge sec-2">Section 2 &bull; Complete Candidate List</span>
+                <span class="q-status" id="status-q6">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 6.</strong> Consider $f(x) = 3x^{2/3} - 2x$ on the closed interval $[-1, 8]$. Which list contains <strong>every</strong> candidate $x$-value you must evaluate under the Closed Interval Method?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q6', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$x = 1$ only</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q6', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$x = -1, \; 1, \; 8$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q6', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$x = 0$ and $x = 1$ only</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q6', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$x = -1, \; 0, \; 1, \; 8$</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q6')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q6">
+                Differentiate using the Power Rule and write $x^{-1/3}$ as a fraction. Check all three categories: $f'(x) = 0$, $f'(x)$ undefined inside $(-1, 8)$, and the endpoints $-1$ and $8$.
+            </div>
+            <div class="solution-box" id="sol-q6">
+                <div class="solution-title" id="verdict-q6"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    Differentiating gives:
+                    $$f'(x) = 2x^{-1/3} - 2 = \frac{2}{\sqrt[3]{x}} - 2$$
+                </p>
+                <p style="margin: 0;">
+                    • <strong>Stationary point ($f'(x) = 0$):</strong> $\frac{2}{\sqrt[3]{x}} = 2 \implies x = 1$.<br>
+                    • <strong>Undefined derivative:</strong> $\sqrt[3]{x} = 0 \implies x = 0$ (a vertical cusp in the domain, since $f(0) = 0$).<br>
+                    • <strong>Boundary endpoints:</strong> $x = -1$ and $x = 8$.<br>
+                    All four candidates <strong>$x = -1, 0, 1, 8$</strong> must be checked (giving $f(-1) = 5$, $f(0) = 0$, $f(1) = 1$, and $f(8) = -4$).
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 7 ==================== -->
+        <article class="question-card" id="q7" data-section="sec3" data-correct="B">
+            <div class="q-meta">
+                <span class="q-badge sec-3">Section 3 &bull; Fencing Optimisation</span>
+                <span class="q-status" id="status-q7">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 7.</strong> A farmer has $240\text{ m}$ of fencing to build a rectangular paddock against a straight river (no fence needed along the river) and split it into two pens using one extra divider fence perpendicular to the river. That requires <strong>$3$ widths</strong> of length $x$ and <strong>$1$ long side</strong> of length $y$. What is the <strong>maximum total enclosed area</strong>?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q7', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$3600\text{ m}^2$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q7', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$4800\text{ m}^2$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q7', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$5400\text{ m}^2$</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q7', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$7200\text{ m}^2$</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q7')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q7">
+                Write the fencing constraint $3x + y = 240$, solve for $y$, and substitute into $A = xy$ to obtain a single-variable quadratic $A(x)$ on $[0, 80]$.
+            </div>
+            <div class="solution-box" id="sol-q7">
+                <div class="solution-title" id="verdict-q7"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    From the fencing constraint $3x + y = 240$, we get $y = 240 - 3x$ with domain $x \in [0, 80]$. The total enclosed area is:
+                    $$A(x) = x(240 - 3x) = 240x - 3x^2$$
+                </p>
+                <p style="margin: 0;">
+                    Setting $A'(x) = 240 - 6x = 0$ gives $x = 40\text{ m}$ and $y = 240 - 3(40) = 120\text{ m}$. Because $A''(x) = -6 < 0$ everywhere (and $A(0) = A(80) = 0$), $x = 40$ yields the global maximum area: $A(40) = 40 \times 120 = \mathbf{4800\text{ m}^2}$.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 8 ==================== -->
+        <article class="question-card" id="q8" data-section="sec3" data-correct="A">
+            <div class="q-meta">
+                <span class="q-badge sec-3">Section 3 &bull; Box Volume Optimisation</span>
+                <span class="q-status" id="status-q8">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 8.</strong> An open-top rectangular box is constructed from a flat $12\text{ cm} \times 12\text{ cm}$ square sheet of cardboard by cutting an $x \times x$ square from each of the four corners and folding up the flaps. What cut size $x$ maximizes the volume of the box?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q8', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$x = 2\text{ cm}$ (maximum volume $128\text{ cm}^3$)</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q8', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$x = 3\text{ cm}$ (maximum volume $108\text{ cm}^3$)</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q8', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$x = 4\text{ cm}$ (maximum volume $64\text{ cm}^3$)</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q8', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$x = 6\text{ cm}$ (maximum volume $0\text{ cm}^3$)</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q8')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q8">
+                Cutting $x$ from both ends of each side leaves a square base of width $12 - 2x$ and height $x$. Expand $V(x) = x(12 - 2x)^2$ on $[0, 6]$ and solve $V'(x) = 0$.
+            </div>
+            <div class="solution-box" id="sol-q8">
+                <div class="solution-title" id="verdict-q8"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    The folded box has dimensions $(12 - 2x) \times (12 - 2x) \times x$ on the closed domain $x \in [0, 6]$:
+                    $$V(x) = x(12 - 2x)^2 = 4x^3 - 48x^2 + 144x$$
+                    $$V'(x) = 12x^2 - 96x + 144 = 12(x - 2)(x - 6) = 0 \implies x = 2 \text{ or } x = 6$$
+                </p>
+                <p style="margin: 0;">
+                    Evaluating all candidates on $[0, 6]$: $V(0) = 0$, $\; V(2) = 2(8)^2 = \mathbf{128\text{ cm}^3}$, and $V(6) = 0$. Thus <strong>$x = 2\text{ cm}$</strong> maximizes the volume.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 9 ==================== -->
+        <article class="question-card" id="q9" data-section="sec3" data-correct="A">
+            <div class="q-meta">
+                <span class="q-badge sec-3">Section 3 &bull; Open-Domain Optimisation</span>
+                <span class="q-status" id="status-q9">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 9.</strong> An open-top tank with a square base of side $x > 0$ must hold $32\text{ m}^3$ of water. The total steel surface area is $S(x) = x^2 + \dfrac{128}{x}$ on the open domain $(0, \infty)$. Which base width $x$ minimizes the steel used, and why is it guaranteed to be a <strong>global</strong> minimum?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q9', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>$x = 4\text{ m}$, guaranteed global because $S''(x) = 2 + \dfrac{256}{x^3} > 0$ for all $x \in (0, \infty)$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q9', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>$x = 8\text{ m}$, guaranteed global by the Closed Interval Method.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q9', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>$x = 4\text{ m}$, but it can only be a local minimum because $(0, \infty)$ has no endpoints.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q9', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>$x = 2\text{ m}$, because $S'(2) = 0$ and $S''(2) > 0$.</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q9')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q9">
+                Rewrite $\frac{128}{x}$ as $128x^{-1}$, solve $S'(x) = 0$, and then check the sign of $S''(x)$ across the <em>entire</em> interval $(0, \infty)$.
+            </div>
+            <div class="solution-box" id="sol-q9">
+                <div class="solution-title" id="verdict-q9"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    Differentiating $S(x) = x^2 + 128x^{-1}$ gives:
+                    $$S'(x) = 2x - \frac{128}{x^2} = 0 \implies 2x^3 = 128 \implies x^3 = 64 \implies x = \mathbf{4\text{ m}}$$
+                </p>
+                <p style="margin: 0;">
+                    Computing the second derivative gives $S''(x) = 2 + \frac{256}{x^3}$, which is <strong>strictly positive for every $x > 0$</strong>. Because the entire curve is a single upward-bending bowl across $(0, \infty)$, its lone stationary point $x = 4$ (with surface area $S(4) = 48\text{ m}^2$) is automatically the <strong>Global Minimum</strong>.
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 10 ==================== -->
+        <article class="question-card" id="q10" data-section="sec4" data-correct="D">
+            <div class="q-meta">
+                <span class="q-badge sec-4">Section 4 &bull; Second Derivative Test Failure</span>
+                <span class="q-status" id="status-q10">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 10.</strong> While optimising $f(x) = (x - 3)^4 + 5$ on $[0, 5]$, you locate the stationary point $x = 3$, compute $f''(x) = 12(x - 3)^2$, and obtain $f''(3) = 0$. What is the mathematically sound conclusion?
+            </p>
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q10', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>Because $f''(3) = 0$, $x = 3$ must be a point of inflection and cannot be an extremum.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q10', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>Because $f''(3) = 0$, $f$ has no global minimum on $[0, 5]$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q10', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>Because $f'(3) = 0$ and $f(3) = 5 > 0$, $x = 3$ must be the global maximum.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q10', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>The Second Derivative Test is inconclusive at $x = 3$; switching to the First Derivative Test (or comparing heights on $[0, 5]$) confirms $x = 3$ is the global minimum with value $5$.</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q10')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q10">
+                Check the sign of $f'(x) = 4(x - 3)^3$ just to the left and just to the right of $x = 3$, and compare $f(3)$ against $f(0)$ and $f(5)$.
+            </div>
+            <div class="solution-box" id="sol-q10">
+                <div class="solution-title" id="verdict-q10"></div>
+                <p style="margin: 0 0 0.5rem 0;">
+                    $f''(3) = 0$ gives <strong>no verdict</strong>—never assume it rules out an extremum. Checking the first derivative $f'(x) = 4(x - 3)^3$ shows $f'(x) < 0$ for $x < 3$ and $f'(x) > 0$ for $x > 3$, confirming a strict relative minimum at $x = 3$.
+                </p>
+                <p style="margin: 0;">
+                    Comparing all closed-interval candidates gives $f(0) = 86$, $\; f(3) = \mathbf{5}$, and $f(5) = 21$—proving $x = 3$ is the <strong>Global Minimum</strong> (and $x = 0$ is the Global Maximum).
+                </p>
+            </div>
+        </article>
+
+        <!-- ==================== QUESTION 11 (SYNTHESIS SVG) ==================== -->
+        <article class="question-card" id="q11" data-section="syn" data-correct="C">
+            <div class="q-meta">
+                <span class="q-badge sec-syn">Graph Synthesis &bull; Candidate Points on $[0, 6]$</span>
+                <span class="q-status" id="status-q11">Unanswered</span>
+            </div>
+            <p class="q-prompt">
+                <strong>Question 11.</strong> The graph below shows a continuous function <strong>$y = f(x)$</strong> on the closed interval $[0, 6]$, featuring a smooth interior peak at $(1.5, 4)$ and a sharp V-shaped corner at $(3.5, 1)$. Which statement accurately identifies its <strong>global extrema</strong> on $[0, 6]$?
+            </p>
+
+            <div class="svg-wrap">
+                <svg viewBox="0 0 580 262" style="width: 100%; max-width: 550px; height: auto; display: block;" role="img" aria-label="Graph of a continuous function y = f(x) on [0, 6] starting at (0, 3), rising to a smooth local peak at (1.5, 4), dropping to a sharp corner at (3.5, 1), and climbing to the right endpoint at (6, 5)">
+                    <!-- Subtle Grid Lines -->
+                    <line x1="80" y1="45" x2="515" y2="45" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+                    <line x1="80" y1="79" x2="515" y2="79" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+                    <line x1="80" y1="113" x2="515" y2="113" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+                    <line x1="80" y1="181" x2="515" y2="181" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+
+                    <!-- Drop Lines -->
+                    <line x1="185" y1="79" x2="185" y2="215" stroke="#c4b5fd" stroke-width="1" stroke-dasharray="3,3" />
+                    <line x1="325" y1="181" x2="325" y2="215" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3,3" />
+                    <line x1="500" y1="45" x2="500" y2="215" stroke="#6ee7b7" stroke-width="1.25" stroke-dasharray="3,3" />
+
+                    <!-- Axes -->
+                    <line x1="62" y1="215" x2="532" y2="215" stroke="#94a3b8" stroke-width="1.5" />
+                    <line x1="80" y1="228" x2="80" y2="22" stroke="#94a3b8" stroke-width="1.5" />
+                    <text x="540" y="219" font-size="12" font-weight="bold" fill="#64748b">x</text>
+                    <text x="72" y="26" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="end">y = f(x)</text>
+
+                    <!-- Curve: (0,3) -> smooth peak (1.5,4) -> sharp corner (3.5,1) -> endpoint (6,5) -->
+                    <path d="M 80 113 C 115 88, 150 79, 185 79 C 235 79, 275 130, 325 181 L 500 45" fill="none" stroke="#0f172a" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="miter" />
+
+                    <!-- Horizontal Tangent at Smooth Peak -->
+                    <line x1="152" y1="79" x2="218" y2="79" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" />
+
+                    <!-- Key Points -->
+                    <circle cx="80" cy="113" r="4.5" fill="#64748b" stroke="#ffffff" stroke-width="1.5" />
+                    <circle cx="185" cy="79" r="5" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.5" />
+                    <circle cx="325" cy="181" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+                    <circle cx="500" cy="45" r="5.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" />
+
+                    <!-- Point Labels -->
+                    <text x="90" y="128" font-size="11" font-weight="700" fill="#475569" text-anchor="start" font-family="monospace">(0, 3)</text>
+                    <text x="185" y="64" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="middle" font-family="monospace">(1.5, 4) [f'=0]</text>
+                    <text x="325" y="200" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle" font-family="monospace">(3.5, 1) [corner]</text>
+                    <text x="495" y="34" font-size="11.5" font-weight="800" fill="#047857" text-anchor="end" font-family="monospace">(6, 5) [endpoint]</text>
+
+                    <!-- Y-Axis Ticks -->
+                    <text x="72" y="49" font-size="11" fill="#64748b" text-anchor="end">5</text>
+                    <text x="72" y="83" font-size="11" fill="#64748b" text-anchor="end">4</text>
+                    <text x="72" y="117" font-size="11" fill="#64748b" text-anchor="end">3</text>
+                    <text x="72" y="185" font-size="11" fill="#64748b" text-anchor="end">1</text>
+
+                    <!-- X-Axis Ticks -->
+                    <text x="80" y="233" font-size="11" fill="#475569" text-anchor="middle">0</text>
+                    <text x="185" y="233" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="middle">1.5</text>
+                    <text x="325" y="233" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">3.5</text>
+                    <text x="500" y="233" font-size="11" font-weight="700" fill="#047857" text-anchor="middle">6</text>
+                </svg>
+            </div>
+
+            <div class="options-list">
+                <button type="button" class="option-btn" data-choice="A" onclick="practiceApp.chooseAnswer('q11', 'A', this)">
+                    <span class="option-key">A</span>
+                    <span>Global max $= 4$ at $x = 1.5$ (the only stationary point), and no global min because $f'(3.5)$ is undefined.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="B" onclick="practiceApp.chooseAnswer('q11', 'B', this)">
+                    <span class="option-key">B</span>
+                    <span>Global max $= 5$ at $x = 6$, and global min $= 3$ at $x = 0$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="C" onclick="practiceApp.chooseAnswer('q11', 'C', this)">
+                    <span class="option-key">C</span>
+                    <span>Global max $= 5$ at the right endpoint $x = 6$, and global min $= 1$ at the non-differentiable corner $x = 3.5$.</span>
+                </button>
+                <button type="button" class="option-btn" data-choice="D" onclick="practiceApp.chooseAnswer('q11', 'D', this)">
+                    <span class="option-key">D</span>
+                    <span>Global max $= 5$ at $x = 6$, and global min $= 1$ at $x = 3.5$, both found by solving $f'(x) = 0$.</span>
+                </button>
+            </div>
+            <div class="q-actions">
+                <button type="button" class="hint-btn" onclick="practiceApp.toggleHint('q11')">💡 Show Hint</button>
+            </div>
+            <div class="hint-box" id="hint-q11">
+                List all four candidate heights on $[0, 6]$—stationary point, sharp corner, and both endpoints—and pick the highest and lowest $y$-values.
+            </div>
+            <div class="solution-box" id="sol-q11">
+                <div class="solution-title" id="verdict-q11"></div>
+                <p style="margin: 0;">
+                    All three candidate types appear on this graph: left endpoint $f(0) = 3$, smooth stationary point $f(1.5) = 4$, non-differentiable corner $f(3.5) = \mathbf{1}$, and right endpoint $f(6) = \mathbf{5}$. Comparing their heights shows that the <strong>Global Max is $5$</strong> at the endpoint $x = 6$ (beating the local peak at $1.5$) and the <strong>Global Min is $1$</strong> at the sharp corner $x = 3.5$—neither of which satisfies $f'(x) = 0$!
+                </p>
+            </div>
+        </article>
+
+        <!-- COMPLETION SUMMARY BANNER -->
+        <div id="completion-banner" class="completion-banner">
+            <h2 style="margin: 0 0 0.4rem 0; color: #047857; font-size: 1.35rem;">🎉 Practice Complete!</h2>
+            <p id="completion-summary" style="margin: 0 0 1.15rem 0; color: #065f46; font-size: 1.02rem;"></p>
+            <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+                <button type="button" class="reset-btn" style="background: #047857; border-color: #047857;" onclick="practiceApp.resetAll()">Try Again</button>
+                <a href="week5-lecture15.html" class="nav-btn return-lecture">Review Lecture 15 Notes</a>
+                <a href="week6.html" class="nav-btn">Continue to Week 6 &rarr;</a>
+            </div>
+        </div>
+
+        <!-- FOOTER NAVIGATION -->
+        <div class="footer-nav">
+            <a href="week5-lecture15.html" class="nav-btn return-lecture">&larr; Back to Lecture 15</a>
+            <a href="week5.html" class="nav-btn">&uarr; Week 5 Hub</a>
+            <a href="week5-lecture14.html" class="nav-btn">Lecture 14</a>
+            <a href="week6.html" class="nav-btn">Week 6 &rarr;</a>
+        </div>
+    </div>
+
+    <script>
+        const practiceApp = (function() {
+            const totalQuestions = 11;
+            const answeredState = {};
+
+            function updateScoreboard() {
+                const answeredIds = Object.keys(answeredState);
+                const answeredCount = answeredIds.length;
+                const correctCount = answeredIds.filter(id => answeredState[id] === true).length;
+                const remaining = totalQuestions - answeredCount;
+                const pct = answeredCount === 0 ? 0 : Math.round((correctCount / answeredCount) * 100);
+                const progressPct = Math.round((answeredCount / totalQuestions) * 100);
+
+                document.getElementById('metric-progress').textContent = `${answeredCount} / ${totalQuestions}`;
+                document.getElementById('metric-score').textContent = `${correctCount} / ${answeredCount} (${pct}%)`;
+                document.getElementById('metric-remaining').textContent = String(remaining);
+                document.getElementById('progress-fill').style.width = `${progressPct}%`;
+
+                const banner = document.getElementById('completion-banner');
+                if (answeredCount === totalQuestions) {
+                    const finalPct = Math.round((correctCount / totalQuestions) * 100);
+                    let feedback = "Strong command of optimisation—you have conquered Week 5 and are ready for Integration in Week 6.";
+                    if (finalPct < 70) {
+                        feedback = "Review the worked solutions above and revisit any tricky sections in Lecture 15 before trying again.";
+                    } else if (finalPct < 90) {
+                        feedback = "Solid work—double-check the edge cases you missed, then head into Week 6.";
+                    }
+                    document.getElementById('completion-summary').textContent =
+                        `You scored ${correctCount} out of ${totalQuestions} (${finalPct}%). ${feedback}`;
+                    banner.classList.add('visible');
+                } else {
+                    banner.classList.remove('visible');
+                }
+            }
+
+            function chooseAnswer(questionId, choice, clickedBtn) {
+                if (Object.prototype.hasOwnProperty.call(answeredState, questionId)) {
+                    return;
+                }
+
+                const card = document.getElementById(questionId);
+                const correctChoice = card.getAttribute('data-correct');
+                const isCorrect = (choice === correctChoice);
+                answeredState[questionId] = isCorrect;
+
+                const optionBtns = card.querySelectorAll('.option-btn');
+                optionBtns.forEach(btn => {
+                    btn.disabled = true;
+                    if (!isCorrect && btn.getAttribute('data-choice') === correctChoice) {
+                        btn.classList.add('reveal-correct');
+                    }
+                });
+
+                clickedBtn.classList.add(isCorrect ? 'selected-correct' : 'selected-incorrect');
+                card.classList.add(isCorrect ? 'state-correct' : 'state-incorrect');
+
+                const statusEl = document.getElementById(`status-${questionId}`);
+                statusEl.textContent = isCorrect ? '✓ Correct' : '✗ Incorrect';
+                statusEl.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+                const solBox = document.getElementById(`sol-${questionId}`);
+                const verdictEl = document.getElementById(`verdict-${questionId}`);
+                verdictEl.textContent = isCorrect
+                    ? '✓ Correct — Worked Solution'
+                    : `✗ Incorrect (Correct Answer: ${correctChoice}) — Worked Solution`;
+                verdictEl.style.color = isCorrect ? '#047857' : '#b91c1c';
+                solBox.classList.toggle('wrong-verdict', !isCorrect);
+                solBox.classList.add('visible');
+
+                updateScoreboard();
+            }
+
+            function toggleHint(questionId) {
+                const hintBox = document.getElementById(`hint-${questionId}`);
+                hintBox.classList.toggle('visible');
+            }
+
+            function filterBySection(sectionKey, activeBtn) {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn === activeBtn);
+                });
+
+                document.querySelectorAll('.question-card').forEach(card => {
+                    const cardSection = card.getAttribute('data-section');
+                    const show = (sectionKey === 'all' || cardSection === sectionKey);
+                    card.classList.toggle('hidden', !show);
+                });
+            }
+
+            function resetAll() {
+                Object.keys(answeredState).forEach(key => delete answeredState[key]);
+
+                document.querySelectorAll('.question-card').forEach(card => {
+                    const qId = card.id;
+                    card.classList.remove('state-correct', 'state-incorrect');
+
+                    card.querySelectorAll('.option-btn').forEach(btn => {
+                        btn.disabled = false;
+                        btn.classList.remove('selected-correct', 'selected-incorrect', 'reveal-correct');
+                    });
+
+                    const statusEl = document.getElementById(`status-${qId}`);
+                    statusEl.textContent = 'Unanswered';
+                    statusEl.classList.remove('correct', 'incorrect');
+
+                    document.getElementById(`hint-${qId}`).classList.remove('visible');
+                    const solBox = document.getElementById(`sol-${qId}`);
+                    solBox.classList.remove('visible', 'wrong-verdict');
+                });
+
+                updateScoreboard();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            return {
+                chooseAnswer: chooseAnswer,
+                toggleHint: toggleHint,
+                filterBySection: filterBySection,
+                resetAll: resetAll
+            };
+        })();
+    </script>
+</body>
+</html>
