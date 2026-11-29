@@ -1347,39 +1347,93 @@
             <h2 id="section-lhopital">3. L'Hôpital's Rule &amp; Indeterminate Forms</h2>
 
             <p style="color: #334155; line-height: 1.75; font-size: 1.05rem; margin-top: 1.25rem;">
-                Remember the $\frac{0}{0}$ tug-of-war from Week 4 and Lecture 12? When both numerator $f(x)$ and denominator $g(x)$ race toward $0$ (or toward $\pm\infty$), the limit depends entirely on <em>which function is moving faster</em>. By zooming in with tangent lines—formalised rigorously by <strong>Cauchy's Mean Value Theorem</strong>—the ratio of the functions collapses to the ratio of their speeds: $\frac{f'(x)}{g'(x)}$.
+                Remember the $\frac{0}{0}$ tug-of-war from limits and Lecture 12? When both the numerator $f(x)$ and denominator $g(x)$ shrink toward $0$—or race off toward $\pm\infty$—plugging in numbers gives no answer at all. The outcome depends on <strong>which function changes faster</strong> near the target point.
             </p>
+
+            <h3>Why Tangent Lines Replace $\frac{0}{0}$ with $\frac{f'(x)}{g'(x)}$</h3>
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                Suppose $f(a) = 0$ and $g(a) = 0$. Zoom in very close to $x = a$ where both curves are well-approximated by their tangent lines:
+            </p>
+
+            <div style="text-align: center; margin: 1rem 0 1.25rem 0; color: #0f172a; font-size: 1.05rem;">
+                $$f(x) \approx f'(a)(x - a) \quad \text{and} \quad g(x) \approx g'(a)(x - a)$$
+            </div>
+
+            <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
+                Divide one tangent approximation by the other for $x \neq a$: the $(x - a)$ factor cancels out completely, leaving the ratio of their instantaneous slopes! Rigorously, this is proved using <strong>Cauchy's Mean Value Theorem</strong>—a two-function generalisation of the Mean Value Theorem from Lecture 14.
+            </p>
+
+            <!-- VISUALIZATION: LOCAL SLOPE RATIO NEAR x = a -->
+            <div class="diagram-card">
+                <div class="diagram-stage">
+                    <svg viewBox="0 0 620 230" style="width: 100%; max-width: 600px; height: auto; display: block;" role="img" aria-label="Local linear approximation near x = a showing two curves crossing y = 0 at x = a with different slopes f'(a) and g'(a)">
+                        <!-- Axes -->
+                        <line x1="45" y1="125" x2="365" y2="125" stroke="#94a3b8" stroke-width="1.5" />
+                        <line x1="205" y1="208" x2="205" y2="22" stroke="#94a3b8" stroke-width="1.5" />
+                        <text x="373" y="129" font-size="11.5" font-weight="bold" fill="#64748b">x</text>
+                        <text x="197" y="27" font-size="11.5" font-weight="bold" fill="#64748b" text-anchor="end">y</text>
+
+                        <!-- Curve f(x) (Steeper Blue) -->
+                        <path d="M 85 188 Q 205 125, 325 46" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+                        <!-- Curve g(x) (Gentler Amber) -->
+                        <path d="M 85 154 Q 205 125, 325 94" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+
+                        <!-- Tangent Guides at (205, 125) -->
+                        <line x1="125" y1="168" x2="285" y2="82" stroke="#38bdf8" stroke-width="1.25" stroke-dasharray="4,3" />
+                        <line x1="125" y1="145" x2="285" y2="105" stroke="#fbbf24" stroke-width="1.25" stroke-dasharray="4,3" />
+
+                        <!-- Shared Zero Crossing -->
+                        <circle cx="205" cy="125" r="5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" />
+                        <text x="205" y="142" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle" font-family="monospace">x = a (both = 0)</text>
+
+                        <!-- Curve Labels -->
+                        <text x="328" y="44" font-size="11.5" font-weight="800" fill="#0369a1" font-family="serif">f(x) — steeper</text>
+                        <text x="328" y="92" font-size="11.5" font-weight="800" fill="#b45309" font-family="serif">g(x) — gentler</text>
+
+                        <!-- Right Summary Card -->
+                        <rect x="392" y="26" width="206" height="178" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" />
+                        <text x="408" y="50" font-size="11.5" font-weight="800" fill="#0f172a" font-family="system-ui, sans-serif">Zooming In Near a</text>
+                        <line x1="408" y1="62" x2="582" y2="62" stroke="#e2e8f0" stroke-width="1" />
+                        <text x="408" y="84" font-size="10.5" fill="#334155" font-family="monospace">f(x) ≈ f'(a)(x − a)</text>
+                        <text x="408" y="106" font-size="10.5" fill="#334155" font-family="monospace">g(x) ≈ g'(a)(x − a)</text>
+                        <line x1="408" y1="120" x2="582" y2="120" stroke="#e2e8f0" stroke-width="1" />
+                        <text x="408" y="142" font-size="11" font-weight="800" fill="#047857" font-family="monospace">f(x) / g(x)  →  f'(a) / g'(a)</text>
+                        <text x="408" y="164" font-size="10" fill="#64748b" font-family="system-ui, sans-serif">The (x − a) race cancels out,</text>
+                        <text x="408" y="179" font-size="10" fill="#64748b" font-family="system-ui, sans-serif">leaving the slope ratio.</text>
+                    </svg>
+                </div>
+            </div>
 
             <div class="definition-box" style="border-left-color: #10b981; background: #f0fdf4;">
                 <h4 style="margin: 0 0 0.5rem 0; color: #047857; font-size: 1.08rem;">Theorem: L'Hôpital's Rule</h4>
                 <p style="margin: 0 0 0.5rem 0; color: #065f46; font-size: 0.95rem; line-height: 1.6;">
-                    Suppose $f$ and $g$ are differentiable near $a$ (with $g'(x) \neq 0$ near $a$), and the limit $\lim_{x \to a} \dfrac{f(x)}{g(x)}$ produces an indeterminate form of type <strong>$\dfrac{0}{0}$</strong> or <strong>$\dfrac{\infty}{\infty}$</strong>. Then:
+                    Suppose $f$ and $g$ are differentiable near $a$ (with $g'(x) \neq 0$ near $a$), and $\lim_{x \to a} \dfrac{f(x)}{g(x)}$ yields the indeterminate form <strong>$\dfrac{0}{0}$</strong> or <strong>$\dfrac{\infty}{\infty}$</strong>. Then:
                 </p>
                 <div style="text-align: center; margin: 0.75rem 0; font-size: 1.15rem; font-weight: bold; color: #0f172a;">
                     $$\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}$$
                 </div>
                 <p style="margin: 0; color: #065f46; font-size: 0.92rem;">
-                    provided the limit on the right exists (or is $\pm\infty$). The same rule holds for one-sided limits and limits as $x \to \pm\infty$, and may be applied repeatedly as long as each new fraction remains indeterminate.
+                    provided the limit on the right exists (or is $\pm\infty$). This also holds for one-sided limits ($x \to a^+$, $x \to a^-$) and limits at infinity ($x \to \pm\infty$), and may be repeated whenever the new ratio is still $\frac{0}{0}$ or $\frac{\infty}{\infty}$.
                 </p>
             </div>
 
             <div class="worked-example-box">
-                <h4>🧮 Worked Example: Repeated L'Hôpital's Rule ($\infty / \infty$)</h4>
+                <h4>🧮 Worked Example 1: Repeated L'Hôpital's Rule ($\infty / \infty$)</h4>
                 <p style="margin: 0 0 0.6rem 0; font-size: 0.95rem;">
                     Evaluate $\displaystyle\lim_{x \to \infty} \frac{x^2}{e^x}$ to see why exponential growth crushes every polynomial.
                 </p>
                 <p style="margin: 0; font-size: 0.95rem; line-height: 1.7;">
-                    Direct substitution yields $\frac{\infty}{\infty}$. Differentiate top and bottom separately:
+                    Direct substitution gives $\frac{\infty}{\infty}$. Differentiate numerator and denominator separately:
                     $$\lim_{x \to \infty} \frac{x^2}{e^x} \;\overset{\text{L'H}}{=}\; \lim_{x \to \infty} \frac{2x}{e^x} \;\overset{\text{L'H}}{=}\; \lim_{x \to \infty} \frac{2}{e^x} = \mathbf{0}$$
                 </p>
             </div>
 
             <h3>Converting All Seven Indeterminate Forms</h3>
             <p style="color: #334155; line-height: 1.75; font-size: 1.05rem;">
-                L'Hôpital's Rule only accepts $\frac{0}{0}$ or $\frac{\infty}{\infty}$ directly. When you encounter any of the other five indeterminate forms, rewrite the algebra first:
+                L'Hôpital's Rule only applies directly to a fraction of type $\frac{0}{0}$ or $\frac{\infty}{\infty}$. When another indeterminate form appears, rewrite the expression algebraically first:
             </p>
 
-            <div style="overflow-x: auto; margin: 1.25rem 0 1.75rem 0;">
+            <div style="overflow-x: auto; margin: 1.25rem 0 1.5rem 0;">
                 <table style="width: 100%; border-collapse: collapse; background: #ffffff; font-size: 0.92rem; border: 1px solid #cbd5e1;">
                     <thead>
                         <tr style="background: #f1f5f9; color: #0f172a; text-align: left;">
@@ -1391,36 +1445,60 @@
                     <tbody>
                         <tr>
                             <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">$\dfrac{0}{0}$ or $\dfrac{\infty}{\infty}$</td>
-                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Ready immediately—apply L'Hôpital's Rule directly.</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Apply L'Hôpital's Rule directly to $\frac{f'(x)}{g'(x)}$.</td>
                             <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$\lim_{x \to 0} \frac{e^x - 1}{x} = 1$</td>
                         </tr>
                         <tr style="background: #f8fafc;">
                             <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">$0 \cdot \infty$</td>
-                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Flip one factor into the denominator: $fg = \dfrac{f}{1/g}$.</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Rewrite product as a quotient: $fg = \dfrac{f}{1/g}$ or $\dfrac{g}{1/f}$.</td>
                             <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$\lim_{x \to 0^+} x \ln x = \lim_{x \to 0^+} \frac{\ln x}{1/x} = 0$</td>
                         </tr>
                         <tr>
                             <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">$\infty - \infty$</td>
-                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Combine over a common denominator or factor out the dominant term.</td>
-                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$\lim_{x \to 0^+} \left(\frac{1}{x} - \frac{1}{\sin x}\right) = 0$</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Combine into a single fraction or factor out the dominant term.</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$\lim_{x \to 1^+} \left(\frac{1}{\ln x} - \frac{1}{x - 1}\right) = \frac{1}{2}$</td>
                         </tr>
                         <tr style="background: #f8fafc;">
                             <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; font-weight: 700;">$0^0,\; \infty^0,\; 1^\infty$</td>
-                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Set $y = f(x)^{g(x)}$, evaluate $L = \lim g(x)\ln f(x)$, then return $e^L$.</td>
+                            <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">Set $y = f(x)^{g(x)}$, find $L = \lim g(x)\ln f(x)$, then return $e^L$.</td>
                             <td style="padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1;">$\lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^x = e^1 = e$</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
+            <div class="worked-example-box" style="border-left-color: #0284c7; background: #f0f9ff; border-color: #bae6fd;">
+                <h4>🧮 Worked Example 2: Taming a $0 \cdot \infty$ Product ($\lim_{x \to 0^+} x \ln x$)</h4>
+                <p style="margin: 0 0 0.6rem 0; font-size: 0.95rem; line-height: 1.65;">
+                    As $x \to 0^+$, $x \to 0$ while $\ln x \to -\infty$, giving $0 \cdot (-\infty)$. Put $x$ into the denominator as $x^{-1}$ so the fraction becomes $\frac{-\infty}{\infty}$:
+                    $$\lim_{x \to 0^+} x \ln x = \lim_{x \to 0^+} \frac{\ln x}{x^{-1}} \;\overset{\text{L'H}}{=}\; \lim_{x \to 0^+} \frac{1/x}{-1/x^2} = \lim_{x \to 0^+} (-x) = \mathbf{0}$$
+                </p>
+                <p style="margin: 0; font-size: 0.92rem; line-height: 1.6;">
+                    <em>Tip:</em> Putting $\ln x$ on top and $x^{-1}$ on the bottom is much cleaner than putting $x$ on top and $(\ln x)^{-1}$ on the bottom.
+                </p>
+            </div>
+
+            <div class="worked-example-box" style="border-left-color: #7c3aed; background: #f5f3ff; border-color: #ddd6fe;">
+                <h4>🧮 Worked Example 3: Resolving a $0^0$ Power ($\lim_{x \to 0^+} x^x$)</h4>
+                <p style="margin: 0 0 0.6rem 0; font-size: 0.95rem; line-height: 1.65;">
+                    Let $y = x^x$ for $x > 0$. As $x \to 0^+$, both base and exponent approach $0$ ($0^0$). Take $\ln y = x \ln x$: from Worked Example 2, we already know $\lim_{x \to 0^+} \ln y = \lim_{x \to 0^+} x \ln x = 0$.
+                </p>
+                <p style="margin: 0; font-size: 0.95rem; line-height: 1.65;">
+                    Exponentiating back at the end gives $\displaystyle\lim_{x \to 0^+} x^x = e^0 = \mathbf{1}$.
+                </p>
+            </div>
+
             <div class="aside-box">
-                <h4>⚠️ Two Classic L'Hôpital Traps</h4>
+                <h4>⚠️ Three Classic L'Hôpital Traps</h4>
                 <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.95rem; line-height: 1.65;">
                     <li style="margin-bottom: 0.45rem;">
-                        <strong>Always verify the form first:</strong> Applying L'Hôpital's Rule to a limit that is <em>not</em> indeterminate gives garbage. For $\lim_{x \to 1} \frac{x^2 + 1}{x + 1}$, direct substitution gives $\frac{2}{2} = 1$, whereas blindly differentiating top and bottom gives $\frac{2(1)}{1} = 2$ (wrong!).
+                        <strong>Applying it to a non-indeterminate limit:</strong> For $\lim_{x \to 1} \frac{x^2 + 1}{x + 1}$, direct substitution already gives $\frac{2}{2} = 1$. Differentiating top and bottom gives $\frac{2(1)}{1} = 2$—false because the limit was not $\frac{0}{0}$ or $\frac{\infty}{\infty}$.
+                    </li>
+                    <li style="margin-bottom: 0.45rem;">
+                        <strong>Using the Quotient Rule by mistake:</strong> Differentiate $f(x)$ and $g(x)$ separately to form $\frac{f'(x)}{g'(x)}$, not $\frac{f'(x)g(x) - f(x)g'(x)}{[g(x)]^2}$.
                     </li>
                     <li>
-                        <strong>Do NOT use the Quotient Rule:</strong> Differentiate the numerator $f(x)$ and denominator $g(x)$ completely independently—you want $\frac{f'(x)}{g'(x)}$, not $\left(\frac{f}{g}\right)'$.
+                        <strong>Forgetting $e^L$ on power limits:</strong> For $0^0$, $\infty^0$, or $1^\infty$, L'Hôpital's Rule finds the limit $L$ of $\ln y$, not $y$ itself—your final answer is always $e^L$.
                     </li>
                 </ul>
             </div>
